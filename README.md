@@ -2,9 +2,9 @@
 
 This repository publishes dated benchmarks of [StealthGPT](https://stealthgpt.ai/) outputs. AI-detection performance and writing quality are measured separately.
 
-## November 2026 edition
+## November 2026 edition and follow-ups
 
-The latest report compares 17 humanizers on 50 identical frozen inputs. It publishes anonymized scores, source/output hash commitments, per-humanizer files and a standalone verifier, while withholding humanized text and internal quality logic. November combines weighted detector bypass (70%) with provisional automated quality (30%); earlier reports retain their original rules and are not directly comparable. [November 26 results and verification](reports/2026-11-26-humanizer-comparison/).
+The latest report compares 18 humanizers on 50 identical frozen inputs, including Ink Strong's December 4 follow-up. It publishes scores, source/output hash commitments, per-humanizer files and a standalone verifier, while withholding humanized text and internal quality logic. The overall score combines weighted detector bypass (70%) with eight-metric automated quality (30%). Earlier November outputs and scores are preserved unchanged. [Ink Strong results and verification](reports/2026-12-04-ink-comparison/).
 
 ## AI detectors
 
@@ -50,6 +50,7 @@ For the earlier pass/fail editions, a quality pass means no issue remained in th
 
 ## Reports
 
+- [December 4, 2026 — Ink Strong follow-up on the November frozen inputs; 18-humanizer comparison](reports/2026-12-04-ink-comparison/)
 - [November 26, 2026 — 17-humanizer comparison, GPTHuman added](reports/2026-11-26-humanizer-comparison/)
 - [November 18, 2026 — 16-humanizer comparison, Superhumanizer added](reports/2026-11-18-humanizer-comparison/)
 
