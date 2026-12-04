@@ -1,0 +1,77 @@
+{
+  "status": "operator cross-check completed before release",
+  "source_texts_verified": 50,
+  "captured_output_pairs_verified": 900,
+  "unique_output_hashes": 900,
+  "checks": [
+    "All 50 Ink input and output text hashes recomputed from retained exact UTF-8 text.",
+    "All 50 Ink rows cross-checked against the scored master and native result verification.",
+    "Every new output has all five detector results and eight quality dimensions.",
+    "All 850 previous score rows and 17 provider files are byte-preserved.",
+    "Every service uses the same 50 frozen source texts."
+  ],
+  "added_private_evidence_commitments": {
+    "scored_master_sha256": "205825993bc1160ff90a3ffd156da56038f20792f4bbc35ba7eed780833b3ef1",
+    "humanizer_capture_sha256": "6e08aaf3997e8a1ff19d68bf98700534fe20d3c2c479d94650489df6d9a7cfef",
+    "quality_scores_sha256": "a3a3ad9d4fa47873b13918c2f97414deaf59967079b1d4129fe90438087ab64f",
+    "detector_tables": {
+      "pangram": {
+        "records_verified": 50,
+        "file_sha256": "834e95b982454b6b440e337ad2f35987e878c60026c5abada568a6818eb809fb"
+      },
+      "gptzero": {
+        "records_verified": 50,
+        "file_sha256": "e5fe0404e0e93f7280c14e9913ad8da91a7501af199e429f70b1825cdb2e4aed"
+      },
+      "originality": {
+        "records_verified": 50,
+        "file_sha256": "dd065ac2af11a06ab87055eababb19d1e4badfce0f57b76833a6666ae36c3864"
+      },
+      "winston": {
+        "records_verified": 50,
+        "file_sha256": "6144bbaabe103fb123cfff76ca90a65986ed10df6a1ef71599853af5f5af089a"
+      },
+      "zerogpt": {
+        "records_verified": 50,
+        "file_sha256": "7c43c95df4fae6c8a0094ef81276f0b165663e706ff67403e44c77e61c988e23"
+      }
+    },
+    "completed_quality_operations": 300
+  },
+  "output_text_publication": "Humanized output text and raw API records are retained privately. Published SHA-256 commitments support exact file matching.",
+  "continuation": {
+    "baseline_report": "2026-11-26-humanizer-comparison",
+    "baseline_scores_sha256": "7af38e38176e0f2e874a8cda0f7a520bb889882dd493e436d3f558c18b66fde4",
+    "baseline_scores_prefix_bytes": 349098,
+    "prior_outputs_unchanged": 850,
+    "baseline_humanizer_csv_sha256": {
+      "bypassgpt": "a21ebe4dc57bbe677f473db4de5b058088f1298aae5f3c0357f6e6e9afc79b64",
+      "clever": "3cd826df00165a5f385e680f16ff22e0358f116daaf4264ae14b544e0d0ebc58",
+      "gpthuman": "8d9d30863a6ab227c89e8419d39a2c0e0e6e7e24050740cc2d11b57f8039e165",
+      "grammarly-pro": "1ab6044aa7d436bd5b878ca7f674d149a93b5c4a9837ed242f26aa87dbbfc7cd",
+      "grubby": "5d03134b2d4396d16d7ffb99fcc591ff3eee6d5ccd98737ed7f2bd59d407df69",
+      "hix": "5fbe3e1caba2d9c83c8de88f9234aa244579fef37edf6347d58d94332a86292c",
+      "humbot": "6dcfaba17797e8e5028fc43be54967c38c7b74e962cbf3aada78efdc14fff956",
+      "phrasly": "7d883796ef84776f816a8115185861f2258ba50fc3cc0f5c3841d9df26d10af1",
+      "quillbot": "c801ec44ec5c0cd4fde6408fc00cb16ea61a7680023254347289ec5eeec70d22",
+      "rephrasy": "11b723e1d9f78b55d83d0e1487f322cc83f4beebdf77b2b4509e9f976301d899",
+      "rewriteai": "8a149371af72022e5621bd9c59dedf677a582cbfc4464b8cc76d20af175e2cbc",
+      "solvely": "89441ce4ba954304e90f81564ad4bc5ddaea81b02f8fea4bea9616962e1fdab8",
+      "stealth": "86eb45e66a61df817c6412a4ebafd54f1f85071f2d730ddd607ef949dd7dcc4b",
+      "superhumanizer": "39cca1987efee38a110e284953f94a0e36ea4ba2adc77d938c13e6843830dea5",
+      "undetectableai": "2b9df17cd8185d67a827014fe2647eb1b3423ad7286e7d3e29b3e131ed4767d5",
+      "writehuman": "09107f53ab3485faffaaf3491847511b8fac9c9e996823a6df1ed3bcec0d1790",
+      "zerogpt-humanizer": "33422233583abebd6ee1d7e9d61e390eda2e90edc43ad0c8ebad26978b13f73b"
+    },
+    "added_humanizer": "ink",
+    "added_outputs": 50,
+    "added_collection_date": "2026-12-04",
+    "original_scores_rerun": false,
+    "original_750": {
+      "baseline_report": "2026-11-17-humanizer-comparison",
+      "scores_prefix_bytes": 301610,
+      "scores_prefix_sha256": "dfd2178b7d625683e77dc305ae5a5d70ce8065bb1a85e5a11380932ab0452c9b",
+      "outputs_unchanged": 750
+    }
+  }
+}
