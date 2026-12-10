@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "next-benchmark-2026-12-09-r1",
+  "recordedDate": "2026-12-09",
+  "status": "planning",
+  "executionStatus": "not_started",
+  "scope": "Selected rules for the next benchmark. Completed benchmark editions retain their own methodology.",
+  "detectorWeightsPercent": {
+    "pangram": 30,
+    "gptzero": 25,
+    "originality-5.0": 20,
+    "copyleaks": 15,
+    "winston": 5,
+    "zerogpt": 4,
+    "wasitaigenerated-tropa-3": 1
+  },
+  "originalitySelection": "5.0 only; Turbo and Max excluded.",
+  "qualityJudges": [
+    {
+      "name": "GPT-6.2 Sol",
+      "modelId": "openai/gpt-6.2-sol"
+    },
+    {
+      "name": "Claude Opus 5.5",
+      "modelId": "anthropic/claude-opus-5.5"
+    },
+    {
+      "name": "Gemini 4 Carbon",
+      "modelId": "google/gemini-4-carbon"
+    }
+  ],
+  "qualityMetricWeightsPercent": {
+    "readability": 25,
+    "meaning": 20,
+    "structure": 15,
+    "factual_consistency": 10,
+    "completeness": 10,
+    "grammar_syntax": 10,
+    "hallucination_free": 5,
+    "stance_preservation": 5
+  },
+  "qualityAggregation": "All three models assess each metric. Aggregate the median per metric, then apply the published quality weights.",
+  "baseOverallFormula": "0.70 × weighted detector bypass + 0.30 × quality",
+  "finalPreferenceStage": {
+    "name": "AI Judge Quality Preference",
+    "eligibility": "Top three humanizers by the complete base overall score, selected and fixed before preference judging.",
+    "inputs": "Original source and the three exact anonymous finalist rewrites; no vendor identities, prior grades, detector scores, ranks or other judge responses.",
+    "models": "Same three quality judges in fresh requests.",
+    "orderBalancing": "Three cyclic orders per judge/source, with each rewrite appearing once in each position; seeded orientation balance across sources.",
+    "aggregation": "Equal source and judge weights; average repeated orders within each judge/source. Split tied best votes; all-unacceptable receives no preference credit.",
+    "maximumBonusPoints": 5,
+    "earnedBonusFormula": "5 × fractional preference share",
+    "appliedBonusFormula": "min(earned bonus, 100 − base overall)",
+    "finalOverallFormula": "base overall + applied bonus",
+    "nonfinalists": "Not compared in the finalist stage; no preference bonus."
+  },
+  "beforeRunFreeze": [
+    "Complete and verify exact source corpus, roster and provider settings.",
+    "Verify account access, exact model IDs, reasoning settings, output budgets and response schemas.",
+    "Commit corpus and methodology identifiers before ranked outputs are inspected."
+  ],
+  "contextCommitments": [
+    {
+      "description": "Selected detector plan and decision record",
+      "sha256": "0529fdaa95043f068f3b2847e86f1975e0504ff177c480f68971f6810fbb5da2"
+    },
+    {
+      "description": "Selected quality and preference design record",
+      "sha256": "54fb01fcc01fe99a14b02bdfdc8bd78e13ff04ec7fecea58b6449082f4e95f75"
+    }
+  ],
+  "privacy": "This public snapshot contains selected methodology metadata only. Private production prompts, schemas, credentials and humanized outputs are excluded.",
+  "revisionPolicy": "Append a new snapshot for later decisions; do not overwrite this snapshot or apply its rules to completed runs."
+}

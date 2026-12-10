@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "archivedAt": "2026-12-09",
+  "projectionVersion": "public-methodology-metadata-v1",
+  "entry": {
+    "id": "2026-12-04-ink-comparison",
+    "label": "December 4, 2026 — Ink Strong follow-up",
+    "cycle": "2026-11",
+    "runDate": "2026-12-04",
+    "archivedAt": "2026-12-09",
+    "status": "completed",
+    "methodologyVersion": "overall-additive-humanization70-quality30-v1",
+    "description": "Adds 50 Ink Strong outputs on the November frozen inputs; the combined release contains 900 outputs from 18 services.",
+    "detectorNames": [
+      "Pangram",
+      "GPTZero",
+      "Originality.ai 5.0",
+      "Winston AI",
+      "ZeroGPT"
+    ],
+    "previousEditionId": "2026-11-26-humanizer-comparison",
+    "changeSummary": "Added 50 ink outputs; preserved 850 previous output scores.",
+    "source": {
+      "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+      "commit": "ff06750cbf87defb7e033db700a6a2af09e5aed7",
+      "path": "reports/2026-12-04-ink-comparison/README.md",
+      "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/ff06750cbf87defb7e033db700a6a2af09e5aed7/reports/2026-12-04-ink-comparison/README.md",
+      "sha256": "db00a76442a586319fdf7c3a78298bf5647501ba049d2c49ecf11e52f8aecf51",
+      "bytes": 5138
+    },
+    "files": [
+      {
+        "name": "readme.md",
+        "path": "methodology-archive/2026-12-04-ink-comparison/readme.md",
+        "url": "/methodology-archive/2026-12-04-ink-comparison/readme.md",
+        "sha256": "db00a76442a586319fdf7c3a78298bf5647501ba049d2c49ecf11e52f8aecf51",
+        "bytes": 5138,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "ff06750cbf87defb7e033db700a6a2af09e5aed7",
+          "path": "reports/2026-12-04-ink-comparison/README.md",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/ff06750cbf87defb7e033db700a6a2af09e5aed7/reports/2026-12-04-ink-comparison/README.md",
+          "sha256": "db00a76442a586319fdf7c3a78298bf5647501ba049d2c49ecf11e52f8aecf51",
+          "bytes": 5138
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "removedAdministrativeLines": 0,
+          "methodologicalTextChanged": false
+        }
+      },
+      {
+        "name": "summary.json",
+        "path": "methodology-archive/2026-12-04-ink-comparison/summary.json",
+        "url": "/methodology-archive/2026-12-04-ink-comparison/summary.json",
+        "sha256": "744a567748b5b40056dedba1314bad96efdedb22bb03d03b4c1ed386ca6eb033",
+        "bytes": 13869,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "ff06750cbf87defb7e033db700a6a2af09e5aed7",
+          "path": "reports/2026-12-04-ink-comparison/data/summary.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/ff06750cbf87defb7e033db700a6a2af09e5aed7/reports/2026-12-04-ink-comparison/data/summary.json",
+          "sha256": "43102274a72e5dcde26e4e135fd7424cb02c2505fdae7a19d47cac9c8a9e963b",
+          "bytes": 46303
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Methodological metadata and detector versions; aggregate result rows and administrative attribution omitted."
+        }
+      },
+      {
+        "name": "methodology.json",
+        "path": "methodology-archive/2026-12-04-ink-comparison/methodology.json",
+        "url": "/methodology-archive/2026-12-04-ink-comparison/methodology.json",
+        "sha256": "0d99a806d22ee0c54204a70c27fa1976b15806bb49e7f1c52fcf68704fea22d6",
+        "bytes": 4150,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "ff06750cbf87defb7e033db700a6a2af09e5aed7",
+          "path": "reports/2026-12-04-ink-comparison/data/methodology.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/ff06750cbf87defb7e033db700a6a2af09e5aed7/reports/2026-12-04-ink-comparison/data/methodology.json",
+          "sha256": "0d99a806d22ee0c54204a70c27fa1976b15806bb49e7f1c52fcf68704fea22d6",
+          "bytes": 4150
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Original public scoring policy; administrative attribution omitted if present."
+        }
+      },
+      {
+        "name": "snapshot.json",
+        "path": "methodology-archive/2026-12-04-ink-comparison/snapshot.json",
+        "url": "/methodology-archive/2026-12-04-ink-comparison/snapshot.json",
+        "sha256": "68187dcd7a023956f5546e1e1de13782400d701d72ce2626618593ac26d6434c",
+        "bytes": 21837,
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Combined public methodology metadata from the listed pinned source files."
+        }
+      }
+    ],
+    "snapshotUrl": "/methodology-archive/2026-12-04-ink-comparison/snapshot.json",
+    "manifestUrl": "/methodology-archive/2026-12-04-ink-comparison/manifest.json"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "next-benchmark-2026-12-09-r1",
+  "status": "planning",
+  "recordedDate": "2026-12-09",
+  "files": [
+    {
+      "path": "selected-methodology.json",
+      "sha256": "228e658e679414f60f0b2ef2dcf75c23b2f563afd70e2ae1cb8e2c0b7257a67e",
+      "bytes": 3291
+    },
+    {
+      "path": "README.md",
+      "sha256": "66046a350dd8ee3858d9f88886f33ff4debf2ca03a9e7452e69427b3f6f0b111",
+      "bytes": 569
+    }
+  ]
+}

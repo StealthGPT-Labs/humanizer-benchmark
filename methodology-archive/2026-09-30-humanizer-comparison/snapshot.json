@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-09-30-humanizer-comparison",
+  "label": "September 30, 2026 — Ten-humanizer comparison",
+  "cycle": "2026-09",
+  "runDate": "2026-09-30",
+  "status": "completed",
+  "archivedAt": "2026-12-09",
+  "methodologyVersion": "Not recorded in original report",
+  "description": "50 shared English inputs per humanizer; five detectors and four reported quality checks.",
+  "source": {
+    "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+    "commit": "ac2308d53722522ff94309aa25d09e19ddc29f99",
+    "path": "reports/2026-09-30-humanizer-comparison/README.md",
+    "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/ac2308d53722522ff94309aa25d09e19ddc29f99/reports/2026-09-30-humanizer-comparison/README.md",
+    "sha256": "46b087a44405ebffc85ee0f42aa38d15dfe7670e93c51fb8ead99552936d9475",
+    "bytes": 2182
+  },
+  "summary": {
+    "schema_version": "1.2",
+    "report_id": "2026-09-30-humanizer-comparison",
+    "benchmark_date": "2026-09-30",
+    "timezone": "America/New_York",
+    "sample": {
+      "size": 50,
+      "language": "English",
+      "selection": "Same source texts for every humanizer",
+      "humanizers": [
+        {
+          "id": "stealth",
+          "name": "StealthGPT Super",
+          "humanizer_version": "Super, production output"
+        },
+        {
+          "id": "rephrasy",
+          "name": "Rephrasy",
+          "humanizer_version": "v4"
+        },
+        {
+          "id": "undetectableai",
+          "name": "Undetectable.ai",
+          "humanizer_version": "University / General Writing / More Human, v11sr"
+        },
+        {
+          "id": "ryne",
+          "name": "Ryne",
+          "humanizer_version": "Aggressive, beast mode"
+        },
+        {
+          "id": "hix",
+          "name": "HIX Bypass",
+          "humanizer_version": "Latest"
+        },
+        {
+          "id": "humbot",
+          "name": "Humbot",
+          "humanizer_version": "Advanced"
+        },
+        {
+          "id": "bypassgpt",
+          "name": "BypassGPT",
+          "humanizer_version": "Enhanced"
+        },
+        {
+          "id": "writehuman",
+          "name": "WriteHuman",
+          "humanizer_version": "API default"
+        },
+        {
+          "id": "grubby",
+          "name": "Grubby",
+          "humanizer_version": "Academic"
+        },
+        {
+          "id": "rewriteai",
+          "name": "RewriteAI",
+          "humanizer_version": "API default, passages of up to 280 words (300-word API limit)"
+        }
+      ],
+      "text_disclosure": "Source and final text are not published"
+    },
+    "human_score_scale": "0 to 1; 0 is AI and 1 is human",
+    "strict_bypass_definition": "Human score above 50 percent",
+    "quality_benchmarks": {
+      "pass_definition": "No issue found in the dimension on delivered output",
+      "definitions": [
+        {
+          "benchmark": "Factual consistency",
+          "definition": "Key claims, numbers, citations, and named entities remain accurate and correctly attributed"
+        },
+        {
+          "benchmark": "Naturalness",
+          "definition": "Wording is fluent and free of awkward or clunky phrasing"
+        },
+        {
+          "benchmark": "Syntax integrity",
+          "definition": "Sentences are grammatically complete and free of disruptive run-ons or punctuation errors"
+        },
+        {
+          "benchmark": "Stance preservation",
+          "definition": "The source's position, tone, and intent are not reversed or distorted"
+        }
+      ]
+    },
+    "detector_models": [
+      {
+        "detector": "Pangram",
+        "model_used": "v4",
+        "resolved_version": "4.0"
+      },
+      {
+        "detector": "GPTZero",
+        "model_used": "latest",
+        "resolved_version": "2026-09-13-base"
+      },
+      {
+        "detector": "Originality.ai",
+        "model_used": "turbo"
+      },
+      {
+        "detector": "ZeroGPT",
+        "model_used": "default"
+      },
+      {
+        "detector": "Winston AI",
+        "model_used": "latest",
+        "resolved_version": "5.0"
+      }
+    ]
+  },
+  "methodology": null,
+  "projectionVersion": "public-methodology-metadata-v1",
+  "preservation": {
+    "sourceFiles": [
+      {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "ac2308d53722522ff94309aa25d09e19ddc29f99",
+        "path": "reports/2026-09-30-humanizer-comparison/README.md",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/ac2308d53722522ff94309aa25d09e19ddc29f99/reports/2026-09-30-humanizer-comparison/README.md",
+        "sha256": "46b087a44405ebffc85ee0f42aa38d15dfe7670e93c51fb8ead99552936d9475",
+        "bytes": 2182
+      },
+      {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "ac2308d53722522ff94309aa25d09e19ddc29f99",
+        "path": "reports/2026-09-30-humanizer-comparison/data/summary.json",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/ac2308d53722522ff94309aa25d09e19ddc29f99/reports/2026-09-30-humanizer-comparison/data/summary.json",
+        "sha256": "c28a8dd1a69bae81d7ade30fd10ddc13967a27feeeae51503a2aa952ab2e2fc0",
+        "bytes": 32191
+      }
+    ],
+    "methodologicalReadmeTextChanged": false,
+    "administrativeReadmeLinesOmitted": 0,
+    "unknownHistoricalFields": "Fields absent from the source remain unreported; current defaults are never inserted."
+  }
+}

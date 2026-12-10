@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "archivedAt": "2026-12-09",
+  "projectionVersion": "public-methodology-metadata-v1",
+  "entry": {
+    "id": "2026-11-17-humanizer-comparison",
+    "label": "November 17, 2026 — Initial 15-humanizer release",
+    "cycle": "2026-11",
+    "runDate": "2026-11-17",
+    "archivedAt": "2026-12-09",
+    "status": "completed",
+    "methodologyVersion": "overall-additive-humanization70-quality30-v1",
+    "description": "50 frozen inputs per service; five weighted detectors, eight quality dimensions and the 70/30 overall formula.",
+    "detectorNames": [
+      "Pangram",
+      "GPTZero",
+      "Originality.ai 5.0",
+      "Winston AI",
+      "ZeroGPT"
+    ],
+    "source": {
+      "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+      "commit": "e96593a57f74e61c438e1521f82cd757ee5d7e38",
+      "path": "reports/2026-11-17-humanizer-comparison/README.md",
+      "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e96593a57f74e61c438e1521f82cd757ee5d7e38/reports/2026-11-17-humanizer-comparison/README.md",
+      "sha256": "7202967733b5cbee7c9b3e01f665d67705916788b421a480324ebb6156fd4b7e",
+      "bytes": 8526
+    },
+    "files": [
+      {
+        "name": "readme.md",
+        "path": "methodology-archive/2026-11-17-humanizer-comparison/readme.md",
+        "url": "/methodology-archive/2026-11-17-humanizer-comparison/readme.md",
+        "sha256": "d162f8186a5ae655236369c8c7156ad9cf1c2a0b87a9957bffe4c4d3158b0981",
+        "bytes": 8420,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "e96593a57f74e61c438e1521f82cd757ee5d7e38",
+          "path": "reports/2026-11-17-humanizer-comparison/README.md",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e96593a57f74e61c438e1521f82cd757ee5d7e38/reports/2026-11-17-humanizer-comparison/README.md",
+          "sha256": "7202967733b5cbee7c9b3e01f665d67705916788b421a480324ebb6156fd4b7e",
+          "bytes": 8526
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "removedAdministrativeLines": 1,
+          "methodologicalTextChanged": false
+        }
+      },
+      {
+        "name": "summary.json",
+        "path": "methodology-archive/2026-11-17-humanizer-comparison/summary.json",
+        "url": "/methodology-archive/2026-11-17-humanizer-comparison/summary.json",
+        "sha256": "a78645f0df65128e9fc81e9f707ca5117696724ca52a11ff581f091c3212fe67",
+        "bytes": 9629,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "e96593a57f74e61c438e1521f82cd757ee5d7e38",
+          "path": "reports/2026-11-17-humanizer-comparison/data/summary.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e96593a57f74e61c438e1521f82cd757ee5d7e38/reports/2026-11-17-humanizer-comparison/data/summary.json",
+          "sha256": "63202373fd8885b5db0bfff9e7c3bfb24fc99307eaa8c818e6c164aa1aa68e47",
+          "bytes": 36520
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Methodological metadata and detector versions; aggregate result rows and administrative attribution omitted."
+        }
+      },
+      {
+        "name": "methodology.json",
+        "path": "methodology-archive/2026-11-17-humanizer-comparison/methodology.json",
+        "url": "/methodology-archive/2026-11-17-humanizer-comparison/methodology.json",
+        "sha256": "3a75c70b77f73b32318bd87a585ae4543fb8de57685a3a7a6780969b6dfac861",
+        "bytes": 2146,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "e96593a57f74e61c438e1521f82cd757ee5d7e38",
+          "path": "reports/2026-11-17-humanizer-comparison/data/methodology.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e96593a57f74e61c438e1521f82cd757ee5d7e38/reports/2026-11-17-humanizer-comparison/data/methodology.json",
+          "sha256": "3a75c70b77f73b32318bd87a585ae4543fb8de57685a3a7a6780969b6dfac861",
+          "bytes": 2146
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Original public scoring policy; administrative attribution omitted if present."
+        }
+      },
+      {
+        "name": "snapshot.json",
+        "path": "methodology-archive/2026-11-17-humanizer-comparison/snapshot.json",
+        "url": "/methodology-archive/2026-11-17-humanizer-comparison/snapshot.json",
+        "sha256": "5eab4771bc7f496ef2f55cc481c94efe40d91e4805a4702049d519cf2366a8e7",
+        "bytes": 15281,
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Combined public methodology metadata from the listed pinned source files."
+        }
+      }
+    ],
+    "snapshotUrl": "/methodology-archive/2026-11-17-humanizer-comparison/snapshot.json",
+    "manifestUrl": "/methodology-archive/2026-11-17-humanizer-comparison/manifest.json"
+  }
+}

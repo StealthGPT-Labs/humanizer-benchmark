@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "archivedAt": "2026-12-09",
+  "projectionVersion": "public-methodology-metadata-v1",
+  "entry": {
+    "id": "2026-10-22-humanizer-comparison",
+    "label": "October 22, 2026 — Eleven-humanizer comparison",
+    "cycle": "2026-10",
+    "runDate": "2026-10-22",
+    "archivedAt": "2026-12-09",
+    "status": "completed",
+    "methodologyVersion": "Not recorded in original report",
+    "description": "50 synthetic inputs from five source model families; six detector variants and four quality checks.",
+    "detectorNames": [
+      "Pangram",
+      "GPTZero",
+      "Originality.ai Turbo",
+      "Originality.ai 5.0",
+      "ZeroGPT",
+      "Winston AI"
+    ],
+    "source": {
+      "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+      "commit": "7b55a3aa92e33b4bbff4d06393c5a653b7f91561",
+      "path": "reports/2026-10-22-humanizer-comparison/README.md",
+      "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/7b55a3aa92e33b4bbff4d06393c5a653b7f91561/reports/2026-10-22-humanizer-comparison/README.md",
+      "sha256": "5f316fce1b844128bbd9ef9dbcd07c8648225fbb1ac677db0ada04da61229c50",
+      "bytes": 3502
+    },
+    "files": [
+      {
+        "name": "readme.md",
+        "path": "methodology-archive/2026-10-22-humanizer-comparison/readme.md",
+        "url": "/methodology-archive/2026-10-22-humanizer-comparison/readme.md",
+        "sha256": "5f316fce1b844128bbd9ef9dbcd07c8648225fbb1ac677db0ada04da61229c50",
+        "bytes": 3502,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "7b55a3aa92e33b4bbff4d06393c5a653b7f91561",
+          "path": "reports/2026-10-22-humanizer-comparison/README.md",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/7b55a3aa92e33b4bbff4d06393c5a653b7f91561/reports/2026-10-22-humanizer-comparison/README.md",
+          "sha256": "5f316fce1b844128bbd9ef9dbcd07c8648225fbb1ac677db0ada04da61229c50",
+          "bytes": 3502
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "removedAdministrativeLines": 0,
+          "methodologicalTextChanged": false
+        }
+      },
+      {
+        "name": "summary.json",
+        "path": "methodology-archive/2026-10-22-humanizer-comparison/summary.json",
+        "url": "/methodology-archive/2026-10-22-humanizer-comparison/summary.json",
+        "sha256": "0692de4ff603a6c499ac8a12cb5638e6a37838d5809d20b9b44d6fb2da836bcb",
+        "bytes": 11028,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "7b55a3aa92e33b4bbff4d06393c5a653b7f91561",
+          "path": "reports/2026-10-22-humanizer-comparison/data/summary.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/7b55a3aa92e33b4bbff4d06393c5a653b7f91561/reports/2026-10-22-humanizer-comparison/data/summary.json",
+          "sha256": "ae9a9b5d4620d3c9b972575a695e7d7917cebf71981aae8f195ce6b9e1db7bd4",
+          "bytes": 47976
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Methodological metadata and detector versions; aggregate result rows and administrative attribution omitted."
+        }
+      },
+      {
+        "name": "snapshot.json",
+        "path": "methodology-archive/2026-10-22-humanizer-comparison/snapshot.json",
+        "url": "/methodology-archive/2026-10-22-humanizer-comparison/snapshot.json",
+        "sha256": "fa872186eb3045e82c7ad9ac2bf93af3b743d5f876cc54d2ce1c845caa04c475",
+        "bytes": 14232,
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Combined public methodology metadata from the listed pinned source files."
+        }
+      }
+    ],
+    "snapshotUrl": "/methodology-archive/2026-10-22-humanizer-comparison/snapshot.json",
+    "manifestUrl": "/methodology-archive/2026-10-22-humanizer-comparison/manifest.json"
+  }
+}
