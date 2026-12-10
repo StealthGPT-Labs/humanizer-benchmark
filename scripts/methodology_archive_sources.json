@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "reports": [
+    {
+      "id": "2026-09-07-stealthgpt-super",
+      "label": "September 7, 2026 \u2014 StealthGPT Super",
+      "cycle": "2026-09",
+      "runDate": "2026-09-07",
+      "commit": "8b0c22bcfd47ad540fd240fd01c3c16002ce2a2d",
+      "description": "100 English production outputs; four detector APIs and five quality checks."
+    },
+    {
+      "id": "2026-09-08-humanizer-comparison",
+      "label": "September 8, 2026 \u2014 Four-humanizer comparison",
+      "cycle": "2026-09",
+      "runDate": "2026-09-08",
+      "commit": "f3085220fdfd196e5793d513ffe1e57500784cbe",
+      "description": "100 shared inputs per humanizer; three detectors and five quality checks."
+    },
+    {
+      "id": "2026-09-30-humanizer-comparison",
+      "label": "September 30, 2026 \u2014 Ten-humanizer comparison",
+      "cycle": "2026-09",
+      "runDate": "2026-09-30",
+      "commit": "ac2308d53722522ff94309aa25d09e19ddc29f99",
+      "description": "50 shared English inputs per humanizer; five detectors and four reported quality checks."
+    },
+    {
+      "id": "2026-10-22-humanizer-comparison",
+      "label": "October 22, 2026 \u2014 Eleven-humanizer comparison",
+      "cycle": "2026-10",
+      "runDate": "2026-10-22",
+      "commit": "7b55a3aa92e33b4bbff4d06393c5a653b7f91561",
+      "description": "50 synthetic inputs from five source model families; six detector variants and four quality checks."
+    },
+    {
+      "id": "2026-11-17-humanizer-comparison",
+      "label": "November 17, 2026 \u2014 Initial 15-humanizer release",
+      "cycle": "2026-11",
+      "runDate": "2026-11-17",
+      "commit": "e96593a57f74e61c438e1521f82cd757ee5d7e38",
+      "description": "50 frozen inputs per service; five weighted detectors, eight quality dimensions and the 70/30 overall formula."
+    },
+    {
+      "id": "2026-11-18-humanizer-comparison",
+      "label": "November 18, 2026 \u2014 Superhumanizer addition",
+      "cycle": "2026-11",
+      "runDate": "2026-11-18",
+      "commit": "b398999a505687c7ecebac17a9ef17dac2c8350f",
+      "description": "Adds 50 Superhumanizer outputs to the original November cohort; prior results are retained."
+    },
+    {
+      "id": "2026-11-26-humanizer-comparison",
+      "label": "November 26, 2026 \u2014 GPTHuman addition",
+      "cycle": "2026-11",
+      "runDate": "2026-11-26",
+      "commit": "d5f470a0bcdcf7dc4942deed8b25d6eace041a85",
+      "description": "Adds 50 GPTHuman outputs to the November cohort using the same frozen inputs and scoring rules."
+    },
+    {
+      "id": "2026-12-04-ink-comparison",
+      "label": "December 4, 2026 \u2014 Ink Strong follow-up",
+      "cycle": "2026-11",
+      "runDate": "2026-12-04",
+      "commit": "ff06750cbf87defb7e033db700a6a2af09e5aed7",
+      "description": "Adds 50 Ink Strong outputs on the November frozen inputs; the combined release contains 900 outputs from 18 services."
+    }
+  ]
+}

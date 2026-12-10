@@ -6,6 +6,10 @@ This repository publishes dated benchmarks of [StealthGPT](https://stealthgpt.ai
 
 The latest report compares 18 humanizers on 50 identical frozen inputs, including Ink Strong's December 4 follow-up. It publishes scores, source/output hash commitments, per-humanizer files and a standalone verifier, while withholding humanized text and internal quality logic. The overall score combines weighted detector bypass (70%) with eight-metric automated quality (30%). Earlier November outputs and scores are preserved unchanged. [Ink Strong results and verification](reports/2026-12-04-ink-comparison/).
 
+## Methodology history
+
+The [methodology archive](docs/methodology-archive.md) preserves each published edition's original settings and scoring rules, pinned source commit, and file hashes. Browse the [dated methodology pages](https://www.humanizereval.com/methodology/archive/) or the [machine-readable catalog](methodology-archive/index.json). New reports must be archived and pass the coverage check before publication.
+
 ## AI detectors
 
 Every output is evaluated through the APIs of:

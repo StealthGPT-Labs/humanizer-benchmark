@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-09-08-humanizer-comparison",
+  "label": "September 8, 2026 — Four-humanizer comparison",
+  "cycle": "2026-09",
+  "runDate": "2026-09-08",
+  "status": "completed",
+  "archivedAt": "2026-12-09",
+  "methodologyVersion": "Not recorded in original report",
+  "description": "100 shared inputs per humanizer; three detectors and five quality checks.",
+  "source": {
+    "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+    "commit": "f3085220fdfd196e5793d513ffe1e57500784cbe",
+    "path": "reports/2026-09-08-humanizer-comparison/README.md",
+    "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/f3085220fdfd196e5793d513ffe1e57500784cbe/reports/2026-09-08-humanizer-comparison/README.md",
+    "sha256": "8e589d2f7e0ab271c4e1dc8802297463d3d8fcd9e0f2a9c1a9752fe9f032fb6d",
+    "bytes": 2739
+  },
+  "summary": {
+    "schema_version": "1.2",
+    "report_id": "2026-09-08-humanizer-comparison",
+    "benchmark_date": "2026-09-08",
+    "timezone": "America/New_York",
+    "sample": {
+      "size": 100,
+      "language": "English",
+      "selection": "Same source texts for every humanizer",
+      "humanizers": [
+        {
+          "id": "stealth",
+          "name": "StealthGPT Super",
+          "humanizer_version": "Super, qualityMode quality"
+        },
+        {
+          "id": "undetectableai",
+          "name": "Undetectable.ai",
+          "humanizer_version": "University / General Writing / More Human"
+        },
+        {
+          "id": "aihumanize",
+          "name": "AIHumanize",
+          "humanizer_version": "Latest available on the benchmark date"
+        },
+        {
+          "id": "ryne",
+          "name": "Ryne",
+          "humanizer_version": "Latest available on the benchmark date"
+        }
+      ],
+      "text_disclosure": "Source and final text are not published"
+    },
+    "human_score_scale": "0 to 1; 0 is AI and 1 is human",
+    "strict_bypass_definition": "Human score above 50 percent",
+    "quality_benchmarks": {
+      "pass_definition": "No issue found in the dimension on delivered output",
+      "definitions": [
+        {
+          "benchmark": "Factual consistency",
+          "definition": "Key claims, numbers, citations, and named entities remain accurate and correctly attributed"
+        },
+        {
+          "benchmark": "Completeness",
+          "definition": "Important ideas and data from the source are retained"
+        },
+        {
+          "benchmark": "Naturalness",
+          "definition": "Wording is fluent and free of awkward or clunky phrasing"
+        },
+        {
+          "benchmark": "Syntax integrity",
+          "definition": "Sentences are grammatically complete and free of disruptive run-ons or punctuation errors"
+        },
+        {
+          "benchmark": "Stance preservation",
+          "definition": "The source's position, tone, and intent are not reversed or distorted"
+        }
+      ]
+    },
+    "detector_models": [
+      {
+        "detector": "Pangram",
+        "model_used": "v4"
+      },
+      {
+        "detector": "GPTZero",
+        "model_used": "latest",
+        "resolved_version": "2026-08-09-base"
+      },
+      {
+        "detector": "Originality.ai",
+        "model_used": "turbo"
+      }
+    ]
+  },
+  "methodology": null,
+  "projectionVersion": "public-methodology-metadata-v1",
+  "preservation": {
+    "sourceFiles": [
+      {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "f3085220fdfd196e5793d513ffe1e57500784cbe",
+        "path": "reports/2026-09-08-humanizer-comparison/README.md",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/f3085220fdfd196e5793d513ffe1e57500784cbe/reports/2026-09-08-humanizer-comparison/README.md",
+        "sha256": "8e589d2f7e0ab271c4e1dc8802297463d3d8fcd9e0f2a9c1a9752fe9f032fb6d",
+        "bytes": 2739
+      },
+      {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "f3085220fdfd196e5793d513ffe1e57500784cbe",
+        "path": "reports/2026-09-08-humanizer-comparison/data/summary.json",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/f3085220fdfd196e5793d513ffe1e57500784cbe/reports/2026-09-08-humanizer-comparison/data/summary.json",
+        "sha256": "63ba139546a308afc23000274748812c204ad931de45cea8efcb9196cfa02510",
+        "bytes": 10316
+      }
+    ],
+    "methodologicalReadmeTextChanged": false,
+    "administrativeReadmeLinesOmitted": 1,
+    "unknownHistoricalFields": "Fields absent from the source remain unreported; current defaults are never inserted."
+  }
+}

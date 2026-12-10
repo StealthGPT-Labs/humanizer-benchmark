@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.2",
+  "report_id": "2026-09-08-humanizer-comparison",
+  "benchmark_date": "2026-09-08",
+  "timezone": "America/New_York",
+  "sample": {
+    "size": 100,
+    "language": "English",
+    "selection": "Same source texts for every humanizer",
+    "humanizers": [
+      {
+        "id": "stealth",
+        "name": "StealthGPT Super",
+        "humanizer_version": "Super, qualityMode quality"
+      },
+      {
+        "id": "undetectableai",
+        "name": "Undetectable.ai",
+        "humanizer_version": "University / General Writing / More Human"
+      },
+      {
+        "id": "aihumanize",
+        "name": "AIHumanize",
+        "humanizer_version": "Latest available on the benchmark date"
+      },
+      {
+        "id": "ryne",
+        "name": "Ryne",
+        "humanizer_version": "Latest available on the benchmark date"
+      }
+    ],
+    "text_disclosure": "Source and final text are not published"
+  },
+  "human_score_scale": "0 to 1; 0 is AI and 1 is human",
+  "strict_bypass_definition": "Human score above 50 percent",
+  "quality_benchmarks": {
+    "pass_definition": "No issue found in the dimension on delivered output",
+    "definitions": [
+      {
+        "benchmark": "Factual consistency",
+        "definition": "Key claims, numbers, citations, and named entities remain accurate and correctly attributed"
+      },
+      {
+        "benchmark": "Completeness",
+        "definition": "Important ideas and data from the source are retained"
+      },
+      {
+        "benchmark": "Naturalness",
+        "definition": "Wording is fluent and free of awkward or clunky phrasing"
+      },
+      {
+        "benchmark": "Syntax integrity",
+        "definition": "Sentences are grammatically complete and free of disruptive run-ons or punctuation errors"
+      },
+      {
+        "benchmark": "Stance preservation",
+        "definition": "The source's position, tone, and intent are not reversed or distorted"
+      }
+    ]
+  },
+  "detector_models": [
+    {
+      "detector": "Pangram",
+      "model_used": "v4"
+    },
+    {
+      "detector": "GPTZero",
+      "model_used": "latest",
+      "resolved_version": "2026-08-09-base"
+    },
+    {
+      "detector": "Originality.ai",
+      "model_used": "turbo"
+    }
+  ]
+}

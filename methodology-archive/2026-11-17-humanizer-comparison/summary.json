@@ -1,0 +1,292 @@
+{
+  "schema_version": "2.0",
+  "report_id": "2026-11-17-humanizer-comparison",
+  "benchmark_date": "2026-11-17",
+  "collection_started": "2026-11-16",
+  "timezone": "America/Los_Angeles",
+  "sample": {
+    "size": 50,
+    "language": "English",
+    "selection": "Same 50 frozen synthetic inputs for every humanizer",
+    "source_models": [
+      {
+        "model": "anthropic/claude-sonnet-5.5",
+        "texts": 10
+      },
+      {
+        "model": "deepseek/deepseek-v4.1-flash",
+        "texts": 10
+      },
+      {
+        "model": "google/gemini-4-argon",
+        "texts": 10
+      },
+      {
+        "model": "openai/gpt-6.1-sol",
+        "texts": 10
+      },
+      {
+        "model": "x-ai/grok-4.7",
+        "texts": 10
+      }
+    ],
+    "input_words_per_humanizer": 34763,
+    "humanizers": [
+      {
+        "id": "phrasly",
+        "name": "Phrasly Ultra",
+        "slug": "phrasly",
+        "url": "https://phrasly.ai",
+        "settings": "Ultra; Max mode; account access verified during collection",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"mode\": \"max\", \"stream\": false, \"text\": \"<SOURCE_TEXT>\"}"
+        ]
+      },
+      {
+        "id": "stealth",
+        "name": "StealthGPT Super",
+        "slug": "stealthgpt",
+        "url": "https://stealthgpt.ai",
+        "settings": "Super; rephrase=true; qualityMode=quality; outputFormat=text",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"model\": \"super\", \"outputFormat\": \"text\", \"qualityMode\": \"quality\", \"rephrase\": true, \"text\": \"<SOURCE_TEXT>\"}"
+        ]
+      },
+      {
+        "id": "writehuman",
+        "name": "WriteHuman",
+        "slug": "writehuman",
+        "url": "https://writehuman.ai",
+        "settings": "Enhanced",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"enhanced\": true, \"text\": \"<SOURCE_TEXT>\"}"
+        ]
+      },
+      {
+        "id": "rephrasy",
+        "name": "Rephrasy",
+        "slug": "rephrasy",
+        "url": "https://rephrasy.ai",
+        "settings": "Superstealth",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"costs\": true, \"input_format\": \"text\", \"model\": \"superstealth\", \"text\": \"<SOURCE_TEXT>\", \"words\": true}"
+        ]
+      },
+      {
+        "id": "undetectableai",
+        "name": "Undetectable.ai",
+        "slug": "undetectable-ai",
+        "url": "https://undetectable.ai",
+        "settings": "v11sr; University; General Writing; More Human",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"content\": \"<SOURCE_TEXT>\", \"model\": \"v11sr\", \"purpose\": \"General Writing\", \"readability\": \"University\", \"strength\": \"More Human\"}"
+        ]
+      },
+      {
+        "id": "clever",
+        "name": "Clever Humanizer",
+        "slug": "clever-humanizer",
+        "url": "https://cleverhumanizer.ai",
+        "settings": "Normal; automatic Best Pick",
+        "collection_method": "web interface",
+        "capture_mode_labels": [
+          "Normal; automatic Best Pick"
+        ]
+      },
+      {
+        "id": "zerogpt-humanizer",
+        "name": "ZeroGPT Humanizer",
+        "slug": "zerogpt-humanizer",
+        "url": "https://zerogpt.com/ai-humanizer",
+        "settings": "v11sr; University; General Writing; More Human",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"humanizerModel\": \"v11sr\", \"humanizerPurpose\": \"General Writing\", \"humanizerReadability\": \"University\", \"humanizerStrength\": \"More Human\", \"skipRealtime\": 1, \"string\": \"<SOURCE_TEXT>\"}"
+        ]
+      },
+      {
+        "id": "bypassgpt",
+        "name": "BypassGPT",
+        "slug": "bypassgpt",
+        "url": "https://bypassgpt.ai",
+        "settings": "Enhanced",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"input\": \"<SOURCE_TEXT>\", \"model_type\": \"Enhanced\"}"
+        ]
+      },
+      {
+        "id": "grubby",
+        "name": "Grubby",
+        "slug": "grubby",
+        "url": "https://grubby.ai",
+        "settings": "Academic",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"mode\": \"academic\"}"
+        ]
+      },
+      {
+        "id": "grammarly-pro",
+        "name": "Grammarly Pro",
+        "slug": "grammarly-pro",
+        "url": "https://grammarly.com",
+        "settings": "Pro; The Naturalist; only Humanizer rewrites applied",
+        "collection_method": "web interface",
+        "capture_mode_labels": [
+          "Docs Humanizer agent; The Naturalist; all 10 suggestions accepted",
+          "Docs Humanizer agent; The Naturalist; all 11 suggestions accepted",
+          "Docs Humanizer agent; The Naturalist; all 12 suggestions accepted",
+          "Docs Humanizer agent; The Naturalist; all 13 suggestions accepted",
+          "Docs Humanizer agent; The Naturalist; all 14 suggestions accepted",
+          "Docs Humanizer agent; The Naturalist; all 6 suggestions accepted",
+          "Docs Humanizer agent; The Naturalist; all 7 suggestions accepted",
+          "Docs Humanizer agent; The Naturalist; all 8 suggestions accepted",
+          "Docs Humanizer agent; The Naturalist; all 9 suggestions accepted"
+        ]
+      },
+      {
+        "id": "humbot",
+        "name": "Humbot",
+        "slug": "humbot",
+        "url": "https://humbot.ai",
+        "settings": "Advanced",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"input\": \"<SOURCE_TEXT>\", \"model_type\": \"Advanced\"}"
+        ]
+      },
+      {
+        "id": "solvely",
+        "name": "Solvely",
+        "slug": "solvely",
+        "url": "https://solvely.ai",
+        "settings": "Humanize; Original result",
+        "collection_method": "web interface",
+        "capture_mode_labels": [
+          "Humanize; result Original"
+        ]
+      },
+      {
+        "id": "rewriteai",
+        "name": "RewriteAI",
+        "slug": "rewriteai",
+        "url": "https://rewriteai.com",
+        "settings": "Single available API model",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"text\": \"<SOURCE_TEXT>\"}"
+        ]
+      },
+      {
+        "id": "quillbot",
+        "name": "QuillBot",
+        "slug": "quillbot",
+        "url": "https://quillbot.com",
+        "settings": "Premium; Standard",
+        "collection_method": "web interface",
+        "capture_mode_labels": [
+          "Premium; Standard"
+        ]
+      },
+      {
+        "id": "hix",
+        "name": "HIX Bypass",
+        "slug": "hix-bypass",
+        "url": "https://hixbypass.com",
+        "settings": "Latest",
+        "collection_method": "API",
+        "capture_mode_labels": [
+          "{\"input\": \"<SOURCE_TEXT>\", \"mode\": \"Latest\"}"
+        ]
+      }
+    ],
+    "text_disclosure": "Synthetic source text and generation prompts are public. Humanized outputs, raw vendor responses and internal quality evaluation instructions are not published."
+  },
+  "outputs": 750,
+  "detector_scans": 3750,
+  "detectors": [
+    {
+      "id": "pangram",
+      "name": "Pangram",
+      "version": "4.1",
+      "weight_percent": 40,
+      "pass_rule": "pangram_prediction == Human",
+      "observed_versions": [
+        "4.1"
+      ]
+    },
+    {
+      "id": "gptzero",
+      "name": "GPTZero",
+      "version": "5.0b / 2026-11-04-base",
+      "weight_percent": 30,
+      "pass_rule": "gptzero_predicted_class == human",
+      "observed_versions": [
+        "2026-11-04-base"
+      ]
+    },
+    {
+      "id": "originality",
+      "name": "Originality.ai 5.0",
+      "version": "model-5.0",
+      "weight_percent": 20,
+      "pass_rule": "originality_prediction_label == human",
+      "observed_versions": [
+        "model-5.0"
+      ]
+    },
+    {
+      "id": "winston",
+      "name": "Winston AI",
+      "version": "5.2",
+      "weight_percent": 5,
+      "pass_rule": "winston_human_score >= 80; benchmark mapping, not a native categorical verdict",
+      "observed_versions": [
+        "5.2"
+      ]
+    },
+    {
+      "id": "zerogpt",
+      "name": "ZeroGPT",
+      "version": "vendor-managed; public version identifier unavailable",
+      "weight_percent": 5,
+      "pass_rule": "Unqualified Human Written or Most Likely Human written feedback only",
+      "observed_versions": []
+    }
+  ],
+  "scoring": {
+    "bypass_detector_weights_percent": {
+      "pangram": 40,
+      "gptzero": 30,
+      "originality": 20,
+      "winston": 5,
+      "zerogpt": 5
+    },
+    "quality_weights_percent": {
+      "meaning": 20,
+      "factual_consistency": 10,
+      "hallucination_free": 5,
+      "completeness": 10,
+      "stance_preservation": 5,
+      "readability": 25,
+      "grammar_syntax": 10,
+      "structure": 15
+    },
+    "overall_weights_percent": {
+      "humanization": 70,
+      "quality": 30
+    },
+    "overall_formula": "0.70 * weighted_bypass_score + 0.30 * provisional_quality_score",
+    "native_human_score_scale": "0 to 100; vendor semantics differ and are not averaged across vendors",
+    "policy_status": "Weights revised after results; editorial policy, not preregistered or calibrated to a common false-positive rate"
+  },
+  "quality_status": "provisional automated scores; no independent human adjudication",
+  "evidence_review_outputs": 602,
+  "verification_scope": "Public verification checks file integrity, frozen-source hashes, row coverage, output commitments and aggregate arithmetic. Output commitments alone do not establish independent provider authenticity or expose the private output text."
+}

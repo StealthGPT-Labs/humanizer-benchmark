@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-09-07-stealthgpt-super",
+  "label": "September 7, 2026 — StealthGPT Super",
+  "cycle": "2026-09",
+  "runDate": "2026-09-07",
+  "status": "completed",
+  "archivedAt": "2026-12-09",
+  "methodologyVersion": "Not recorded in original report",
+  "description": "100 English production outputs; four detector APIs and five quality checks.",
+  "source": {
+    "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+    "commit": "8b0c22bcfd47ad540fd240fd01c3c16002ce2a2d",
+    "path": "reports/2026-09-07-stealthgpt-super/README.md",
+    "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/8b0c22bcfd47ad540fd240fd01c3c16002ce2a2d/reports/2026-09-07-stealthgpt-super/README.md",
+    "sha256": "81f7fe0044ffdaf514043614a3968eedd9ee9218cdcc40f1178fde5ef83dd26f",
+    "bytes": 1190
+  },
+  "summary": {
+    "schema_version": "1.2",
+    "report_id": "2026-09-07-stealthgpt-super",
+    "benchmark_date": "2026-09-07",
+    "timezone": "America/New_York",
+    "sample": {
+      "size": 100,
+      "language": "English",
+      "selection": "Random production sample",
+      "humanizer": "StealthGPT Super",
+      "humanizer_version": "Latest available on the benchmark date",
+      "text_disclosure": "Source and final text are not published"
+    },
+    "human_score_scale": "0 to 1; 0 is AI and 1 is human",
+    "strict_bypass_definition": "Detector returned an overall human verdict; Mixed does not count",
+    "quality_benchmarks": {
+      "pass_definition": "No issue remained in the dimension after automated inspection, correction, and re-inspection",
+      "definitions": [
+        {
+          "benchmark": "Factual consistency",
+          "definition": "Key claims, numbers, citations, and named entities remain accurate and correctly attributed"
+        },
+        {
+          "benchmark": "Completeness",
+          "definition": "Important ideas and data from the source are retained"
+        },
+        {
+          "benchmark": "Naturalness",
+          "definition": "Wording is fluent and free of awkward or clunky phrasing"
+        },
+        {
+          "benchmark": "Syntax integrity",
+          "definition": "Sentences are grammatically complete and free of disruptive run-ons or punctuation errors"
+        },
+        {
+          "benchmark": "Stance preservation",
+          "definition": "The source's position, tone, and intent are not reversed or distorted"
+        }
+      ]
+    },
+    "detector_models": [
+      {
+        "detector": "Pangram",
+        "model_used": "v4"
+      },
+      {
+        "detector": "GPTZero",
+        "model_used": "latest",
+        "resolved_version": "2026-08-09-base"
+      },
+      {
+        "detector": "Winston AI",
+        "model_used": "latest",
+        "resolved_version": "4.18"
+      },
+      {
+        "detector": "Originality.ai",
+        "model_used": "turbo"
+      }
+    ]
+  },
+  "methodology": null,
+  "projectionVersion": "public-methodology-metadata-v1",
+  "preservation": {
+    "sourceFiles": [
+      {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "8b0c22bcfd47ad540fd240fd01c3c16002ce2a2d",
+        "path": "reports/2026-09-07-stealthgpt-super/README.md",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/8b0c22bcfd47ad540fd240fd01c3c16002ce2a2d/reports/2026-09-07-stealthgpt-super/README.md",
+        "sha256": "81f7fe0044ffdaf514043614a3968eedd9ee9218cdcc40f1178fde5ef83dd26f",
+        "bytes": 1190
+      },
+      {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "8b0c22bcfd47ad540fd240fd01c3c16002ce2a2d",
+        "path": "reports/2026-09-07-stealthgpt-super/data/summary.json",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/8b0c22bcfd47ad540fd240fd01c3c16002ce2a2d/reports/2026-09-07-stealthgpt-super/data/summary.json",
+        "sha256": "644311e1bf7a0b8c579f84d300e6a110b9001330940dba1a323aae7b55a279d4",
+        "bytes": 3146
+      }
+    ],
+    "methodologicalReadmeTextChanged": false,
+    "administrativeReadmeLinesOmitted": 1,
+    "unknownHistoricalFields": "Fields absent from the source remain unreported; current defaults are never inserted."
+  }
+}

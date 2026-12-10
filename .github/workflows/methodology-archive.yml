@@ -1,0 +1,29 @@
+name: Methodology archive
+
+"on":
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify reports and archived methodologies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out full report history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test public report and archive verifiers
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Verify archived sources and complete report coverage
+        run: python3 scripts/archive_methodology.py verify --repository . --require-report-coverage

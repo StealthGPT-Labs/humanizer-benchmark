@@ -1,0 +1,464 @@
+{
+  "schema_version": "1.3",
+  "report_id": "2026-10-22-humanizer-comparison",
+  "benchmark_date": "2026-10-22",
+  "timezone": "America/New_York",
+  "sample": {
+    "size": 50,
+    "language": "English",
+    "source": "Synthetic texts written by AI models for this benchmark",
+    "source_models": [
+      "GPT-6.1 Sol (10)",
+      "Claude Sonnet 5.5 (10)",
+      "Gemini 4 Argon (10)",
+      "Grok 4.7 (10)",
+      "DeepSeek V4.1 Flash (10)"
+    ],
+    "selection": "Same source texts for every humanizer",
+    "humanizers": [
+      {
+        "id": "stealth",
+        "name": "StealthGPT",
+        "humanizer_version": "Super, quality mode, API"
+      },
+      {
+        "id": "phrasly",
+        "name": "Phrasly",
+        "humanizer_version": "Standard model, API default (Phrasly Ultra not enabled on the account)"
+      },
+      {
+        "id": "rephrasy",
+        "name": "Rephrasy",
+        "humanizer_version": "v4"
+      },
+      {
+        "id": "undetectableai",
+        "name": "Undetectable.ai",
+        "humanizer_version": "University / General Writing / More Human, v11sr"
+      },
+      {
+        "id": "ryne",
+        "name": "Ryne",
+        "humanizer_version": "Aggressive, beast mode"
+      },
+      {
+        "id": "hix",
+        "name": "HIX Bypass",
+        "humanizer_version": "Latest"
+      },
+      {
+        "id": "humbot",
+        "name": "Humbot",
+        "humanizer_version": "Advanced"
+      },
+      {
+        "id": "bypassgpt",
+        "name": "BypassGPT",
+        "humanizer_version": "Enhanced"
+      },
+      {
+        "id": "writehuman",
+        "name": "WriteHuman",
+        "humanizer_version": "API default"
+      },
+      {
+        "id": "grubby",
+        "name": "Grubby",
+        "humanizer_version": "Academic"
+      },
+      {
+        "id": "rewriteai",
+        "name": "RewriteAI",
+        "humanizer_version": "API default, passages of up to 280 words (300-word API limit)"
+      }
+    ],
+    "text_disclosure": "Source texts are published in data/source-texts.csv; humanized outputs are not"
+  },
+  "human_score_scale": "0 to 1; 0 is AI and 1 is human",
+  "strict_bypass_definition": "Human score above 50 percent",
+  "baseline_results": [
+    {
+      "humanizer": "No humanizer (source text)",
+      "detector": "Pangram",
+      "model_used": "v4",
+      "evaluated_outputs": 50,
+      "mean_human_score": 0.0,
+      "mean_human_score_percent": 0.0,
+      "median_human_score": 0.0,
+      "median_human_score_percent": 0.0,
+      "strict_bypass_count": 0,
+      "strict_bypass_rate_percent": 0.0,
+      "resolved_version": "4.1"
+    },
+    {
+      "humanizer": "No humanizer (source text)",
+      "detector": "GPTZero",
+      "model_used": "latest",
+      "evaluated_outputs": 50,
+      "mean_human_score": 0.0,
+      "mean_human_score_percent": 0.0,
+      "median_human_score": 0.0,
+      "median_human_score_percent": 0.0,
+      "strict_bypass_count": 0,
+      "strict_bypass_rate_percent": 0.0,
+      "resolved_version": "2026-10-07-base"
+    },
+    {
+      "humanizer": "No humanizer (source text)",
+      "detector": "Originality.ai Turbo",
+      "model_used": "turbo",
+      "evaluated_outputs": 50,
+      "mean_human_score": 0.005132,
+      "mean_human_score_percent": 0.5132,
+      "median_human_score": 0.0002,
+      "median_human_score_percent": 0.02,
+      "strict_bypass_count": 0,
+      "strict_bypass_rate_percent": 0.0,
+      "resolved_version": "turbo"
+    },
+    {
+      "humanizer": "No humanizer (source text)",
+      "detector": "Originality.ai 5.0",
+      "model_used": "model-5.0",
+      "evaluated_outputs": 50,
+      "mean_human_score": 0.0312,
+      "mean_human_score_percent": 3.12,
+      "median_human_score": 0.03,
+      "median_human_score_percent": 3.0,
+      "strict_bypass_count": 0,
+      "strict_bypass_rate_percent": 0.0,
+      "resolved_version": "model-5.0"
+    },
+    {
+      "humanizer": "No humanizer (source text)",
+      "detector": "ZeroGPT",
+      "model_used": "default",
+      "evaluated_outputs": 50,
+      "mean_human_score": 0.12988,
+      "mean_human_score_percent": 12.988,
+      "median_human_score": 0.0955,
+      "median_human_score_percent": 9.55,
+      "strict_bypass_count": 1,
+      "strict_bypass_rate_percent": 2.0
+    },
+    {
+      "humanizer": "No humanizer (source text)",
+      "detector": "Winston AI",
+      "model_used": "latest",
+      "evaluated_outputs": 50,
+      "mean_human_score": 0.000312,
+      "mean_human_score_percent": 0.0312,
+      "median_human_score": 0.0,
+      "median_human_score_percent": 0.0,
+      "strict_bypass_count": 0,
+      "strict_bypass_rate_percent": 0.0,
+      "resolved_version": "5.0"
+    }
+  ],
+  "originality_5_verdicts": [
+    {
+      "humanizer": "StealthGPT",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 15,
+          "percent": 30.0
+        },
+        {
+          "label": "Mixed",
+          "count": 6,
+          "percent": 12.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 29,
+          "percent": 58.0
+        }
+      ]
+    },
+    {
+      "humanizer": "Phrasly",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 4,
+          "percent": 8.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 46,
+          "percent": 92.0
+        }
+      ]
+    },
+    {
+      "humanizer": "Rephrasy",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 23,
+          "percent": 46.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 27,
+          "percent": 54.0
+        }
+      ]
+    },
+    {
+      "humanizer": "Undetectable.ai",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 13,
+          "percent": 26.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 37,
+          "percent": 74.0
+        }
+      ]
+    },
+    {
+      "humanizer": "Ryne",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 50,
+          "percent": 100.0
+        }
+      ]
+    },
+    {
+      "humanizer": "HIX Bypass",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 50,
+          "percent": 100.0
+        }
+      ]
+    },
+    {
+      "humanizer": "Humbot",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 1,
+          "percent": 2.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 49,
+          "percent": 98.0
+        }
+      ]
+    },
+    {
+      "humanizer": "BypassGPT",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 1,
+          "percent": 2.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 49,
+          "percent": 98.0
+        }
+      ]
+    },
+    {
+      "humanizer": "WriteHuman",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 12,
+          "percent": 24.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 38,
+          "percent": 76.0
+        }
+      ]
+    },
+    {
+      "humanizer": "Grubby",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 3,
+          "percent": 6.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 47,
+          "percent": 94.0
+        }
+      ]
+    },
+    {
+      "humanizer": "RewriteAI",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 50,
+          "percent": 100.0
+        }
+      ]
+    },
+    {
+      "humanizer": "No humanizer (source text)",
+      "evaluated_outputs": 50,
+      "verdicts": [
+        {
+          "label": "Likely Original",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Mixed",
+          "count": 0,
+          "percent": 0.0
+        },
+        {
+          "label": "Likely AI",
+          "count": 50,
+          "percent": 100.0
+        }
+      ]
+    }
+  ],
+  "quality_benchmarks": {
+    "pass_definition": "No issue found in the dimension on delivered output",
+    "definitions": [
+      {
+        "benchmark": "Factual consistency",
+        "definition": "Key claims, numbers, citations, and named entities remain accurate and correctly attributed"
+      },
+      {
+        "benchmark": "Naturalness",
+        "definition": "Wording is fluent and free of awkward or clunky phrasing"
+      },
+      {
+        "benchmark": "Syntax integrity",
+        "definition": "Sentences are grammatically complete and free of disruptive run-ons or punctuation errors"
+      },
+      {
+        "benchmark": "Stance preservation",
+        "definition": "The source's position, tone, and intent are not reversed or distorted"
+      }
+    ]
+  },
+  "detector_models": [
+    {
+      "detector": "Pangram",
+      "model_used": "v4",
+      "resolved_version": "4.1"
+    },
+    {
+      "detector": "GPTZero",
+      "model_used": "latest",
+      "resolved_version": "2026-10-07-base"
+    },
+    {
+      "detector": "Originality.ai Turbo",
+      "model_used": "turbo",
+      "resolved_version": "turbo"
+    },
+    {
+      "detector": "Originality.ai 5.0",
+      "model_used": "model-5.0",
+      "resolved_version": "model-5.0"
+    },
+    {
+      "detector": "ZeroGPT",
+      "model_used": "default"
+    },
+    {
+      "detector": "Winston AI",
+      "model_used": "latest",
+      "resolved_version": "5.0"
+    }
+  ]
+}
