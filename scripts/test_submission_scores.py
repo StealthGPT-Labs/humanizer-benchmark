@@ -1,5 +1,6 @@
 """Exercise the offline reviewer using the existing public score records."""
 import csv
+import io
 import json
 import tempfile
 import unittest
@@ -65,6 +66,31 @@ class ReviewerScores(unittest.TestCase):
             self.export(rows)
             with self.assertRaises(ValueError):
                 review_scores(self.manifest(), self.csv)
+
+    def test_report_only_contains_checked_contributor_columns(self):
+        rows = [dict(row, humanizer="=UNTRUSTED()") for row in self.rows["ecogpt"]]
+        doc = dict(self.manifest(), name="=UNTRUSTED()")
+        self.export(rows[::-1])
+        report = io.StringIO()
+        review_scores(doc, self.csv, report=report)
+        self.assertNotIn("UNTRUSTED", report.getvalue())
+        report.seek(0)
+        result = csv.DictReader(report)
+        detectors = ("pangram", "gptzero", "originality", "copyleaks", "winston", "zerogpt", "wasitaigenerated")
+        expected = [
+            "sample_id", "source_sha256", "output_sha256", "detectors_passed",
+            "all_seven_passed", "weighted_strict_bypass_pct", "quality_score", "base_overall_score",
+            *(f"{d}_{field}" for d in detectors
+              for field in ("returned_model", "human_score", "verdict", "strict_human")),
+            "readability", "meaning", "structure", "factual_consistency",
+            "completeness", "grammar_syntax", "hallucination_free", "stance_preservation",
+        ]
+        self.assertEqual(result.fieldnames, expected)
+        for original, saved in zip(rows, result, strict=True):
+            for key in expected:
+                if key in original:
+                    self.assertEqual(saved[key], original[key])
+            self.assertFalse(any(v.startswith(("=", "+", "-", "@")) for v in saved.values()))
 
     def test_reject_one_inconsistent_field(self):
         rows = self.rows["ecogpt"]

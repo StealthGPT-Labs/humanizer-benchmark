@@ -24,14 +24,20 @@ This checks all 50 IDs, input and output hashes, counts and the full attachment 
 
 ```sh
 python3 scripts/submissions.py review private/example-writer-v2.json \
-  private/upload.json --scores private/reviewer-scores.csv
+  private/upload.json --scores private/reviewer-scores.csv --report
 ```
 
 This separately checks the reviewer’s CSV against the texts and recomputes the seven pass rates, eight metric averages and base result. The verifier knows the model IDs and verdict labels in the December 19 report. Investigate any unfamiliar label against the archived rules before accepting it. A passing check alone cannot authenticate provider responses.
 
+## Return the scores
+
+The command checks every row before writing `private/example-writer-v2/results.csv`. It will not overwrite an earlier report. Keep a separate private working directory for each revision. Confirm that the IDs and hashes match the reviewed commit, that you have 50 rows and that the totals agree with the private evaluation. Resolve discrepancies before sending anything.
+
+Reply to the verified work address from the original submission receipt. Check the recipient against the verification record and attach only the generated `results.csv`. Include the PR number, the verified commit and the three averages for weighted bypass, quality and base score. Explain that the base excludes any finalist bonus and that publication requires separate approval. Keep the upload, private evidence and judge reports out of replies and PR comments. Record delivery privately.
+
 ## Approve and release
 
 - Compare the unrounded result with the latest verified field. The helper flags the December 19 cutoff, including ties. Recheck the current standings if more entries have joined. Apply the edition’s tie rules. If the finalist set changes, run the full blind comparison with the new finalists before assigning bonuses. Never transfer an earlier vote share to a new finalist.
-- Record the verified result, the reviewer's name, the reviewed head SHA and any exceptions in the review. Request changes for mismatches. Recheck a changed head and matching upload before approval. Merge only after a maintainer confirms the evidence and scores.
+- Record the verified result, the reviewer's name, the reviewed head SHA and any exceptions in the review. Request changes for mismatches. Recheck a changed head and matching upload before approval. The code owner for `/submissions/` must approve the current revision and the `commitments` check must pass before merge. New commits dismiss old approvals.
 - Publish a new dated report with the updated leaderboard, score rows, hashes, archived methodology URL and commit-pinned verification sources. Preserve earlier reports and their rules. Verify archive hashes, coverage and the website before releasing a profile. Never publish the private upload or internal judging logic.
 - Merging a submission has no production side effects. No paid runs, account changes or website deployments start from this workflow.

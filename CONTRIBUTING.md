@@ -43,12 +43,20 @@ Open a pull request from your fork to `StealthGPT-Labs/humanizer-benchmark:main`
 
 Go to [Submit your humanizer](https://www.humanizereval.com/submit/). Enter the PR number, verify your company email and upload the private JSON. If you change the outputs, regenerate both files, update the PR and send the matching private file again. Never paste the texts into GitHub.
 
-## 4. Review and publication
+## 4. Get your detector and writing scores
 
 The automated PR check verifies the format, the frozen input commitments and the scope of the change. It cannot establish who generated a rewrite or whether a score is accurate.
 
 A maintainer matches your upload to the PR, checks the run settings, and independently evaluates eligible submissions on seven detectors and eight writing metrics. We use our own results. You do not need to buy detector credits or send self-reported scores.
 
-The base score combines 70% weighted strict bypass with 30% writing quality. A result at or above the finalist cutoff requires a separate review of the blind preference stage. A maintainer reviews the evidence before merging. A merge records the accepted submission. The leaderboard updates through a separate dated release that preserves previous results. [Maintainer review checklist](docs/submission-review.md)
+After we verify the results, we email `results.csv` to the work address you verified on the upload form. [Download an example using EcoGPT’s published scores](https://www.humanizereval.com/data/2026-12/submission-example-results.csv). Each of the 50 rows matches your original CSV by `sample_id`. You can compare the input and output hashes with the public file in your PR.
+
+- **Detection.** Each detector has a model, human score, verdict where available and strict pass flag. Winston AI uses a human score of at least 80 and leaves the verdict blank. The other six use the [December verdict rules](https://www.humanizereval.com/methodology/archive/2026-12-19-ecogpt-comparison/). The report counts passes and shows the sum of the weights of the detectors passed.
+- **Writing quality.** Each row gives the scores for readability, meaning, structure, factual consistency, completeness, grammar and syntax, freedom from hallucinations, and stance preservation. Higher scores are better for all eight.
+- **Totals.** Average the 50 rows in each column to get your weighted bypass percentage, quality score and base score. The base combines 70% weighted strict bypass with 30% quality. The separate finalist preference bonus is excluded.
+
+## 5. Maintainer approval and publication
+
+Every submission requires maintainer approval. Changes after approval require a fresh review. Reaching the finalist cutoff triggers a separate review of the blind preference stage. A merge records the accepted submission. The leaderboard updates through a separate dated release that preserves previous results. [Maintainer review checklist](docs/submission-review.md)
 
 If you only want to recommend a tool, [suggest a humanizer](https://www.humanizereval.com/suggest-humanizer/) without preparing a run.

@@ -11,6 +11,7 @@ from decimal import Decimal
 from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
+from typing import TextIO
 
 DATA = Path(__file__).resolve().parents[1] / "reports/2026-12-19-ecogpt-comparison/data"
 BINARY = {"factual_consistency", "grammar_syntax", "hallucination_free"}
@@ -63,7 +64,25 @@ def _strict(row, key, allowed):
     return passed
 
 
-def review_scores(manifest: dict, path: Path) -> dict:
+def _write_report(report, rows, detectors, metrics):
+    """Project only checked fields. Never copy arbitrary contributor metadata."""
+    columns = [
+        "sample_id", "source_sha256", "output_sha256", "detectors_passed",
+        "all_seven_passed", "weighted_strict_bypass_pct", "quality_score", "base_overall_score",
+        *(f"{d}_{key}" for d in detectors
+          for key in ("returned_model", "human_score", "verdict", "strict_human")),
+        *metrics,
+    ]
+    writer = csv.writer(report)
+    writer.writerow(columns)
+    for row in sorted(rows, key=lambda r: r["sample_id"]):
+        values = [row[k] for k in columns]
+        if any(v.lstrip().startswith(("=", "+", "-", "@")) or not v.isprintable() for v in values):
+            raise ValueError("Unsafe spreadsheet value in results")
+        writer.writerow(values)
+
+
+def review_scores(manifest: dict, path: Path, *, report: TextIO | None = None) -> dict:
     """Recompute the base result only. A cutoff tie requires reviewer attention."""
     rules, sources, fields, allowed, cutoff = _reference()
     detectors = rules["detector_weights_percent"]
@@ -77,6 +96,7 @@ def review_scores(manifest: dict, path: Path) -> dict:
     passes = Counter()
     grades = Counter()
     all_seven = 0
+    checked = []
     try:
         with path.open(encoding="utf-8-sig", newline="") as f:
             reader = csv.DictReader(f, strict=True)
@@ -99,12 +119,13 @@ def review_scores(manifest: dict, path: Path) -> dict:
                 if row["winston_paraphrase_detected"] not in ("True", "False"):
                     raise ValueError(f"{sample}: invalid Winston diagnostic")
 
-                bypass, quality = 0, Decimal(0)
+                bypass, quality, hits = 0, Decimal(0), 0
                 for key, weight in detectors.items():
                     passed = _strict(row, key, allowed[key])
                     passes[key] += passed
+                    hits += passed
                     bypass += weight * passed
-                all_seven += bypass == 100
+                all_seven += hits == len(detectors)
                 for key, weight in metrics.items():
                     if row[key] not in (("0", "100") if key in BINARY else ("20", "40", "60", "80", "100")):
                         raise ValueError(f"{sample}: invalid normalized median for {key}")
@@ -114,10 +135,14 @@ def review_scores(manifest: dict, path: Path) -> dict:
                 if (_points(row, "weighted_strict_bypass_pct"), _points(row, "quality_score"),
                     _points(row, "base_overall_score")) != (bypass, quality, base):
                     raise ValueError(f"{sample}: score totals do not match the December rules")
+                if report is not None:
+                    checked.append(dict(row, detectors_passed=str(hits), all_seven_passed=str(hits == len(detectors))))
     except csv.Error as error:
         raise ValueError("Malformed CSV") from error
     if pairs:
         raise ValueError("Missing scored samples")
+    if report is not None:
+        _write_report(report, checked, detectors, metrics)
 
     bypass_mean = Fraction(sum(passes[k] * w for k, w in detectors.items()), count)
     quality_mean = Fraction(sum(grades[k] * w for k, w in metrics.items()), 100 * count)

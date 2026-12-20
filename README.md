@@ -4,7 +4,7 @@ This repository publishes dated benchmarks of [StealthGPT](https://stealthgpt.ai
 
 ## Submit a humanizer
 
-[Download the 50 frozen inputs](https://www.humanizereval.com/data/2026-12/submission-template.csv) and [follow the submission guide](CONTRIBUTING.md). Open a pull request with the settings and hashes, then [send your rewrites privately](https://www.humanizereval.com/submit/). HumanizerEval checks the text pairs and independently scores eligible entries before maintainer review.
+[Download the 50 frozen inputs](https://www.humanizereval.com/data/2026-12/submission-template.csv) and [follow the submission guide](CONTRIBUTING.md). Open a pull request with the settings and hashes, then [send your rewrites privately](https://www.humanizereval.com/submit/). We test eligible entries and email the verified submitter a [50-row score report](https://www.humanizereval.com/data/2026-12/submission-example-results.csv) with seven detector results and eight quality metrics per rewrite. Each submission requires maintainer approval.
 
 ## December 2026 edition
 

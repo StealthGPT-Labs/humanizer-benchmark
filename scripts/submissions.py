@@ -3,6 +3,7 @@ import argparse
 import csv
 import datetime
 import hashlib
+import io
 import json
 import os
 import re
@@ -219,10 +220,14 @@ def main():
     verify.add_argument("bundle", type=Path)
     verify.add_argument("--export", action="store_true", help="Create private/<slug>/dataset.jsonl for the official scorers.")
     verify.add_argument("--scores", type=Path, help="Check an independent reviewer's December scores CSV.")
+    verify.add_argument("--report", action="store_true",
+                        help="With --scores, write 50 checked rows to private/<slug>/results.csv.")
     pr = modes.add_parser("check-pr", help="Validate a proposed Git change from trusted code.")
     pr.add_argument("base")
     pr.add_argument("head")
     args = parser.parse_args()
+    if args.mode == "review" and args.report and not args.scores:
+        parser.error("--report requires --scores")
     if args.mode == "check-pr":
         return check_pr(args.base, args.head)
     if args.mode == "pack":
@@ -233,11 +238,20 @@ def main():
         return
     records = review(doc, bounded(args.bundle, MAX_BUNDLE))
     print("Verified 50 exact text pairs against the PR and the frozen December inputs.")
+    folder = PRIVATE / doc["slug"]
     if args.scores:
-        from submission_scores import review_scores
-        print(json.dumps(review_scores(doc, args.scores), indent=2, allow_nan=False))
+        if __package__:
+            from .submission_scores import review_scores
+        else:
+            from submission_scores import review_scores
+        report = io.StringIO(newline="") if args.report else None
+        summary = review_scores(doc, args.scores, report=report)
+        print(json.dumps(summary, indent=2, allow_nan=False))
+        if report is not None:
+            path = folder / "results.csv"
+            write_new(path, report.getvalue().encode("utf-8"), folder)
+            print("Contributor results saved locally:", path.relative_to(ROOT))
     if args.export:
-        folder = PRIVATE / doc["slug"]
         write_new(folder / "dataset.jsonl", b"".join(compact(r) + b"\n" for r in records), folder)
         print("Exported a private dataset. No detector or judge requests were sent.")
 

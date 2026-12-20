@@ -11,8 +11,10 @@ from unittest.mock import patch
 
 if __package__:
     from . import submissions as sub
+    from . import submission_scores as scoring
 else:
     import submissions as sub
+    import submission_scores as scoring
 
 
 class SubmissionTests(unittest.TestCase):
@@ -86,6 +88,58 @@ class SubmissionTests(unittest.TestCase):
         doc["pairs"][0]["output_words"] += 1
         with self.assertRaises(ValueError):
             sub.review(doc, self.raw)
+
+    def test_report_requires_private_verification_and_valid_scores(self):
+        public = self.root / "sample-v1.json"
+        bundle = self.root / "bundle.json"
+        scores = self.root / "scores.csv"
+        result = sub.PRIVATE / "sample-v1/results.csv"
+        public.write_bytes(self.template)
+        bundle.write_bytes(self.raw)
+        argv = ["submissions.py", "review", str(public), str(bundle), "--report"]
+        with patch("sys.argv", argv), patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit):
+            sub.main()
+        self.assertFalse(result.exists())
+
+        # Use public detector and quality observations with these synthetic test identities.
+        rules, _, fields, allowed, cutoff = scoring._reference()
+        with (scoring.DATA / "scores.csv").open(encoding="utf-8", newline="") as f:
+            rows = [r for r in csv.DictReader(f) if r["humanizer_id"] == "ecogpt"]
+        for row, pair in zip(rows, self.doc["pairs"]):
+            row.update(pair, humanizer_id=self.meta["slug"], humanizer=self.meta["name"],
+                       record_id=f'{self.meta["slug"]}--{pair["sample_id"]}', source_words=4)
+
+        def run():
+            with scores.open("w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(reversed(rows))
+            reference = (rules, self.sources, fields, allowed, cutoff)
+            with patch.object(scoring, "_reference", return_value=reference), redirect_stdout(io.StringIO()), \
+                    patch("sys.argv", argv + ["--scores", str(scores)]):
+                sub.main()
+
+        with patch.dict(rows[0], {"quality_score": "1"}), self.assertRaises(ValueError):
+            run()  # Invalid last row must not leave a partial report.
+        self.assertFalse(result.exists())
+        bundle.write_bytes(self.raw + b" ")
+        with self.assertRaises(ValueError):
+            run()
+        self.assertFalse(result.exists())
+        bundle.write_bytes(self.raw)
+        run()
+        with result.open(encoding="utf-8", newline="") as f:
+            exported = list(csv.DictReader(f))
+        self.assertEqual(len(exported), 50)
+        self.assertEqual(sum(r["all_seven_passed"] == "True" for r in exported), 16)
+        for original, saved in zip(rows, exported):
+            self.assertEqual(saved["sample_id"], original["sample_id"])
+            self.assertEqual(saved["output_sha256"], original["output_sha256"])
+            self.assertEqual(saved["source_sha256"], original["source_sha256"])
+            self.assertEqual(int(saved["detectors_passed"]),
+                             sum(saved[k + "_strict_human"] == "True" for k in allowed))
+        with self.assertRaises(FileExistsError):
+            run()
 
     def test_bad_text_or_coverage(self):
         for pairs in (self.inputs[:-1], self.inputs[::-1], self.inputs * 2):
