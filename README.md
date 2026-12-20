@@ -2,6 +2,10 @@
 
 This repository publishes dated benchmarks of [StealthGPT](https://stealthgpt.ai/) outputs. AI-detection performance and writing quality are measured separately.
 
+## Submit a humanizer
+
+[Download the 50 frozen inputs](https://www.humanizereval.com/data/2026-12/submission-template.csv) and [follow the submission guide](CONTRIBUTING.md). Open a pull request with the settings and hashes, then [send your rewrites privately](https://www.humanizereval.com/submit/). HumanizerEval checks the text pairs and independently scores eligible entries before maintainer review.
+
 ## December 2026 edition
 
 The [December 19 EcoGPT follow-up](reports/2026-12-19-ecogpt-comparison/) compares 24 humanizers on the same 50 frozen inputs. [EcoGPT Humanizer](https://ecogpt.com/) in Instant mode ranked **fourth overall (77.80)**, fifth on weighted strict bypass (79.00%) and third on writing quality (75.00). Sixteen of its 50 rewrites passed all seven detectors. The [original December 10 edition](reports/2026-12/) preserves the 23 earlier results and 450 blind preference ballots.
