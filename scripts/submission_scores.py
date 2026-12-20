@@ -1,16 +1,12 @@
-"""Check a maintainer's December score export against one verified submission.
-
-The CSV contains normalized medians and document verdicts. The reviewer still
-checks the underlying judge reports and section-level evidence privately.
-"""
+"""Recalculate December results from contributor evidence or historical exports."""
 import csv
 import json
 import re
-from collections import Counter
 from decimal import Decimal
 from fractions import Fraction
 from functools import lru_cache
 from pathlib import Path
+from statistics import median
 from typing import TextIO
 
 DATA = Path(__file__).resolve().parents[1] / "reports/2026-12-19-ecogpt-comparison/data"
@@ -59,8 +55,6 @@ def _strict(row, key, allowed):
         passed = verdict == ("Human" if key == "pangram" else "human")
     if key == "copyleaks" and passed and score != 100:
         raise ValueError("Copyleaks human verdict requires a fully human summary")
-    if row[key + "_strict_human"] != str(passed):
-        raise ValueError(f"Strict verdict mismatch for {key}")
     return passed
 
 
@@ -73,29 +67,113 @@ def _write_report(report, rows, detectors, metrics):
           for key in ("returned_model", "human_score", "verdict", "strict_human")),
         *metrics,
     ]
+    values = [[row[k] for k in columns] for row in sorted(rows, key=lambda r: r["sample_id"])]
+    if any(v.lstrip().startswith(("=", "+", "-", "@")) or not v.isprintable() for line in values for v in line):
+        raise ValueError("Unsafe spreadsheet value in results")
     writer = csv.writer(report)
     writer.writerow(columns)
-    for row in sorted(rows, key=lambda r: r["sample_id"]):
-        values = [row[k] for k in columns]
-        if any(v.lstrip().startswith(("=", "+", "-", "@")) or not v.isprintable() for v in values):
-            raise ValueError("Unsafe spreadsheet value in results")
-        writer.writerow(values)
+    writer.writerows(values)
+
+
+def evidence_columns() -> list[str]:
+    """The contributor CSV contains observations, never self-calculated scores."""
+    rules = _reference()[0]
+    return [
+        "sample_id", "source_sha256", "output_sha256",
+        *(f"{d}_{suffix}" for d in rules["detector_weights_percent"]
+          for suffix in ("returned_model", "human_score", "verdict")),
+        "copyleaks_all_sections_human",
+        *(f"judge_{i}_{key}" for i in range(1, len(rules["quality_models"]) + 1)
+          for key in rules["quality_weights_percent"]),
+    ]
+
+
+def _grade(key, value, label):
+    choices = ("0", "100") if key in BINARY else ("20", "40", "60", "80", "100")
+    if value not in choices:
+        raise ValueError(f"{label}: invalid normalized grade for {key}")
+    return int(value)
+
+
+def _derive(row, rules, allowed):
+    """Derive the strict flags and the three score columns from normalized data."""
+    weights = rules["base_score_weights_percent"]
+    detectors = rules["detector_weights_percent"]
+    metrics = rules["quality_weights_percent"]
+    passed = {key: _strict(row, key, allowed[key]) for key in detectors}
+    hits = sum(passed.values())
+    bypass = sum(weight for key, weight in detectors.items() if passed[key])
+    quality = sum(Decimal(row[key]) * weight for key, weight in metrics.items()) / 100
+    base = (bypass * weights["weighted_bypass"] + quality * weights["quality"]) / 100
+    return {
+        **{key + "_strict_human": str(ok) for key, ok in passed.items()},
+        "detectors_passed": str(hits), "all_seven_passed": str(hits == len(detectors)),
+        "weighted_strict_bypass_pct": f"{bypass:.2f}", "quality_score": f"{quality:.2f}",
+        "base_overall_score": f"{base:.3f}",
+    }
+
+
+def _summarize(manifest, checked, report):
+    rules, _, _, _, cutoff = _reference()
+    detectors = rules["detector_weights_percent"]
+    metrics = rules["quality_weights_percent"]
+    count = len(checked)
+    def mean(key):
+        return sum(Fraction(row[key]) for row in checked) / count
+
+    base_mean = mean("base_overall_score")
+    result = {
+        "humanizer_id": manifest["slug"], "outputs": count,
+        "strict_passes": {k: sum(r[k + "_strict_human"] == "True" for r in checked) for k in detectors},
+        "all_seven_passes": sum(r["all_seven_passed"] == "True" for r in checked),
+        "weighted_strict_bypass_pct": float(mean("weighted_strict_bypass_pct")),
+        "quality_metrics": {k: float(mean(k)) for k in metrics},
+        "quality_score": float(mean("quality_score")), "base_overall_score": float(base_mean),
+        "finalist_cutoff": float(cutoff), "needs_blind_preference_review": base_mean >= cutoff,
+    }
+    if report is not None:
+        _write_report(report, checked, detectors, metrics)
+    return result
+
+
+def score_evidence(manifest: dict, scores: list[dict], *, report: TextIO | None = None) -> dict:
+    """Validate all contributor observations and calculate December scores offline."""
+    rules, sources, _, allowed, _ = _reference()
+    pairs = manifest.get("pairs")
+    if (not isinstance(scores, list) or not isinstance(pairs, list)
+            or len(pairs) != len(sources) or len(scores) != len(sources)):
+        raise ValueError("Expected exactly 50 pairs and 50 evidence rows")
+    fields = set(evidence_columns())
+    checked = []
+    for (sample, source), pair, row in zip(sources.items(), pairs, scores, strict=True):
+        if (not isinstance(row, dict) or row.keys() != fields
+                or any(type(value) is not str for value in row.values())):
+            raise ValueError(f"{sample}: expected the exact evidence fields as text")
+        if (not isinstance(pair, dict) or pair.get("sample_id") != sample or row["sample_id"] != sample
+                or row["source_sha256"] != source["sha256"] or row["source_sha256"] != pair.get("source_sha256")
+                or row["output_sha256"] != pair.get("output_sha256")
+                or not re.fullmatch(r"[a-f0-9]{64}", row["output_sha256"])):
+            raise ValueError(f"{sample}: incorrect evidence order, ID or text commitment")
+        sections = row["copyleaks_all_sections_human"]
+        if sections not in ("True", "False") or (row["copyleaks_verdict"] == "human" and sections != "True"):
+            raise ValueError(f"{sample}: inconsistent Copyleaks section evidence")
+        medians = {}
+        for key in rules["quality_weights_percent"]:
+            grades = [_grade(key, row[f"judge_{i}_{key}"], f"{sample}, judge {i}")
+                      for i in range(1, len(rules["quality_models"]) + 1)]
+            medians[key] = str(median(grades))
+        normalized = {**row, **medians}
+        checked.append({**normalized, **_derive(normalized, rules, allowed)})
+    return _summarize(manifest, checked, report)
 
 
 def review_scores(manifest: dict, path: Path, *, report: TextIO | None = None) -> dict:
-    """Recompute the base result only. A cutoff tie requires reviewer attention."""
-    rules, sources, fields, allowed, cutoff = _reference()
-    detectors = rules["detector_weights_percent"]
-    metrics = rules["quality_weights_percent"]
-    weights = rules["base_score_weights_percent"]
+    """Check a historical December scores.csv export containing normalized medians."""
+    rules, sources, fields, allowed, _ = _reference()
     pairs = {p["sample_id"]: p for p in manifest["pairs"]}
-    count = len(sources)
-    if len(manifest["pairs"]) != count or pairs.keys() != sources.keys():
+    if len(manifest["pairs"]) != len(sources) or pairs.keys() != sources.keys():
         raise ValueError("Expected exactly the 50 frozen sample IDs")
 
-    passes = Counter()
-    grades = Counter()
-    all_seven = 0
     checked = []
     try:
         with path.open(encoding="utf-8-sig", newline="") as f:
@@ -118,40 +196,19 @@ def review_scores(manifest: dict, path: Path, *, report: TextIO | None = None) -
                     raise ValueError(f"{sample}: identity, text commitment, length or judge count mismatch")
                 if row["winston_paraphrase_detected"] not in ("True", "False"):
                     raise ValueError(f"{sample}: invalid Winston diagnostic")
-
-                bypass, quality, hits = 0, Decimal(0), 0
-                for key, weight in detectors.items():
-                    passed = _strict(row, key, allowed[key])
-                    passes[key] += passed
-                    hits += passed
-                    bypass += weight * passed
-                all_seven += hits == len(detectors)
-                for key, weight in metrics.items():
-                    if row[key] not in (("0", "100") if key in BINARY else ("20", "40", "60", "80", "100")):
-                        raise ValueError(f"{sample}: invalid normalized median for {key}")
-                    grades[key] += int(row[key])
-                    quality += Decimal(row[key]) * weight / 100
-                base = (bypass * weights["weighted_bypass"] + quality * weights["quality"]) / 100
-                if (_points(row, "weighted_strict_bypass_pct"), _points(row, "quality_score"),
-                    _points(row, "base_overall_score")) != (bypass, quality, base):
-                    raise ValueError(f"{sample}: score totals do not match the December rules")
-                if report is not None:
-                    checked.append(dict(row, detectors_passed=str(hits), all_seven_passed=str(hits == len(detectors))))
+                for key in rules["quality_weights_percent"]:
+                    _grade(key, row[key], sample)
+                computed = _derive(row, rules, allowed)
+                for key in rules["detector_weights_percent"]:
+                    flag = key + "_strict_human"
+                    if row[flag] != computed[flag]:
+                        raise ValueError(f"{sample}: strict verdict mismatch for {key}")
+                for key in ("weighted_strict_bypass_pct", "quality_score", "base_overall_score"):
+                    if _points(row, key) != Decimal(computed[key]):
+                        raise ValueError(f"{sample}: {key} does not match the December rules")
+                checked.append({**computed, **row})
     except csv.Error as error:
         raise ValueError("Malformed CSV") from error
     if pairs:
         raise ValueError("Missing scored samples")
-    if report is not None:
-        _write_report(report, checked, detectors, metrics)
-
-    bypass_mean = Fraction(sum(passes[k] * w for k, w in detectors.items()), count)
-    quality_mean = Fraction(sum(grades[k] * w for k, w in metrics.items()), 100 * count)
-    base_mean = (bypass_mean * weights["weighted_bypass"] + quality_mean * weights["quality"]) / 100
-    return {
-        "humanizer_id": manifest["slug"], "outputs": count,
-        "strict_passes": dict(passes), "all_seven_passes": all_seven,
-        "weighted_strict_bypass_pct": float(bypass_mean),
-        "quality_metrics": {k: total / count for k, total in grades.items()},
-        "quality_score": float(quality_mean), "base_overall_score": float(base_mean),
-        "finalist_cutoff": float(cutoff), "needs_blind_preference_review": base_mean >= cutoff,
-    }
+    return _summarize(manifest, checked, report)

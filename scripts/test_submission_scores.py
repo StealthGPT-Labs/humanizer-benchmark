@@ -1,4 +1,4 @@
-"""Exercise the offline reviewer using the existing public score records."""
+"""Exercise contributor and historical scoring using public score records."""
 import csv
 import io
 import json
@@ -9,9 +9,9 @@ from fractions import Fraction
 from pathlib import Path
 
 if __package__:
-    from .submission_scores import DATA, review_scores
+    from .submission_scores import DATA, evidence_columns, review_scores, score_evidence
 else:
-    from submission_scores import DATA, review_scores
+    from submission_scores import DATA, evidence_columns, review_scores, score_evidence
 
 
 class ReviewerScores(unittest.TestCase):
@@ -40,6 +40,65 @@ class ReviewerScores(unittest.TestCase):
             writer = csv.DictWriter(stream, fieldnames=rows[0])
             writer.writeheader()
             writer.writerows(rows)
+
+    def evidence(self):
+        # Synthetic judge observations repeat the published medians. No private reports.
+        columns = evidence_columns()
+        self.assertEqual(len(set(columns)), 49)
+        return [
+            {key: ("True" if key == "copyleaks_all_sections_human"
+                   else row[key.split("_", 2)[2]] if key.startswith("judge_") else row[key])
+             for key in columns}
+            for row in self.rows["ecogpt"]
+        ]
+
+    def test_contributor_reproduces_december_ecogpt_export(self):
+        historical, computed = io.StringIO(), io.StringIO()
+        self.export(self.rows["ecogpt"])
+        original = review_scores(self.manifest(), self.csv, report=historical)
+        result = score_evidence(self.manifest(), self.evidence(), report=computed)
+        self.assertEqual(result, original)
+        self.assertEqual(computed.getvalue(), historical.getvalue())
+        self.assertEqual(result["base_overall_score"], 77.80)
+
+    def test_recompute_independent_medians_and_detector_flags(self):
+        rows = self.evidence()
+        rows[0].update(judge_1_readability="20", judge_2_readability="100", judge_3_readability="40",
+                       judge_1_grammar_syntax="0", judge_2_grammar_syntax="0",
+                       winston_human_score="79.99", zerogpt_verdict="Your Text is Most Likely Human written")
+        report = io.StringIO()
+        score_evidence(self.manifest(), rows, report=report)
+        report.seek(0)
+        first = next(csv.DictReader(report))
+        self.assertEqual(first["readability"], "40")
+        self.assertEqual(first["grammar_syntax"], "0")
+        self.assertEqual(first["winston_strict_human"], "False")
+        self.assertEqual(first["zerogpt_strict_human"], "True")
+        self.assertEqual(first["detectors_passed"], "5")
+        self.assertEqual(first["weighted_strict_bypass_pct"], "75.00")
+        self.assertEqual(first["quality_score"], "62.00")
+        self.assertEqual(first["base_overall_score"], "71.100")
+
+    def test_invalid_evidence_leaves_report_empty(self):
+        rows = self.evidence()
+        invalid = [rows[:-1], rows + rows[:1], rows[::-1], rows[:-1] + rows[:1],
+                   rows[:-1] + [{k: v for k, v in rows[-1].items() if k != "judge_3_completeness"}]]
+        for field, value in {
+            "source_sha256": "f" * 64, "output_sha256": "f" * 64,
+            "judge_1_meaning": "80.0", "judge_2_structure": "0", "judge_3_factual_consistency": "20",
+            "judge_1_readability": 80, "copyleaks_all_sections_human": "False", "copyleaks_human_score": "0",
+            "winston_human_score": "NaN", "winston_verdict": "human", "pangram_verdict": "human",
+            "gptzero_returned_model": "latest", "originality_returned_model": "model-5.0-max",
+            "zerogpt_human_score": "=2+2", "wasitaigenerated_human_score": "101",
+            "quality_score": "100", "strict_human": "True", "input_text": "private"
+        }.items():
+            invalid.append(rows[:-1] + [{**rows[-1], field: value}])
+        for i, candidate in enumerate(invalid):
+            with self.subTest(case=i):
+                report = io.StringIO()
+                with self.assertRaises(ValueError):
+                    score_evidence(self.manifest(), candidate, report=report)
+                self.assertEqual(report.getvalue(), "")
 
     def test_published_rows_and_exact_threshold(self):
         board = json.loads((DATA / "final-leaderboard-exact.json").read_bytes())

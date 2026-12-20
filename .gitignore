@@ -16,3 +16,7 @@ __pycache__/
 # Local submission files with raw inputs or rewrites
 submission-template*.csv
 *.jsonl
+
+completed*.csv
+/scores.csv
+/results.csv

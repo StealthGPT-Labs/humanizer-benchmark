@@ -28,7 +28,19 @@ class SubmissionTests(unittest.TestCase):
                         for p in self.inputs}
         self.meta = dict(slug="sample-v1", name="Sample", website="https://example.org",
                          model="Model 1", settings="Default", run_date="2026-12-10")
-        self.doc, self.raw = sub.prepare(self.meta, self.inputs, self.sources)
+        rules, _, fields, allowed, cutoff = scoring._reference()
+        cm = patch.object(scoring, "_reference", return_value=(rules, self.sources, fields, allowed, cutoff))
+        cm.start()
+        self.addCleanup(cm.stop)
+        with (scoring.DATA / "scores.csv").open(encoding="utf-8", newline="") as f:
+            examples = [r for r in csv.DictReader(f) if r["humanizer_id"] == "ecogpt"]
+        self.scores = []
+        for row, pair in zip(examples, sub.commitments(self.inputs, self.sources), strict=True):
+            row.update(pair)
+            self.scores.append({key: ("True" if key == "copyleaks_all_sections_human"
+                                else row[key.split("_", 2)[2]] if key.startswith("judge_") else row[key])
+                                for key in scoring.evidence_columns()})
+        self.doc, self.raw, _ = sub.prepare(self.meta, self.inputs, self.sources, self.scores)
         self.template = sub.compact(self.doc)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -48,21 +60,32 @@ class SubmissionTests(unittest.TestCase):
             writer = csv.DictWriter(f, fieldnames=sub.FIELDS)
             writer.writeheader()
             writer.writerows(self.inputs)
+        sheet = sub.PRIVATE / "scores.csv"
         with redirect_stdout(io.StringIO()):
-            sub.pack(self.meta, path)
+            sub.score_template(path)
+            rows = sub.read_scores(sheet)
+            self.assertEqual(len(rows), 50)
+            self.assertEqual(rows[0]["output_sha256"], self.doc["pairs"][0]["output_sha256"])
+            self.assertFalse(rows[0]["judge_3_readability"])
+            with self.assertRaises(ValueError):
+                sub.pack(self.meta, path, sheet)
+            self.assertFalse(sub.PUBLIC.exists())
+            sheet.write_bytes(sub.csv_bytes(scoring.evidence_columns(), self.scores))
+            sub.pack(self.meta, path, sheet)
         public = sub.PUBLIC / "sample-v1.json"
         private = sub.PRIVATE / "sample-v1.json"
         self.assertEqual(private.read_bytes(), self.raw)
         self.assertNotIn(b"Private source", public.read_bytes())
         self.assertNotIn(b"New version", public.read_bytes())
         self.assertEqual(sub.check_public(public.read_bytes(), public.name), self.doc)
-        records = sub.review(self.doc, private.read_bytes())
-        self.assertEqual(len(records), 50)
-        for original, saved in zip(self.inputs, records):
-            self.assertEqual(saved["source_text"], original["input_text"])
-            self.assertEqual(saved["output_text"], original["output_text"])
+        bundle, result = sub.review(self.doc, private.read_bytes())
+        self.assertEqual(bundle["pairs"], self.inputs)
+        self.assertEqual(bundle["scores"], self.scores)
+        self.assertEqual(result["base_overall_score"], 77.80)
+        self.assertNotIn(b"judge_1_", public.read_bytes())
+        self.assertTrue((sub.PRIVATE / "sample-v1/results.csv").is_file())
         with self.assertRaises(ValueError):
-            sub.pack(self.meta, path)
+            sub.pack(self.meta, path, sheet)
 
     def test_tampering_and_unexpected_public_fields(self):
         for key, val in [("edition", "2026-11"), ("methodology_sha256", "1"*64),
@@ -89,62 +112,56 @@ class SubmissionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sub.review(doc, self.raw)
 
-    def test_report_requires_private_verification_and_valid_scores(self):
-        public = self.root / "sample-v1.json"
-        bundle = self.root / "bundle.json"
-        scores = self.root / "scores.csv"
-        result = sub.PRIVATE / "sample-v1/results.csv"
-        public.write_bytes(self.template)
-        bundle.write_bytes(self.raw)
-        argv = ["submissions.py", "review", str(public), str(bundle), "--report"]
-        with patch("sys.argv", argv), patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit):
-            sub.main()
-        self.assertFalse(result.exists())
-
-        # Use public detector and quality observations with these synthetic test identities.
-        rules, _, fields, allowed, cutoff = scoring._reference()
-        with (scoring.DATA / "scores.csv").open(encoding="utf-8", newline="") as f:
-            rows = [r for r in csv.DictReader(f) if r["humanizer_id"] == "ecogpt"]
-        for row, pair in zip(rows, self.doc["pairs"]):
-            row.update(pair, humanizer_id=self.meta["slug"], humanizer=self.meta["name"],
-                       record_id=f'{self.meta["slug"]}--{pair["sample_id"]}', source_words=4)
-
-        def run():
-            with scores.open("w", encoding="utf-8", newline="") as f:
-                writer = csv.DictWriter(f, fieldnames=fields)
-                writer.writeheader()
-                writer.writerows(reversed(rows))
-            reference = (rules, self.sources, fields, allowed, cutoff)
-            with patch.object(scoring, "_reference", return_value=reference), redirect_stdout(io.StringIO()), \
-                    patch("sys.argv", argv + ["--scores", str(scores)]):
-                sub.main()
-
-        with patch.dict(rows[0], {"quality_score": "1"}), self.assertRaises(ValueError):
-            run()  # Invalid last row must not leave a partial report.
-        self.assertFalse(result.exists())
-        bundle.write_bytes(self.raw + b" ")
+    def test_draw_is_private_fixed_and_bound_to_one_reviewed_revision(self):
+        bundle, _ = sub.review(self.doc, self.raw)
+        folder = sub.PRIVATE / self.meta["slug"] / "audit"
+        sha = "a" * 40
+        def run(head=sha, compare=False):
+            with redirect_stdout(io.StringIO()):
+                sub.audit(self.doc, bundle, head, compare)
         with self.assertRaises(ValueError):
+            run(compare=True)
+        with patch.object(sub.secrets.SystemRandom, "sample", return_value=[41, 9, 17, 22, 1]) as chooser:
             run()
-        self.assertFalse(result.exists())
-        bundle.write_bytes(self.raw)
-        run()
-        with result.open(encoding="utf-8", newline="") as f:
-            exported = list(csv.DictReader(f))
-        self.assertEqual(len(exported), 50)
-        self.assertEqual(sum(r["all_seven_passed"] == "True" for r in exported), 16)
-        for original, saved in zip(rows, exported):
-            self.assertEqual(saved["sample_id"], original["sample_id"])
-            self.assertEqual(saved["output_sha256"], original["output_sha256"])
-            self.assertEqual(saved["source_sha256"], original["source_sha256"])
-            self.assertEqual(int(saved["detectors_passed"]),
-                             sum(saved[k + "_strict_human"] == "True" for k in allowed))
-        with self.assertRaises(FileExistsError):
+            draw = (folder / "draw.json").read_bytes()
             run()
+            chooser.assert_called_once()
+        self.assertEqual(draw, (folder / "draw.json").read_bytes())
+        self.assertNotIn(b"Private source", draw)
+        self.assertEqual(sub.read_template(folder / "pairs.csv"), [self.inputs[i] for i in (1, 9, 17, 22, 41)])
+        scorefile = folder / "scores.csv"
+        self.assertTrue(all(not r["pangram_human_score"] for r in sub.read_scores(scorefile)))
+        with self.assertRaises(ValueError):
+            run("b"*40)
+        with self.assertRaises(ValueError):
+            run(compare=True)
+        rows = [dict(self.scores[i]) for i in (1, 9, 17, 22, 41)]
+        scorefile.write_bytes(sub.csv_bytes(scoring.evidence_columns(), rows))
+        run(compare=True)
+        rows[0]["judge_2_meaning"] = "20" if rows[0]["judge_2_meaning"] != "20" else "40"
+        scorefile.write_bytes(sub.csv_bytes(scoring.evidence_columns(), rows))
+        with self.assertRaisesRegex(ValueError, "Hold approval"):
+            run(compare=True)
+        scorefile.write_bytes(sub.csv_bytes(scoring.evidence_columns(), rows[::-1]))
+        with self.assertRaises(ValueError):
+            run(compare=True)
+
+    def test_evidence_committed_with_private_pairs(self):
+        for key in ["scores_sha256", "community_rubric_sha256", "bundle_sha256"]:
+            with self.assertRaises(ValueError):
+                sub.review({**self.doc, key: "1"*64}, self.raw)
+        altered = sub.read_json(self.raw)
+        altered["scores"][0]["judge_1_readability"] = "49"
+        raw = sub.compact(altered)
+        with self.assertRaises(ValueError):
+            sub.review({**self.doc, "bundle_sha256": sub.digest(raw)}, raw)
+        with self.assertRaises(ValueError):
+            sub.prepare(self.meta, self.inputs, self.sources, self.scores[:-1])
 
     def test_bad_text_or_coverage(self):
         for pairs in (self.inputs[:-1], self.inputs[::-1], self.inputs * 2):
             with self.assertRaises(ValueError):
-                sub.prepare(self.meta, pairs, self.sources)
+                sub.prepare(self.meta, pairs, self.sources, self.scores)
         for key, val in [("input_text", "changed"), ("output_text", "  "),
                          ("output_text", self.inputs[1]["input_text"]),
                          ("output_text", self.inputs[1]["output_text"]),
@@ -152,7 +169,7 @@ class SubmissionTests(unittest.TestCase):
                          ("output_text", None), ("unexpected", "secret")]:
             pairs = [{**self.inputs[0], key: val}, *self.inputs[1:]]
             with self.subTest(key=key), self.assertRaises(ValueError):
-                sub.prepare(self.meta, pairs, self.sources)
+                sub.prepare(self.meta, pairs, self.sources, self.scores)
 
     def test_pr_scope_and_immutability(self):
         def git(*args):

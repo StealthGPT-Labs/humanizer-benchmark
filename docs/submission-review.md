@@ -1,43 +1,57 @@
-# Review a December humanizer submission
+# Review a self-scored December submission
 
-Use the trusted tools from the benchmark's main branch. Never run code from the contributor’s fork or give a pull request access to detector accounts, judges, environment secrets or publication credentials.
+Use a trusted checkout of the benchmark's main branch. Never run code from the applicant's fork or give PR workflows access to credentials. The applicant supplies all 50 results. The normal independent audit covers **5 of 50** text pairs selected without replacement after the submission is fixed.
 
-## Check the evidence
+## 1. Check every submission offline
 
-1. Confirm that the PR adds one regular JSON file under `submissions/2026-12/`. Check the product’s identity, version, public settings, exceptions, permission to evaluate, and whether the product or output hashes already appear under another name. Review both the PR diff and the public check.
-2. Match the PR number, company domain and upload digest in the review email. Confirm that the company controls the tool and the PR. Independently reproduce a sample through its normal product interface. Investigate unexpected similarity, edited outputs, incomplete text, retries, mismatched settings or hidden instructions before spending credits.
-3. From a clean trusted checkout, save the public manifest and the private JSON attachment under separate paths in the ignored `private/` directory, as shown below. Use the exact manifest bytes from the PR head under review. Record that commit in the private review log.
-4. Run the offline check. A successful check proves the texts match the commitments. It does not prove the tool created them.
-
-```sh
-python3 scripts/submissions.py review private/example-writer-v2.json \
-  private/upload.json --export
-```
-
-This checks all 50 IDs, input and output hashes, counts and the full attachment hash. It writes `private/example-writer-v2/dataset.jsonl` for the private evaluation runner. No provider calls are made. Existing exports are never overwritten. Keep evidence in private storage and follow the normal retention policy.
-
-## Score and confirm
-
-- Before a new run, freeze the exact evaluation settings, commitments, versions, retry policy and preference rules as a new linked revision using the [methodology workflow](methodology-archive.md). Check version availability and the cost estimate first. If the original protocol cannot be reproduced, pause for review.
-- Run the normal private detector and quality pipelines on that exact dataset. Retain the seven detector reports and all three independent quality reports per rewrite. Confirm the resolved models, detector settings, Copyleaks section results and quality medians against those private reports.
-- Export only the new tool’s 50 rows using the [December scores CSV header](../reports/2026-12-19-ecogpt-comparison/data/scores.csv). Use the manifest slug as `humanizer_id`, the name as `humanizer` and IDs such as `example-writer-v2--sample_001`. Use only the reviewer’s own export.
+1. Require one new regular file under `submissions/2026-12/`, an up-to-date branch and a passing `commitments` check. Confirm the tool, public version, settings, permissions, exceptions and product identity. Check for duplicate entries and retries. Match the PR number, sender domain and attachment hash from the review inbox.
+2. Store the exact public manifest bytes from the current PR head as `private/example-writer-v2.json` and the original private attachment as `private/upload.json`. These paths assume a separate reviewer checkout. Capture the PR head commit in the private review log. Verify the company controls the product and the PR.
+3. Run the local verifier below. It checks the frozen sources, exact output hashes, package, all score observations and the rubric commitment. It recalculates all 50 rows, including the detector flags, three-judge medians, quality scores and base results. It cannot authenticate the provider responses.
 
 ```sh
 python3 scripts/submissions.py review private/example-writer-v2.json \
-  private/upload.json --scores private/reviewer-scores.csv --report
+  private/upload.json --report
 ```
 
-This separately checks the reviewer’s CSV against the texts and recomputes the seven pass rates, eight metric averages and base result. The verifier knows the model IDs and verdict labels in the December 19 report. Investigate any unfamiliar label against the archived rules before accepting it. A passing check alone cannot authenticate provider responses.
+The recalculated report is `private/example-writer-v2/results.csv`. Keep it private. Save a separate review directory for each revision. Never forward the raw upload, score sheet or internal evidence.
 
-## Return the scores
+## 2. Lock the audit before spending credits
 
-The command checks every row before writing `private/example-writer-v2/results.csv`. It will not overwrite an earlier report. Keep a separate private working directory for each revision. Confirm that the IDs and hashes match the reviewed commit, that you have 50 rows and that the totals agree with the private evaluation. Resolve discrepancies before sending anything.
+From the trusted checkout, substitute the PR number in the following commands. Check the head against the manifest you downloaded. The draw uses the operating system's random source. It binds the five selected pairs to the reviewed commit, private package and score hashes. Repeating the command in the same directory reuses the draw. A changed revision is rejected.
 
-Reply to the verified work address from the original submission receipt. Check the recipient against the verification record and attach only the generated `results.csv`. Include the PR number, the verified commit and the three averages for weighted bypass, quality and base score. Explain that the base excludes any finalist bonus and that publication requires separate approval. Keep the upload, private evidence and judge reports out of replies and PR comments. Record delivery privately.
+```sh
+HEAD_SHA=$(gh pr view 123 --repo StealthGPT-Labs/humanizer-benchmark --json headRefOid --jq .headRefOid)
+python3 scripts/submissions.py review private/example-writer-v2.json \
+  private/upload.json --head "$HEAD_SHA" --draw
+```
 
-## Approve and release
+Store the resulting draw hash in the private review log before examining the selected evidence. Preserve `private/example-writer-v2/audit/draw.json`. Never redraw to obtain a preferred sample. Keep the five IDs confidential until the review closes. Do not give the auditor the submitted grades before independent scoring.
 
-- Compare the unrounded result with the latest verified field. The helper flags the December 19 cutoff, including ties. Recheck the current standings if more entries have joined. Apply the edition’s tie rules. If the finalist set changes, run the full blind comparison with the new finalists before assigning bonuses. Never transfer an earlier vote share to a new finalist.
-- Record the verified result, the reviewer's name, the reviewed head SHA and any exceptions in the review. Request changes for mismatches. Recheck a changed head and matching upload before approval. The code owner for `/submissions/` must approve the current revision and the `commitments` check must pass before merge. New commits dismiss old approvals.
-- Publish a new dated report with the updated leaderboard, score rows, hashes, archived methodology URL and commit-pinned verification sources. Preserve earlier reports and their rules. Verify archive hashes, coverage and the website before releasing a profile. Never publish the private upload or internal judging logic.
-- Merging a submission has no production side effects. No paid runs, account changes or website deployments start from this workflow.
+Before running any checks, record the community protocol as a new revision under the [methodology workflow](methodology-archive.md). Pin the versions, public rubric hash, settings, weights, input and output commitments, random selection method, audit size, retry and discrepancy rules, and finalist policy. Preserve earlier editions. If any required model is unavailable, pause for a methodology decision.
+
+## 3. Rerun only the five selected pairs
+
+Use `private/example-writer-v2/audit/pairs.csv` for independent checks and the blank `scores.csv` beside it for your results. Confirm the saved outputs are consistent with the claimed product and settings, including by reproducing a sample. Use the submitted rewrites for the scored checks. Follow the same [community scoring instructions](community-scoring.md) as the applicant.
+
+- Run the seven detectors for each selected output, including the Copyleaks section check. Retain the provider evidence privately. This uses 35 detector scans.
+- Run three independent quality grades per pair under the public community prompt. This uses 15 judge calls. The first command previews missing evaluations. The second spends reviewer credits after you confirm the budget and settings.
+
+```sh
+python3 scripts/community_judges.py --audit-dir private/example-writer-v2/audit
+python3 scripts/community_judges.py --audit-dir private/example-writer-v2/audit --run --limit 15
+```
+
+Record the provider reports and receipts before comparing. From the same checkout, compare the locked IDs, hashes, models, human scores, verdicts, section flags and individual grades.
+
+```sh
+python3 scripts/submissions.py review private/example-writer-v2.json \
+  private/upload.json --head "$HEAD_SHA" --compare
+```
+
+## 4. Resolve differences before approval
+
+A difference gives a failing exit status and the affected fields. Hold approval. Even a formatting difference or variation between judge runs can trigger review. Inspect the original reports, request redacted receipts and document the cause and resolution. If needed, approve a separate budget for additional samples selected from the remaining pairs. Never discard an unfavorable observation. Reject unverifiable entries or request a corrected submission, then verify its new commit and matching attachment. A clean sample does not establish that every provider response is genuine.
+
+The submission code owner must approve the current head. Record the reviewed commit, reviewer, checks completed and any decisions. Changes dismiss stale approvals. Keep private evidence out of GitHub. Do not apply a blind preference bonus from an earlier finalist set. Review the current unrounded cutoff and ties before any separate finalist stage.
+
+A merge records the submission only. No paid checks, official scores or leaderboard updates run on merge. Publish accepted results through a dated release with a clear contributor-scored, sample-checked label, the number of samples audited, public commitments, separate archived rules and pinned sources. Verify report coverage and archive hashes before publication.

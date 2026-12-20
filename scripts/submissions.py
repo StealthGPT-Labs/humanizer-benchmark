@@ -1,4 +1,4 @@
-"""Prepare and verify December submissions offline. No provider credentials required."""
+"""Package self-scored December submissions and audit them offline."""
 import argparse
 import csv
 import datetime
@@ -7,11 +7,14 @@ import io
 import json
 import os
 import re
+import secrets
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = "2026-12"
+RUBRIC = ROOT / "docs/community-judge.txt"
+SAMPLE_SIZE = 5
 REPORT = ROOT / "reports/2026-12-19-ecogpt-comparison/data"
 PUBLIC = ROOT / "submissions" / EDITION
 PRIVATE = ROOT / "private"
@@ -87,15 +90,17 @@ def validate_metadata(meta):
 
 def validate_public(doc, sources):
     keys = {"schema_version", "edition", "source_manifest_sha256", "methodology_sha256",
-            "bundle_sha256", "pairs", *META}
+            "bundle_sha256", "scores_sha256", "community_rubric_sha256", "pairs", *META}
     require(type(doc) is dict and set(doc) == keys,
             "Use only the generated public manifest. Never submit raw texts or scores in a PR.")
     validate_metadata({k: doc[k] for k in META})
-    require(doc["schema_version"] == "1" and doc["edition"] == EDITION and
+    require(doc["schema_version"] == "2" and doc["community_rubric_sha256"] == digest(RUBRIC.read_bytes()) and doc["edition"] == EDITION and
             doc["source_manifest_sha256"] == SOURCE_HASH and doc["methodology_sha256"] == METHOD_HASH,
             "Wrong edition, source list or protocol.")
     require(isinstance(doc["bundle_sha256"], str) and HASH.fullmatch(doc["bundle_sha256"]),
             "Invalid private file digest.")
+    require(isinstance(doc["scores_sha256"], str) and HASH.fullmatch(doc["scores_sha256"]),
+            "Invalid score sheet digest.")
     pairs = doc["pairs"]
     require(type(pairs) is list and len(pairs) == len(sources) == 50, "Exactly 50 pairs are required.")
     seen = {row["sha256"] for row in sources.values()}
@@ -113,10 +118,10 @@ def validate_public(doc, sources):
     return doc
 
 
-def prepare(meta, pairs, sources):
-    validate_metadata(meta)
-    require(type(pairs) is list and len(pairs) == len(sources) == 50, "Exactly 50 pairs are required.")
-    commitments = []
+def commitments(pairs, sources):
+    require(type(pairs) is list and len(pairs) == len(sources), "Check the number of pairs.")
+    seen = {r["sha256"] for r in sources.values()}
+    items = []
     for sid, pair in zip(sources, pairs):
         require(type(pair) is dict and set(pair) == set(FIELDS) and pair["sample_id"] == sid,
                 f"{sid}: expected this sample in sequence and exactly three columns.")
@@ -124,14 +129,59 @@ def prepare(meta, pairs, sources):
             value = pair[field]
             require(isinstance(value, str) and value.strip() and "\0" not in value
                     and len(value.encode()) <= 32768, f"{sid}: empty, invalid or oversized {field}.")
-        commitments.append(dict(sample_id=sid, source_sha256=digest(pair["input_text"].encode()),
-                                output_sha256=digest(pair["output_text"].encode()),
-                                output_words=len(pair["output_text"].split())))
-    bundle = compact(dict(edition=EDITION, slug=meta["slug"], pairs=pairs))
+        source_hash, output_hash = (digest(pair[k].encode()) for k in FIELDS[1:])
+        require(source_hash == sources[sid]["sha256"], f"{sid}: frozen input changed.")
+        require(output_hash not in seen, f"{sid}: duplicated or unchanged output.")
+        seen.add(output_hash)
+        items.append(dict(sample_id=sid, source_sha256=source_hash, output_sha256=output_hash,
+                          output_words=len(pair["output_text"].split())))
+    return items
+
+
+def scoring():
+    # The isolated PR check uses only the standard library and public commitments.
+    if __package__:
+        from . import submission_scores
+    else:
+        import submission_scores
+    return submission_scores
+
+
+def prepare(meta, pairs, sources, scores, report=None):
+    validate_metadata(meta)
+    refs = commitments(pairs, sources)
+    bundle = compact(dict(edition=EDITION, slug=meta["slug"], pairs=pairs, scores=scores))
     require(len(bundle) <= MAX_BUNDLE, "Private file exceeds 1 MiB.")
-    doc = dict(schema_version="1", edition=EDITION, **meta, source_manifest_sha256=SOURCE_HASH,
-               methodology_sha256=METHOD_HASH, bundle_sha256=digest(bundle), pairs=commitments)
-    return validate_public(doc, sources), bundle
+    doc = dict(schema_version="2", edition=EDITION, **meta, source_manifest_sha256=SOURCE_HASH,
+               methodology_sha256=METHOD_HASH, community_rubric_sha256=digest(RUBRIC.read_bytes()),
+               scores_sha256=digest(compact(scores)), bundle_sha256=digest(bundle), pairs=refs)
+    validate_public(doc, sources)
+    summary = scoring().score_evidence(doc, scores, report=report)
+    return doc, bundle, summary
+
+
+def read_scores(path):
+    require(path.stat().st_size <= MAX_BUNDLE, "Score CSV too large.")
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        require(reader.fieldnames == scoring().evidence_columns(), "Use the generated score sheet header.")
+        rows = list(reader)
+    require(all(None not in row and None not in row.values() for row in rows), "Malformed score row.")
+    return rows
+
+
+def csv_bytes(fields, rows):
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=fields, extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buffer.getvalue().encode("utf-8")
+
+
+def score_template(csv_path):
+    refs = commitments(read_template(csv_path), catalog())
+    write_new(PRIVATE / "scores.csv", csv_bytes(scoring().evidence_columns(), refs), PRIVATE)
+    print("Fill private/scores.csv using docs/community-scoring.md. No paid checks were run.")
 
 
 def read_template(path):
@@ -149,14 +199,19 @@ def write_new(path, raw, folder):
         file.write(raw)
 
 
-def pack(meta, csv_path):
-    doc, raw = prepare(meta, read_template(csv_path), catalog())
+def pack(meta, csv_path, scores_path):
+    report = io.StringIO(newline="")
+    doc, raw, summary = prepare(meta, read_template(csv_path), catalog(), read_scores(scores_path), report)
     filename = meta["slug"] + ".json"
     public_path, private_path = PUBLIC / filename, PRIVATE / filename
-    require(not public_path.exists() and not private_path.exists(),
-            "A file already exists for this slug. Move your previous files aside before repacking.")
+    result = PRIVATE / meta["slug"] / "results.csv"
+    require(not any(p.exists() for p in (public_path, private_path, result)),
+            "Files exist for this slug. Move the previous files aside before repacking.")
     write_new(private_path, raw, PRIVATE)
+    write_new(result, report.getvalue().encode("utf-8"), result.parent)
     write_new(public_path, (json.dumps(doc, ensure_ascii=False, indent=2) + "\n").encode(), PUBLIC)
+    print("Self-reported results:", result.relative_to(ROOT))
+    print(json.dumps(summary, indent=2, allow_nan=False))
     print("Public PR file:", public_path.relative_to(ROOT))
     print("Private upload only:", private_path.relative_to(ROOT))
     print("Private file SHA-256:", doc["bundle_sha256"])
@@ -169,19 +224,16 @@ def check_public(raw, filename):
     return doc
 
 
-def review(doc, raw):
+def review(doc, raw, report=None):
     require(len(raw) <= MAX_BUNDLE and digest(raw) == doc["bundle_sha256"],
             "The private upload does not match this public manifest.")
     bundle = read_json(raw)
-    require(type(bundle) is dict and set(bundle) == {"edition", "slug", "pairs"},
+    require(type(bundle) is dict and set(bundle) == {"edition", "slug", "pairs", "scores"},
             "Invalid private upload format.")
-    sources = catalog()
-    rebuilt, expected = prepare({k: doc[k] for k in META}, bundle["pairs"], sources)
-    require(rebuilt == doc and raw == expected, "The submitted pairs do not reproduce the commitments.")
-    return [dict(record_id=f"{doc['slug']}--{p['sample_id']}", humanizer=doc["name"],
-                 humanizer_id=doc["slug"], **p, source_words=int(sources[p["sample_id"]]["words"]),
-                 source_text=pair["input_text"], output_text=pair["output_text"])
-            for p, pair in zip(doc["pairs"], bundle["pairs"])]
+    rebuilt, expected, summary = prepare({k: doc[k] for k in META}, bundle["pairs"], catalog(),
+                                         bundle["scores"], report)
+    require(rebuilt == doc and raw == expected, "The submitted data do not reproduce the commitments.")
+    return bundle, summary
 
 
 def check_pr(base, head):
@@ -203,57 +255,103 @@ def check_pr(base, head):
     spec = f"{head}:{path}"
     require(int(git("cat-file", "-s", spec)) <= MAX_PUBLIC, "Public manifest exceeds 24 KiB.")
     check_public(git("cat-file", "blob", spec), Path(path).name)
-    print("Public commitments validated. Private text verification and independent scoring still required.")
+    print("Public commitments validated. Private score verification and a random audit are still required.")
+
+
+def audit(doc, bundle, head, compare):
+    """Draw after the reviewed commit is fixed. Never replace an earlier draw."""
+    require(re.fullmatch(r"[0-9a-f]{40}", head), "Record the exact 40-character PR head SHA.")
+    folder = PRIVATE / doc["slug"] / "audit"
+    draw_path = folder / "draw.json"
+    lock = dict(head=head, bundle_sha256=doc["bundle_sha256"], scores_sha256=doc["scores_sha256"])
+    if not draw_path.exists():
+        require(not compare, "Draw the sample before comparing independent checks.")
+        selected = sorted(secrets.SystemRandom().sample(range(len(doc["pairs"])), SAMPLE_SIZE))
+        draw = dict(**lock, pairs=[doc["pairs"][i] for i in selected])
+        write_new(draw_path, compact(draw), folder)
+    else:
+        draw = read_json(bounded(draw_path, MAX_PUBLIC))
+    require(type(draw) is dict and all(draw.get(k) == v for k, v in lock.items()),
+            "The existing audit refers to a different revision. Preserve it and use a fresh review directory.")
+    rows = draw.get("pairs")
+    require(isinstance(rows, list) and len(rows) == SAMPLE_SIZE and
+            [r for r in doc["pairs"] if r in rows] == rows, "Invalid audit selection.")
+    indexes = [doc["pairs"].index(r) for r in rows]
+    texts = [bundle["pairs"][i] for i in indexes]
+    expected = csv_bytes(FIELDS, texts)
+    pairs_file, sheet = folder / "pairs.csv", folder / "scores.csv"
+    if not compare:
+        if not pairs_file.exists():
+            write_new(pairs_file, expected, folder)
+        if not sheet.exists():
+            write_new(sheet, csv_bytes(scoring().evidence_columns(), rows), folder)
+    require(bounded(pairs_file, MAX_BUNDLE * 2) == expected, "Audit texts changed.")
+    if not compare:
+        print("Private sample locked for this revision. Check only the 5 pairs in", folder.relative_to(ROOT))
+        print("Keep the selection private and record the draw file SHA-256:", digest(draw_path.read_bytes()))
+        return
+    independent = read_scores(sheet)
+    require(len(independent) == len(indexes), "Expected exactly 5 independently checked rows.")
+    original = bundle["scores"]
+    substituted = original.copy()
+    for index, row in zip(indexes, independent):
+        substituted[index] = row
+    scoring().score_evidence(doc, substituted)
+    differences = {}
+    for index in indexes:
+        a, b = original[index], substituted[index]
+        differences[a["sample_id"]] = [k for k in a if a[k] != b[k]]
+    print(json.dumps(differences, indent=2))
+    require(not any(differences.values()), "Differences require manual investigation. Hold approval.")
+    print("Sample observations agree. Maintainer approval is still required.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
-    make = modes.add_parser("pack", help="Make public commitments and a private review file.")
+    sheet = modes.add_parser("score-template", help="Prepare private/scores.csv from the completed rewrites.")
+    sheet.add_argument("csv", type=Path)
+    make = modes.add_parser("pack", help="Check scores and generate local results, manifest and private upload.")
     make.add_argument("csv", type=Path)
+    make.add_argument("--scores", required=True, type=Path, help="Completed 50-row score sheet.")
     for field in META:
         make.add_argument("--" + field.replace("_", "-"), required=True)
     check = modes.add_parser("check", help="Check public commitments only.")
-    verify = modes.add_parser("review", help="Verify private evidence against the PR and optionally check reviewer scores.")
+    verify = modes.add_parser("review", help="Check all private pairs and recompute self-reported results offline.")
     for command in (check, verify):
         command.add_argument("manifest", type=Path)
     verify.add_argument("bundle", type=Path)
-    verify.add_argument("--export", action="store_true", help="Create private/<slug>/dataset.jsonl for the official scorers.")
-    verify.add_argument("--scores", type=Path, help="Check an independent reviewer's December scores CSV.")
-    verify.add_argument("--report", action="store_true",
-                        help="With --scores, write 50 checked rows to private/<slug>/results.csv.")
+    verify.add_argument("--report", action="store_true", help="Write the recalculated results.csv.")
+    verify.add_argument("--head", help="Commit SHA of the reviewed PR revision for the audit.")
+    stage = verify.add_mutually_exclusive_group()
+    stage.add_argument("--draw", action="store_true", help="Lock a random five-pair audit for that revision.")
+    stage.add_argument("--compare", action="store_true", help="Compare the independent checks with the locked sample.")
     pr = modes.add_parser("check-pr", help="Validate a proposed Git change from trusted code.")
     pr.add_argument("base")
     pr.add_argument("head")
     args = parser.parse_args()
-    if args.mode == "review" and args.report and not args.scores:
-        parser.error("--report requires --scores")
     if args.mode == "check-pr":
         return check_pr(args.base, args.head)
+    if args.mode == "score-template":
+        return score_template(args.csv)
     if args.mode == "pack":
-        return pack({k: getattr(args, k) for k in META}, args.csv)
+        return pack({k: getattr(args, k) for k in META}, args.csv, args.scores)
     doc = check_public(bounded(args.manifest, MAX_PUBLIC), args.manifest.name)
     if args.mode == "check":
-        print("Valid public manifest. Private evidence and scores still require review.")
+        print("Valid public manifest. Private score verification and a random audit are still required.")
         return
-    records = review(doc, bounded(args.bundle, MAX_BUNDLE))
-    print("Verified 50 exact text pairs against the PR and the frozen December inputs.")
-    folder = PRIVATE / doc["slug"]
-    if args.scores:
-        if __package__:
-            from .submission_scores import review_scores
-        else:
-            from submission_scores import review_scores
-        report = io.StringIO(newline="") if args.report else None
-        summary = review_scores(doc, args.scores, report=report)
+    if (args.draw or args.compare) != bool(args.head):
+        parser.error("Specify --head with --draw or --compare.")
+    report = io.StringIO(newline="") if args.report else None
+    bundle, summary = review(doc, bounded(args.bundle, MAX_BUNDLE), report)
+    print("Matched all 50 pairs and recalculated contributor scores. No provider calls made.")
+    if not args.draw:
         print(json.dumps(summary, indent=2, allow_nan=False))
-        if report is not None:
-            path = folder / "results.csv"
-            write_new(path, report.getvalue().encode("utf-8"), folder)
-            print("Contributor results saved locally:", path.relative_to(ROOT))
-    if args.export:
-        write_new(folder / "dataset.jsonl", b"".join(compact(r) + b"\n" for r in records), folder)
-        print("Exported a private dataset. No detector or judge requests were sent.")
+    if args.draw or args.compare:
+        audit(doc, bundle, args.head, args.compare)
+    if report is not None:
+        folder = PRIVATE / doc["slug"]
+        write_new(folder / "results.csv", report.getvalue().encode("utf-8"), folder)
 
 
 if __name__ == "__main__":

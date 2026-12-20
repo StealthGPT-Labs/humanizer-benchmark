@@ -4,3 +4,6 @@ reports/2026-11-17-humanizer-comparison/data/**/*.csv -text whitespace=cr-at-eol
 reports/2026-11-17-humanizer-comparison/data/source-texts.csv whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 reports/2026-11-18-humanizer-comparison/data/**/*.csv -text whitespace=cr-at-eol
 reports/2026-11-18-humanizer-comparison/data/source-texts.csv whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+# Keep the public community rubric identical on all platforms.
+docs/community-judge.txt text eol=lf
