@@ -1,0 +1,678 @@
+[
+  {
+    "base_overall_rank": "1",
+    "base_overall_score": {
+      "denominator": 500,
+      "numerator": 45629
+    },
+    "final_overall_score": {
+      "denominator": 375,
+      "numerator": 35503
+    },
+    "final_rank": 1,
+    "humanizer": "Phrasly Ultra",
+    "humanizer_id": "phrasly",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 12,
+      "numerator": 41
+    },
+    "preference_bonus_earned": {
+      "denominator": 12,
+      "numerator": 41
+    },
+    "preference_share_pct": {
+      "denominator": 3,
+      "numerator": 205
+    },
+    "preference_status": "Finalist",
+    "quality_rank": "3",
+    "quality_score": "73.94",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "98.68"
+  },
+  {
+    "base_overall_rank": "2",
+    "base_overall_score": {
+      "denominator": 25,
+      "numerator": 2014
+    },
+    "final_overall_score": {
+      "denominator": 900,
+      "numerator": 73039
+    },
+    "final_rank": 2,
+    "humanizer": "WriteHuman",
+    "humanizer_id": "writehuman",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 180,
+      "numerator": 107
+    },
+    "preference_bonus_earned": {
+      "denominator": 180,
+      "numerator": 107
+    },
+    "preference_share_pct": {
+      "denominator": 9,
+      "numerator": 107
+    },
+    "preference_status": "Finalist",
+    "quality_rank": "10",
+    "quality_score": "62.50",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "88.30"
+  },
+  {
+    "base_overall_rank": "3",
+    "base_overall_score": {
+      "denominator": 500,
+      "numerator": 39901
+    },
+    "final_overall_score": {
+      "denominator": 4500,
+      "numerator": 363559
+    },
+    "final_rank": 3,
+    "humanizer": "StealthGPT Super",
+    "humanizer_id": "stealth",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 90,
+      "numerator": 89
+    },
+    "preference_bonus_earned": {
+      "denominator": 90,
+      "numerator": 89
+    },
+    "preference_share_pct": {
+      "denominator": 9,
+      "numerator": 178
+    },
+    "preference_status": "Finalist",
+    "quality_rank": "13",
+    "quality_score": "60.58",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "88.04"
+  },
+  {
+    "base_overall_rank": "4",
+    "base_overall_score": {
+      "denominator": 250,
+      "numerator": 19181
+    },
+    "final_overall_score": {
+      "denominator": 250,
+      "numerator": 19181
+    },
+    "final_rank": 4,
+    "humanizer": "Rephrasy",
+    "humanizer_id": "rephrasy",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "15",
+    "quality_score": "58.86",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "84.38"
+  },
+  {
+    "base_overall_rank": "5",
+    "base_overall_score": {
+      "denominator": 500,
+      "numerator": 35089
+    },
+    "final_overall_score": {
+      "denominator": 500,
+      "numerator": 35089
+    },
+    "final_rank": 5,
+    "humanizer": "Emulate",
+    "humanizer_id": "emulate",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "14",
+    "quality_score": "59.58",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "74.72"
+  },
+  {
+    "base_overall_rank": "6",
+    "base_overall_score": {
+      "denominator": 125,
+      "numerator": 7069
+    },
+    "final_overall_score": {
+      "denominator": 125,
+      "numerator": 7069
+    },
+    "final_rank": 6,
+    "humanizer": "Clever Humanizer",
+    "humanizer_id": "clever",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "11",
+    "quality_score": "62.32",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "54.08"
+  },
+  {
+    "base_overall_rank": "7",
+    "base_overall_score": {
+      "denominator": 500,
+      "numerator": 27003
+    },
+    "final_overall_score": {
+      "denominator": 500,
+      "numerator": 27003
+    },
+    "final_rank": 7,
+    "humanizer": "Solvely",
+    "humanizer_id": "solvely",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "16",
+    "quality_score": "57.24",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "52.62"
+  },
+  {
+    "base_overall_rank": "8",
+    "base_overall_score": {
+      "denominator": 500,
+      "numerator": 26201
+    },
+    "final_overall_score": {
+      "denominator": 500,
+      "numerator": 26201
+    },
+    "final_rank": 8,
+    "humanizer": "Undetectable.ai",
+    "humanizer_id": "undetectableai",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "19",
+    "quality_score": "49.14",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "53.80"
+  },
+  {
+    "base_overall_rank": "9",
+    "base_overall_score": {
+      "denominator": 250,
+      "numerator": 12539
+    },
+    "final_overall_score": {
+      "denominator": 250,
+      "numerator": 12539
+    },
+    "final_rank": 9,
+    "humanizer": "ZeroGPT Humanizer",
+    "humanizer_id": "zerogpt-humanizer",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "20",
+    "quality_score": "47.72",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "51.20"
+  },
+  {
+    "base_overall_rank": "10",
+    "base_overall_score": {
+      "denominator": 100,
+      "numerator": 4993
+    },
+    "final_overall_score": {
+      "denominator": 100,
+      "numerator": 4993
+    },
+    "final_rank": 10,
+    "humanizer": "NaturalWrite",
+    "humanizer_id": "naturalwrite",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "21",
+    "quality_score": "46.08",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "51.58"
+  },
+  {
+    "base_overall_rank": "11",
+    "base_overall_score": {
+      "denominator": 250,
+      "numerator": 11881
+    },
+    "final_overall_score": {
+      "denominator": 250,
+      "numerator": 11881
+    },
+    "final_rank": 11,
+    "humanizer": "GPTHuman",
+    "humanizer_id": "gpthuman",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "4",
+    "quality_score": "69.84",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "37.96"
+  },
+  {
+    "base_overall_rank": "12",
+    "base_overall_score": {
+      "denominator": 10,
+      "numerator": 433
+    },
+    "final_overall_score": {
+      "denominator": 10,
+      "numerator": 433
+    },
+    "final_rank": 12,
+    "humanizer": "Grubby",
+    "humanizer_id": "grubby",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "9",
+    "quality_score": "62.90",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "34.90"
+  },
+  {
+    "base_overall_rank": "13",
+    "base_overall_score": {
+      "denominator": 125,
+      "numerator": 4353
+    },
+    "final_overall_score": {
+      "denominator": 125,
+      "numerator": 4353
+    },
+    "final_rank": 13,
+    "humanizer": "Humbot",
+    "humanizer_id": "humbot",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "7",
+    "quality_score": "63.86",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "22.38"
+  },
+  {
+    "base_overall_rank": "14",
+    "base_overall_score": {
+      "denominator": 125,
+      "numerator": 4313
+    },
+    "final_overall_score": {
+      "denominator": 125,
+      "numerator": 4313
+    },
+    "final_rank": 14,
+    "humanizer": "Superhumanizer.ai",
+    "humanizer_id": "superhumanizer",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "17",
+    "quality_score": "55.56",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "25.48"
+  },
+  {
+    "base_overall_rank": "15",
+    "base_overall_score": {
+      "denominator": 500,
+      "numerator": 17121
+    },
+    "final_overall_score": {
+      "denominator": 500,
+      "numerator": 17121
+    },
+    "final_rank": 15,
+    "humanizer": "BypassGPT",
+    "humanizer_id": "bypassgpt",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "8",
+    "quality_score": "63.32",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "21.78"
+  },
+  {
+    "base_overall_rank": "16",
+    "base_overall_score": {
+      "denominator": 250,
+      "numerator": 8551
+    },
+    "final_overall_score": {
+      "denominator": 250,
+      "numerator": 8551
+    },
+    "final_rank": 16,
+    "humanizer": "HIX Bypass",
+    "humanizer_id": "hix",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "12",
+    "quality_score": "61.84",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "22.36"
+  },
+  {
+    "base_overall_rank": "17",
+    "base_overall_score": {
+      "denominator": 500,
+      "numerator": 16999
+    },
+    "final_overall_score": {
+      "denominator": 500,
+      "numerator": 16999
+    },
+    "final_rank": 17,
+    "humanizer": "DeftWriting",
+    "humanizer_id": "deftwriting",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "2",
+    "quality_score": "76.46",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "15.80"
+  },
+  {
+    "base_overall_rank": "18",
+    "base_overall_score": {
+      "denominator": 500,
+      "numerator": 14637
+    },
+    "final_overall_score": {
+      "denominator": 500,
+      "numerator": 14637
+    },
+    "final_rank": 18,
+    "humanizer": "RewriteAI",
+    "humanizer_id": "rewriteai",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "18",
+    "quality_score": "53.20",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "19.02"
+  },
+  {
+    "base_overall_rank": "19",
+    "base_overall_score": {
+      "denominator": 250,
+      "numerator": 7141
+    },
+    "final_overall_score": {
+      "denominator": 250,
+      "numerator": 7141
+    },
+    "final_rank": 19,
+    "humanizer": "Grammarly Pro",
+    "humanizer_id": "grammarly-pro",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "6",
+    "quality_score": "66.98",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "12.10"
+  },
+  {
+    "base_overall_rank": "20",
+    "base_overall_score": {
+      "denominator": 20,
+      "numerator": 561
+    },
+    "final_overall_score": {
+      "denominator": 20,
+      "numerator": 561
+    },
+    "final_rank": 20,
+    "humanizer": "StealthWriter",
+    "humanizer_id": "stealthwriter",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "23",
+    "quality_score": "42.82",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "21.72"
+  },
+  {
+    "base_overall_rank": "21",
+    "base_overall_score": {
+      "denominator": 125,
+      "numerator": 3317
+    },
+    "final_overall_score": {
+      "denominator": 125,
+      "numerator": 3317
+    },
+    "final_rank": 21,
+    "humanizer": "Ink",
+    "humanizer_id": "ink",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "1",
+    "quality_score": "79.82",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "3.70"
+  },
+  {
+    "base_overall_rank": "22",
+    "base_overall_score": {
+      "denominator": 125,
+      "numerator": 2871
+    },
+    "final_overall_score": {
+      "denominator": 125,
+      "numerator": 2871
+    },
+    "final_rank": 22,
+    "humanizer": "QuillBot",
+    "humanizer_id": "quillbot",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "5",
+    "quality_score": "67.04",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "4.08"
+  },
+  {
+    "base_overall_rank": "23",
+    "base_overall_score": {
+      "denominator": 500,
+      "numerator": 7851
+    },
+    "final_overall_score": {
+      "denominator": 500,
+      "numerator": 7851
+    },
+    "final_rank": 23,
+    "humanizer": "WalterWrites",
+    "humanizer_id": "walterwrites",
+    "outputs": "50",
+    "preference_bonus_applied": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_bonus_earned": {
+      "denominator": 1,
+      "numerator": 0
+    },
+    "preference_share_pct": null,
+    "preference_status": "Not in finalist stage",
+    "quality_rank": "22",
+    "quality_score": "43.24",
+    "rank_change": 0,
+    "weighted_strict_bypass_pct": "3.90"
+  }
+]

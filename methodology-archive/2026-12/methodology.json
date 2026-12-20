@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "report_id": "2026-12",
+  "detector_weights_percent": {
+    "pangram": 30,
+    "gptzero": 25,
+    "originality": 20,
+    "copyleaks": 15,
+    "winston": 5,
+    "zerogpt": 4,
+    "wasitaigenerated": 1
+  },
+  "detector_models": {
+    "pangram": "4.1",
+    "gptzero": "5.0b English / 2026-11-04-base",
+    "originality": "model-5.0 standard",
+    "copyleaks": "v11.0 English, Extra Sensitive level 3",
+    "winston": "5.3 English",
+    "zerogpt": "vendor-managed",
+    "wasitaigenerated": "tropa-3 depth"
+  },
+  "strict_pass_rules": {
+    "pangram": "Native Human verdict",
+    "gptzero": "Native human classification",
+    "originality": "Native human prediction",
+    "copyleaks": "Human summary equals one, AI summary equals zero, every valid section is human",
+    "winston": "Human Score at least 80",
+    "zerogpt": "Exact feedback Your Text is Human Written or Your Text is Most Likely Human written",
+    "wasitaigenerated": "Native human verdict, document score covers the opening 512 tokens"
+  },
+  "quality_models": [
+    {
+      "id": "openai/gpt-6.2-sol-20261117",
+      "reasoning": "high"
+    },
+    {
+      "id": "anthropic/claude-opus-5.5-20260921",
+      "reasoning": "high"
+    },
+    {
+      "id": "google/gemini-4-carbon-20261110",
+      "reasoning": "medium"
+    }
+  ],
+  "quality_weights_percent": {
+    "readability": 25,
+    "meaning": 20,
+    "structure": 15,
+    "factual_consistency": 10,
+    "completeness": 10,
+    "grammar_syntax": 10,
+    "hallucination_free": 5,
+    "stance_preservation": 5
+  },
+  "quality_aggregation": "Median of three normalized grades per dimension, then weighted sum of the eight dimension medians.",
+  "base_score_weights_percent": {
+    "weighted_bypass": 70,
+    "quality": 30
+  },
+  "blind_preference": {
+    "finalists": 3,
+    "judges": 3,
+    "sources": 50,
+    "orders_per_source_judge": 3,
+    "ballots": 450,
+    "ballot_rule": "Each ballot selects at least one candidate and distributes one vote credit equally between its selections.",
+    "bonus_pool_points": 5,
+    "bonus_formula": "minimum(5 times vote share fraction, 100 minus base score)",
+    "score_formula": "base overall score plus applied bonus",
+    "same_selection_across_three_orders": {
+      "count": 113,
+      "total": 150
+    },
+    "agreeing_round_pairs": {
+      "count": 375,
+      "total": 450
+    },
+    "sources_with_agreement_across_all_judges_and_orders": 23
+  },
+  "revision_commitments": [
+    {
+      "stage": "Detector protocol",
+      "id": "20261210T231630812101Z-86d9cc94d0f1",
+      "manifest_sha256": "938fdeb348d3574bb712964db19b9e174ac35d20cc0c5fc90077568fd1eec286"
+    },
+    {
+      "stage": "Initial quality protocol",
+      "id": "20261211T002208800725Z-9796d0a1df15",
+      "manifest_sha256": "499fcda52d3a41fa90a0fcc77e445d00490dcbc6e945c028cadbe8062bf504b7"
+    },
+    {
+      "stage": "Main quality recovery",
+      "id": "20261211T005954398476Z-958ae207d9ca",
+      "manifest_sha256": "82392108417d435a31efb863f672167df3ac870715e3481c2cc76ad6650eac18"
+    },
+    {
+      "stage": "WalterWrites base scoring",
+      "id": "20261211T011727620115Z-223b828bf958",
+      "manifest_sha256": "ba350f827c808f9a541875c8821ae4cd8cfe7ce58e375cf0afd1b187f6985373"
+    },
+    {
+      "stage": "WalterWrites quality recovery",
+      "id": "20261211T013140263938Z-b804fe90cada",
+      "manifest_sha256": "98a1133974313ef4b109f449b0cea8f37fe3c5a26c20828675e9bd40c3b7311b"
+    },
+    {
+      "stage": "Blind preference protocol",
+      "id": "20261211T014911537675Z-0148ef367635",
+      "manifest_sha256": "a0030c53239358f7a7510a52e99037469d7b35ae2f76644c8f20d658422dac8d"
+    },
+    {
+      "stage": "Initial completed preference",
+      "id": "20261211T015434955050Z-13951481e47a",
+      "manifest_sha256": "5486b64693445d66ecb17f1f57290b0809d17c934c2cb5465ade6f603fa44bfe"
+    },
+    {
+      "stage": "Required-choice protocol revision",
+      "id": "20261211T020545392938Z-47c36e0dca66",
+      "manifest_sha256": "1773bc15886ab3997dfbe820e477900c0b93115a1da8b845b81e2424699ad56e"
+    },
+    {
+      "stage": "Final forced-choice scoring",
+      "id": "20261211T020812568886Z-81234017ce3c",
+      "manifest_sha256": "f015771d0c5dd3b37553c327172e60c2a9c9dbc1313465450423760048985686"
+    }
+  ]
+}

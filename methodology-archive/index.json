@@ -1,8 +1,82 @@
 {
   "schemaVersion": 1,
   "archivedAt": "2026-12-09",
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "entries": [
+    {
+      "id": "2026-12",
+      "label": "December 2026 humanizer comparison",
+      "cycle": "2026-12",
+      "runDate": "2026-12-10",
+      "archivedAt": "2026-12-10",
+      "status": "completed",
+      "methodologyVersion": "overall-70-30-plus-preference-v1",
+      "description": "December scoring rules and verification for 23 humanizers, seven detectors, eight quality metrics, and blind preference.",
+      "detectorNames": [
+        "Pangram 4.1",
+        "GPTZero 5.0b",
+        "Originality.ai 5.0",
+        "Copyleaks v11.0",
+        "Winston AI 5.3",
+        "ZeroGPT",
+        "WasItAIGenerated tropa-3"
+      ],
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/report-readme.md",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/report-readme.md",
+        "sha256": "5ca4abb09e62d92d8002fe2db0e8ad46d03569f1b8d7ea0aef7fa912f704c399",
+        "bytes": 6581
+      },
+      "files": [
+        {
+          "name": "readme.md",
+          "path": "methodology-archive/2026-12/readme.md",
+          "url": "/methodology-archive/2026-12/readme.md",
+          "sha256": "5ca4abb09e62d92d8002fe2db0e8ad46d03569f1b8d7ea0aef7fa912f704c399",
+          "bytes": 6581,
+          "source": {
+            "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+            "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+            "path": "public/data/2026-12/report-readme.md",
+            "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/report-readme.md",
+            "sha256": "5ca4abb09e62d92d8002fe2db0e8ad46d03569f1b8d7ea0aef7fa912f704c399",
+            "bytes": 6581
+          }
+        },
+        {
+          "name": "summary.json",
+          "path": "methodology-archive/2026-12/summary.json",
+          "url": "/methodology-archive/2026-12/summary.json",
+          "sha256": "38c431afcfe13132c88999c4602ac3aa06469a268cdcad70dbdc0707a72fb89b",
+          "bytes": 847
+        },
+        {
+          "name": "methodology.json",
+          "path": "methodology-archive/2026-12/methodology.json",
+          "url": "/methodology-archive/2026-12/methodology.json",
+          "sha256": "a435fe501b6ea6bb28c84fdd0c9fddadceffd2e56101a515672795f251176a47",
+          "bytes": 4275
+        },
+        {
+          "name": "snapshot.json",
+          "path": "methodology-archive/2026-12/snapshot.json",
+          "url": "/methodology-archive/2026-12/snapshot.json",
+          "sha256": "14fc1d1bf3f3d55fb1434478bd3a23700542cbdd75b4456218678112a3a8773b",
+          "bytes": 6967
+        },
+        {
+          "name": "manifest.json",
+          "path": "methodology-archive/2026-12/manifest.json",
+          "url": "/methodology-archive/2026-12/manifest.json",
+          "sha256": "57855a925bbedee53efde08a80e568b8a20c91a766aef2007ceb247be944db67",
+          "bytes": 7973
+        }
+      ],
+      "snapshotUrl": "/methodology-archive/2026-12/snapshot.json",
+      "manifestUrl": "/methodology-archive/2026-12/manifest.json"
+    },
     {
       "id": "2026-12-04-ink-comparison",
       "label": "December 4, 2026 — Ink Strong follow-up",

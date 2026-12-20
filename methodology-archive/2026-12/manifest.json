@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "archivedAt": "2026-12-10",
+  "projectionVersion": "public-methodology-metadata-v1",
+  "entry": {
+    "id": "2026-12",
+    "label": "December 2026 humanizer comparison",
+    "cycle": "2026-12",
+    "runDate": "2026-12-10",
+    "archivedAt": "2026-12-10",
+    "status": "completed",
+    "methodologyVersion": "overall-70-30-plus-preference-v1",
+    "description": "December scoring rules and verification for 23 humanizers, seven detectors, eight quality metrics, and blind preference.",
+    "detectorNames": [
+      "Pangram 4.1",
+      "GPTZero 5.0b",
+      "Originality.ai 5.0",
+      "Copyleaks v11.0",
+      "Winston AI 5.3",
+      "ZeroGPT",
+      "WasItAIGenerated tropa-3"
+    ],
+    "source": {
+      "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+      "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+      "path": "public/data/2026-12/report-readme.md",
+      "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/report-readme.md",
+      "sha256": "5ca4abb09e62d92d8002fe2db0e8ad46d03569f1b8d7ea0aef7fa912f704c399",
+      "bytes": 6581
+    },
+    "files": [
+      {
+        "name": "readme.md",
+        "path": "methodology-archive/2026-12/readme.md",
+        "url": "/methodology-archive/2026-12/readme.md",
+        "sha256": "5ca4abb09e62d92d8002fe2db0e8ad46d03569f1b8d7ea0aef7fa912f704c399",
+        "bytes": 6581,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+          "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+          "path": "public/data/2026-12/report-readme.md",
+          "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/report-readme.md",
+          "sha256": "5ca4abb09e62d92d8002fe2db0e8ad46d03569f1b8d7ea0aef7fa912f704c399",
+          "bytes": 6581
+        }
+      },
+      {
+        "name": "summary.json",
+        "path": "methodology-archive/2026-12/summary.json",
+        "url": "/methodology-archive/2026-12/summary.json",
+        "sha256": "38c431afcfe13132c88999c4602ac3aa06469a268cdcad70dbdc0707a72fb89b",
+        "bytes": 847
+      },
+      {
+        "name": "methodology.json",
+        "path": "methodology-archive/2026-12/methodology.json",
+        "url": "/methodology-archive/2026-12/methodology.json",
+        "sha256": "a435fe501b6ea6bb28c84fdd0c9fddadceffd2e56101a515672795f251176a47",
+        "bytes": 4275
+      },
+      {
+        "name": "snapshot.json",
+        "path": "methodology-archive/2026-12/snapshot.json",
+        "url": "/methodology-archive/2026-12/snapshot.json",
+        "sha256": "14fc1d1bf3f3d55fb1434478bd3a23700542cbdd75b4456218678112a3a8773b",
+        "bytes": 6967
+      }
+    ]
+  },
+  "downloadableEvidence": [
+    {
+      "downloadUrl": "/data/2026-12/final-leaderboard-exact.json",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/final-leaderboard-exact.json",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/final-leaderboard-exact.json",
+        "sha256": "e444afb1cb7d71ab2f9babeb1e03b76dc743f265577675d211ed0973a490ee97",
+        "bytes": 16074
+      }
+    },
+    {
+      "downloadUrl": "/data/2026-12/final-leaderboard.csv",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/final-leaderboard.csv",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/final-leaderboard.csv",
+        "sha256": "581e0d9438c934a27e411f863f11fd9e5091b617d7c144e7f933edbb29b9e9ea",
+        "bytes": 2334
+      }
+    },
+    {
+      "downloadUrl": "/data/2026-12/finalist-preference-by-judge.csv",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/finalist-preference-by-judge.csv",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/finalist-preference-by-judge.csv",
+        "sha256": "d11aa189d7220469705b1857052aaebba1c0f5e4299611477530ada7f786c827",
+        "bytes": 545
+      }
+    },
+    {
+      "downloadUrl": "/data/2026-12/judge-consistency.csv",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/judge-consistency.csv",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/judge-consistency.csv",
+        "sha256": "6e24edda193687e03893f8b41705aa8f7963231ce4728adb16c6b7d4b90e741b",
+        "bytes": 552
+      }
+    },
+    {
+      "downloadUrl": "/data/2026-12/output-commitments.csv",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/output-commitments.csv",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/output-commitments.csv",
+        "sha256": "564ef846fffe2f5edd2a46b45fb2dff077e420026c1a40116c938128a7153b2a",
+        "bytes": 183078
+      }
+    },
+    {
+      "downloadUrl": "/data/2026-12/report-readme.md",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/report-readme.md",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/report-readme.md",
+        "sha256": "5ca4abb09e62d92d8002fe2db0e8ad46d03569f1b8d7ea0aef7fa912f704c399",
+        "bytes": 6581
+      }
+    },
+    {
+      "downloadUrl": "/data/2026-12/scores.csv",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/scores.csv",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/scores.csv",
+        "sha256": "5b96d1641ae4e510d0301e520c17875878534efddd7a70e667012ecb98567c04",
+        "bytes": 531479
+      }
+    },
+    {
+      "downloadUrl": "/data/2026-12/source-commitments.csv",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/source-commitments.csv",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/source-commitments.csv",
+        "sha256": "bf578d14d1911b5ecc20ac6b0b6f6141d7e5112224fd99ce5701b93cbadf0c4a",
+        "bytes": 10760
+      }
+    },
+    {
+      "downloadUrl": "/data/2026-12/release-manifest.json",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/benchmark-website",
+        "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+        "path": "public/data/2026-12/release-manifest.json",
+        "url": "https://github.com/StealthGPT-Labs/benchmark-website/blob/5ad61c09175e8ff7309639f9a08d8cf2d8c330f5/public/data/2026-12/release-manifest.json",
+        "sha256": "2adf96a68331805ee39f0c194a905a7970906c1b42064f4f12c52e083f09dfc3",
+        "bytes": 4277
+      }
+    }
+  ]
+}

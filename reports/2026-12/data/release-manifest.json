@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "report_id": "2026-12",
+  "status": "completed",
+  "run_date": "2026-12-10",
+  "coverage": {
+    "humanizers": 23,
+    "source_texts": 50,
+    "rewrites": 1150,
+    "detectors": 7,
+    "detector_results": 8050,
+    "quality_metrics": 8,
+    "quality_reports": 3450,
+    "blind_ballots": 450,
+    "source_words": 25915,
+    "rewrite_words": 708988
+  },
+  "detector_weights_percent": {
+    "pangram": 30,
+    "gptzero": 25,
+    "originality": 20,
+    "copyleaks": 15,
+    "winston": 5,
+    "zerogpt": 4,
+    "wasitaigenerated": 1
+  },
+  "quality_weights_percent": {
+    "readability": 25,
+    "meaning": 20,
+    "structure": 15,
+    "factual_consistency": 10,
+    "completeness": 10,
+    "grammar_syntax": 10,
+    "hallucination_free": 5,
+    "stance_preservation": 5
+  },
+  "original_corpus_csv_sha256": "393e720f2b74c1a663f9d867e24acffc13cf68d6e419ba0fe89e629fc26d934c",
+  "completed_methodology_commitments": [
+    {
+      "stage": "Detector protocol",
+      "id": "20261210T231630812101Z-86d9cc94d0f1",
+      "manifest_sha256": "938fdeb348d3574bb712964db19b9e174ac35d20cc0c5fc90077568fd1eec286"
+    },
+    {
+      "stage": "Initial quality protocol",
+      "id": "20261211T002208800725Z-9796d0a1df15",
+      "manifest_sha256": "499fcda52d3a41fa90a0fcc77e445d00490dcbc6e945c028cadbe8062bf504b7"
+    },
+    {
+      "stage": "Main quality recovery",
+      "id": "20261211T005954398476Z-958ae207d9ca",
+      "manifest_sha256": "82392108417d435a31efb863f672167df3ac870715e3481c2cc76ad6650eac18"
+    },
+    {
+      "stage": "WalterWrites base scoring",
+      "id": "20261211T011727620115Z-223b828bf958",
+      "manifest_sha256": "ba350f827c808f9a541875c8821ae4cd8cfe7ce58e375cf0afd1b187f6985373"
+    },
+    {
+      "stage": "WalterWrites quality recovery",
+      "id": "20261211T013140263938Z-b804fe90cada",
+      "manifest_sha256": "98a1133974313ef4b109f449b0cea8f37fe3c5a26c20828675e9bd40c3b7311b"
+    },
+    {
+      "stage": "Blind preference protocol",
+      "id": "20261211T014911537675Z-0148ef367635",
+      "manifest_sha256": "a0030c53239358f7a7510a52e99037469d7b35ae2f76644c8f20d658422dac8d"
+    },
+    {
+      "stage": "Initial completed preference",
+      "id": "20261211T015434955050Z-13951481e47a",
+      "manifest_sha256": "5486b64693445d66ecb17f1f57290b0809d17c934c2cb5465ade6f603fa44bfe"
+    },
+    {
+      "stage": "Required-choice protocol revision",
+      "id": "20261211T020545392938Z-47c36e0dca66",
+      "manifest_sha256": "1773bc15886ab3997dfbe820e477900c0b93115a1da8b845b81e2424699ad56e"
+    },
+    {
+      "stage": "Final forced-choice scoring",
+      "id": "20261211T020812568886Z-81234017ce3c",
+      "manifest_sha256": "f015771d0c5dd3b37553c327172e60c2a9c9dbc1313465450423760048985686"
+    }
+  ],
+  "hash_algorithm": "SHA-256",
+  "file_tree_encoding": "Sorted UTF-8 lines containing relative path, NUL, lowercase file SHA-256, LF. This manifest is excluded.",
+  "file_tree_sha256": "96238f9943d1d90b20aafd8762f4982a4aceca4d07e244048e966b2180585ab2",
+  "files": {
+    "final-leaderboard-exact.json": {
+      "bytes": 16074,
+      "sha256": "e444afb1cb7d71ab2f9babeb1e03b76dc743f265577675d211ed0973a490ee97"
+    },
+    "final-leaderboard.csv": {
+      "bytes": 2334,
+      "sha256": "581e0d9438c934a27e411f863f11fd9e5091b617d7c144e7f933edbb29b9e9ea"
+    },
+    "finalist-preference-by-judge.csv": {
+      "bytes": 545,
+      "sha256": "d11aa189d7220469705b1857052aaebba1c0f5e4299611477530ada7f786c827"
+    },
+    "judge-consistency.csv": {
+      "bytes": 552,
+      "sha256": "6e24edda193687e03893f8b41705aa8f7963231ce4728adb16c6b7d4b90e741b"
+    },
+    "output-commitments.csv": {
+      "bytes": 183078,
+      "sha256": "564ef846fffe2f5edd2a46b45fb2dff077e420026c1a40116c938128a7153b2a"
+    },
+    "report-readme.md": {
+      "bytes": 6581,
+      "sha256": "5ca4abb09e62d92d8002fe2db0e8ad46d03569f1b8d7ea0aef7fa912f704c399"
+    },
+    "scores.csv": {
+      "bytes": 531479,
+      "sha256": "5b96d1641ae4e510d0301e520c17875878534efddd7a70e667012ecb98567c04"
+    },
+    "source-commitments.csv": {
+      "bytes": 10760,
+      "sha256": "bf578d14d1911b5ecc20ac6b0b6f6141d7e5112224fd99ce5701b93cbadf0c4a"
+    }
+  },
+  "verification_scope": "Public file integrity, data coverage, score arithmetic, and exact text commitments."
+}

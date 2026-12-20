@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "report_id": "2026-12",
+  "run_date": "2026-12-10",
+  "coverage": {
+    "humanizers": 23,
+    "source_texts": 50,
+    "rewrites": 1150,
+    "detectors": 7,
+    "detector_results": 8050,
+    "quality_metrics": 8,
+    "quality_reports": 3450,
+    "blind_ballots": 450,
+    "source_words": 25915,
+    "rewrite_words": 708988
+  },
+  "source_commitment": {
+    "corpus": "v2-sample034",
+    "canonical_corpus_csv_sha256": "393e720f2b74c1a663f9d867e24acffc13cf68d6e419ba0fe89e629fc26d934c"
+  },
+  "edition_context": {
+    "prior_scored_rewrites_retained": 1100,
+    "added_humanizer": "WalterWrites",
+    "added_rewrites": 50,
+    "preference_ballots_retained": 402,
+    "preference_ballots_replaced": 48
+  },
+  "verification_scope": "Public file integrity, data coverage, score arithmetic, and exact text commitments."
+}
