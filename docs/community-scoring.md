@@ -1,8 +1,8 @@
 # Score your 50 rewrites for a community submission
 
-Your team runs and pays for **350 detector scans and 150 quality evaluations**. Each of the 50 rewrites goes to seven detectors. Three judges each grade all eight writing metrics in one evaluation per pair. Budget separately for incomplete requests. HumanizerEval checks all 50 records and selects five at random for independent checks after submission. A maintainer must approve the result.
+Scan each of the 50 rewrites with seven detectors. Have three judges independently evaluate all eight writing metrics for each source and rewrite pair. HumanizerEval checks all 50 records and selects five at random for independent checks after submission. A maintainer must approve the result.
 
-This process uses the [December detector and scoring rules](../reports/2026-12-19-ecogpt-comparison/), a [public community judging prompt](community-judge.txt) and contributor accounts. The original production prompt remains private. Community results are contributor measurements subject to sample verification. A spot check cannot certify every provider response.
+Use your provider accounts with the [December detector and scoring rules](../reports/2026-12-19-ecogpt-comparison/) and the [public community judging prompt](community-judge.txt). The original production prompt remains private. Community results are contributor measurements subject to sample verification. A spot check cannot certify every provider response.
 
 ## 1. Prepare the scoring sheet
 
@@ -14,7 +14,7 @@ python3 scripts/submissions.py score-template completed.csv
 
 Use the path to your local copy in place of `completed.csv` throughout this guide. Keep it outside Git. The command creates `private/scores.csv` with the sample IDs and hashes of the exact inputs and outputs. Keep those fields, the header and row order intact. Use a UTF-8 CSV editor that preserves text values like model names and quotes feedback containing commas. Keep the original provider reports, dates, resolved versions, settings and retry history privately for review. Never commit credentials, texts, response logs or this score sheet.
 
-**Check availability before spending credits.** Confirm access to every model and setting below. If a version has changed, a provider returns unfamiliar labels or the score scale is unclear, pause and ask the maintainers. Do not substitute a newer model or relabel an unexpected result. Use the first complete result. Retry only a missing or invalid response with the same text and settings. Record the reason. A timeout or refusal cannot be entered as zero.
+**Check model access and account limits.** A complete run uses 350 detector scans and 150 quality evaluations. Retries may use additional credits under your provider plans. Confirm access to every model and setting below. If a version has changed, a provider returns unfamiliar labels or the score scale is unclear, pause and ask the maintainers. Do not substitute a newer model or relabel an unexpected result. Use the first complete result. Retry only a missing or invalid response with the same text and settings. Record the reason. A timeout or refusal cannot be entered as zero.
 
 ## 2. Scan each rewrite with all seven detectors
 
@@ -47,7 +47,7 @@ Enter the document human score as a number from 0 to 100 without a percent sign.
 
 ## 3. Grade every source and rewrite with three independent judges
 
-After creating the score sheet, you can preview the quality run with the optional OpenRouter helper. The command below is a dry run. See the [submission guide](../CONTRIBUTING.md) for the paid run options.
+After creating the score sheet, you can preview the quality run with the optional OpenRouter helper. The command below is a dry run. See the [submission guide](../CONTRIBUTING.md) for instructions on running the judges in batches.
 
 ```sh
 python3 scripts/community_judges.py completed.csv
@@ -84,4 +84,4 @@ Run the [pack command](../CONTRIBUTING.md) with your completed rewrite file, `--
 
 Review the local `results.csv`. The [EcoGPT example](https://www.humanizereval.com/data/2026-12/submission-example-results.csv) shows the result format. The submission sheet requires the individual judge grades, which the example omits. The separate finalist preference bonus belongs to the maintainer review process.
 
-Open a pull request with only the generated public manifest. Send the matching private JSON containing the texts and scores through the [verified upload form](https://www.humanizereval.com/submit/). A maintainer checks the hashes and calculations, draws the random sample and reruns the checks. Discrepancies can trigger further review before approval.
+Open a pull request with only the generated public manifest. Use the [verified upload form](https://www.humanizereval.com/submit/) for the private JSON containing the texts and scores. Confirm permission in both the PR and the form for readers to download all 50 full input and output pairs from your tool’s profile after approval and release. A maintainer checks the hashes and calculations, draws the random sample and reruns the checks. Discrepancies can trigger further review before approval.

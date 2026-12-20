@@ -1,8 +1,10 @@
 # Submit a humanizer to HumanizerEval
 
-Your team runs and pays for **350 detector scans and 150 quality evaluations** across 50 rewrites. You get your scores on your own computer. We verify all 50 records, then privately draw five at random for an independent audit. Every submission needs maintainer approval.
+Run your humanizer on the 50 frozen December inputs and submit your rewrites with their detector results and writing quality scores. We verify all 50 records and independently rerun the checks on five randomly selected pairs. Every submission needs maintainer approval.
 
-**Check access before you spend anything.** Read the [detector settings, model versions and grading instructions](docs/community-scoring.md). The community process uses the [December scoring weights](https://www.humanizereval.com/methodology/archive/2026-12-19-ecogpt-comparison/) with a separate [public judging prompt](docs/community-judge.txt). If a version or setting is unavailable, ask us before proceeding. You can also [suggest a humanizer](https://www.humanizereval.com/suggest-humanizer/) without running the benchmark.
+**Before you start**, confirm you can authorize public downloads of all 50 complete inputs and matching rewrites from your tool’s profile.
+
+Read the [detector settings, model versions and grading instructions](docs/community-scoring.md). The community process uses the [December scoring weights](https://www.humanizereval.com/methodology/archive/2026-12-19-ecogpt-comparison/) with a separate [public judging prompt](docs/community-judge.txt). If a version or setting is unavailable, ask us before proceeding. You can also [suggest a humanizer](https://www.humanizereval.com/suggest-humanizer/) without running the benchmark.
 
 ## 1. Save 50 rewrites
 
@@ -13,7 +15,9 @@ Your team runs and pays for **350 detector scans and 150 quality evaluations** a
 
 Keep all texts, scores and credentials out of your fork, commit history, PR comments and attachments. Anyone can read public files before automated checks run.
 
-## 2. Run the checks on your accounts
+## 2. Score the rewrites
+
+Check that your provider accounts support the required settings and have enough capacity for **350 detector scans and 150 quality evaluations**. Normal provider usage limits and credit rates apply.
 
 Create the score sheet. This checks your text pairs and fills the sample IDs and hashes in `private/scores.csv`.
 
@@ -21,7 +25,7 @@ Create the score sheet. This checks your text pairs and fills the sample IDs and
 python3 scripts/submissions.py score-template ~/Downloads/completed.csv
 ```
 
-Follow the [scoring guide](docs/community-scoring.md) for the exact settings, required values and examples. For each rewrite, run the seven detectors through your own provider accounts and enter the model, human score and verdict fields plus the Copyleaks section check. Then collect all eight grades independently from each of three judges. You can enter the grades manually or use the optional helper below. Preserve the first complete provider results and retain the original receipts privately for audit.
+Follow the [scoring guide](docs/community-scoring.md) for the exact settings, required values and examples. For each rewrite, run the seven detectors and enter the model, human score and verdict fields plus the Copyleaks section check. Then collect all eight grades independently from each of three judges. You can enter the grades manually or use the optional helper below. Preserve the first complete provider results and retain the original receipts privately for audit.
 
 ### Optional OpenRouter helper for the three judges
 
@@ -31,7 +35,7 @@ Close the spreadsheet before running the helper. Preview the number of missing q
 python3 scripts/community_judges.py ~/Downloads/completed.csv
 ```
 
-To run paid quality checks, configure `OPENROUTER_API_KEY` in your local environment. The next commands send the source and rewrite to the named judges through OpenRouter and spend your own credits. The first call limits the run to three evaluations. Check the results and your costs before continuing with the remaining calls.
+To run the judges, configure `OPENROUTER_API_KEY` in your local environment. The next commands send each source and rewrite to the judges through your OpenRouter account. Start with three evaluations and check the results and account usage before continuing.
 
 ```sh
 python3 scripts/community_judges.py ~/Downloads/completed.csv --run --limit 3
@@ -41,7 +45,7 @@ python3 scripts/community_judges.py ~/Downloads/completed.csv --run --limit 3
 python3 scripts/community_judges.py ~/Downloads/completed.csv --run --limit 147
 ```
 
-The limit counts requests for this invocation. The helper saves each complete evaluation to `private/scores.csv`, skips completed grades and stops on errors. Check the provider history before resuming a failed call that might have been billed. The helper never runs the seven detector scans. Keep your key local.
+The limit counts requests for this invocation. The helper saves each complete evaluation to `private/scores.csv`, skips completed grades and stops on errors. Check the provider history before retrying an interrupted request. The helper never runs the seven detector scans. Keep your key local.
 
 ## 3. Calculate scores and prepare the submission
 
@@ -73,12 +77,14 @@ git commit -m "Submit Example Writer v2 for December review"
 git push -u origin HEAD
 ```
 
-Check your entire branch history. Open a pull request from your fork to `StealthGPT-Labs/humanizer-benchmark:main`. Include your tool, version, settings, dates, retries, exceptions and reproduction steps. Confirm permission to share the texts for evaluation and to publish scores and hashes.
+Check your entire branch history. Open a pull request from your fork to `StealthGPT-Labs/humanizer-benchmark:main`. Include your tool, version, settings, dates, retries, exceptions and reproduction steps. Confirm in the PR that you have permission to share the texts for evaluation and authorize HumanizerEval to publish the scores, hashes and all 50 full input and output pairs.
 
-Go to [Submit a community benchmark](https://www.humanizereval.com/submit/), enter the PR number, verify your work email and send your private JSON. If the data changes, regenerate the files, update your PR and submit the matching upload again.
+Go to [Submit a community benchmark](https://www.humanizereval.com/submit/), enter the PR number, select your private JSON and confirm permission to publish the pairs. Verify your work email and submit the file. If the data changes, regenerate the files, update your PR and submit the matching upload again.
 
 ## 5. Review and publication
 
 The public check validates the commitments. A maintainer matches your private upload, recalculates every score offline and independently reruns the seven detectors and three judges on five randomly chosen pairs. We may request additional evidence or expand the audit if results differ. See the [maintainer checklist](docs/submission-review.md).
 
-Changes after approval require fresh review. Merge records an accepted submission. A separate dated release identifies community results as contributor-scored with sample verification and preserves previous reports. The maintainer handles any required finalist preference stage separately.
+Changes after approval require fresh review. A merge records acceptance. When we publish your entry in a dated release, your humanizer’s individual page will offer a download of all 50 complete frozen inputs and matching rewrites. The original upload, individual judge reports and contact details stay private.
+
+The release identifies community results as contributor-scored with sample verification and preserves previous reports. The maintainer handles any required finalist preference stage separately.

@@ -4,7 +4,7 @@ This repository publishes dated benchmarks of [StealthGPT](https://stealthgpt.ai
 
 ## Submit a humanizer
 
-[Download the 50 frozen inputs](https://www.humanizereval.com/data/2026-12/submission-template.csv) and [follow the submission guide](CONTRIBUTING.md). Use your own accounts to [run seven detectors and three judges](docs/community-scoring.md) and calculate your scores locally. Submit only public settings and hashes in the pull request, then [upload your rewrites and scores privately](https://www.humanizereval.com/submit/). We recalculate all 50 rows and independently check five random pairs. Every submission needs maintainer approval.
+[Download the 50 frozen inputs](https://www.humanizereval.com/data/2026-12/submission-template.csv) and [follow the submission guide](CONTRIBUTING.md). [Run seven detectors and three judges](docs/community-scoring.md) on your rewrites and calculate your scores locally. Submit only public settings and hashes in the pull request, then [upload your rewrites and scores privately](https://www.humanizereval.com/submit/). We recalculate all 50 rows and independently check five random pairs. Every submission needs maintainer approval and permission to publish all 50 text pairs.
 
 ## December 2026 edition
 
@@ -90,4 +90,4 @@ For the earlier pass/fail editions, a quality pass means no issue remained in th
 
 Each report includes anonymized detector scores, aggregates, model versions, and quality benchmark results. October and November reports include synthetic source texts. The December score files identify each frozen input and rewrite by SHA-256 commitment, along with the source model, genre and topic in the source catalog.
 
-Humanized output text, internal IDs, raw API responses, and internal quality-test logic are withheld. Output text and score pairs are excluded to prevent adversarial reuse.
+This repository excludes rewrite text, private uploads, internal IDs, raw API responses and internal quality-test logic. When an approved community entry goes live, readers can download its 50 complete frozen inputs and matching rewrites from that humanizer’s individual page on [HumanizerEval](https://www.humanizereval.com/).
