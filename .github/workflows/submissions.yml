@@ -1,0 +1,32 @@
+name: Humanizer submissions
+
+"on":
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  commitments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the proposed merge and its parents
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the proposed files with the base branch verifier
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          MERGE: ${{ github.sha }}
+        run: |
+          set -eu
+          if git diff --quiet "$BASE" "$MERGE" -- submissions/ private/; then
+            echo "No submission changes."
+            exit 0
+          fi
+          git worktree add --detach "$RUNNER_TEMP/reviewer" "$BASE"
+          cd "$RUNNER_TEMP/reviewer"
+          python3 -I scripts/submissions.py check-pr "$BASE" "$MERGE"
