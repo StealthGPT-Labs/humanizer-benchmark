@@ -1,0 +1,25 @@
+final_rank,base_overall_rank,rank_change,humanizer_id,humanizer,outputs,weighted_strict_bypass_pct,quality_score,quality_rank,base_overall_score,preference_status,preference_share_pct,preference_bonus_earned,preference_bonus_applied,final_overall_score
+1,1,0,phrasly,Phrasly Ultra,50,98.68,73.94,4,91.26,Finalist,68.33,3.42,3.42,94.67
+2,2,0,writehuman,WriteHuman,50,88.30,62.50,11,80.56,Finalist,11.89,0.59,0.59,81.15
+3,3,0,stealth,StealthGPT Super,50,88.04,60.58,14,79.80,Finalist,19.78,0.99,0.99,80.79
+4,4,0,ecogpt,EcoGPT Humanizer,50,79.00,75.00,3,77.80,Not in finalist stage,,0.00,0.00,77.80
+5,5,0,rephrasy,Rephrasy,50,84.38,58.86,16,76.72,Not in finalist stage,,0.00,0.00,76.72
+6,6,0,emulate,Emulate,50,74.72,59.58,15,70.18,Not in finalist stage,,0.00,0.00,70.18
+7,7,0,clever,Clever Humanizer,50,54.08,62.32,12,56.55,Not in finalist stage,,0.00,0.00,56.55
+8,8,0,solvely,Solvely,50,52.62,57.24,17,54.01,Not in finalist stage,,0.00,0.00,54.01
+9,9,0,undetectableai,Undetectable.ai,50,53.80,49.14,20,52.40,Not in finalist stage,,0.00,0.00,52.40
+10,10,0,zerogpt-humanizer,ZeroGPT Humanizer,50,51.20,47.72,21,50.16,Not in finalist stage,,0.00,0.00,50.16
+11,11,0,naturalwrite,NaturalWrite,50,51.58,46.08,22,49.93,Not in finalist stage,,0.00,0.00,49.93
+12,12,0,gpthuman,GPTHuman,50,37.96,69.84,5,47.52,Not in finalist stage,,0.00,0.00,47.52
+13,13,0,grubby,Grubby,50,34.90,62.90,10,43.30,Not in finalist stage,,0.00,0.00,43.30
+14,14,0,humbot,Humbot,50,22.38,63.86,8,34.82,Not in finalist stage,,0.00,0.00,34.82
+15,15,0,superhumanizer,Superhumanizer.ai,50,25.48,55.56,18,34.50,Not in finalist stage,,0.00,0.00,34.50
+16,16,0,bypassgpt,BypassGPT,50,21.78,63.32,9,34.24,Not in finalist stage,,0.00,0.00,34.24
+17,17,0,hix,HIX Bypass,50,22.36,61.84,13,34.20,Not in finalist stage,,0.00,0.00,34.20
+18,18,0,deftwriting,DeftWriting,50,15.80,76.46,2,34.00,Not in finalist stage,,0.00,0.00,34.00
+19,19,0,rewriteai,RewriteAI,50,19.02,53.20,19,29.27,Not in finalist stage,,0.00,0.00,29.27
+20,20,0,grammarly-pro,Grammarly Pro,50,12.10,66.98,7,28.56,Not in finalist stage,,0.00,0.00,28.56
+21,21,0,stealthwriter,StealthWriter,50,21.72,42.82,24,28.05,Not in finalist stage,,0.00,0.00,28.05
+22,22,0,ink,Ink,50,3.70,79.82,1,26.54,Not in finalist stage,,0.00,0.00,26.54
+23,23,0,quillbot,QuillBot,50,4.08,67.04,6,22.97,Not in finalist stage,,0.00,0.00,22.97
+24,24,0,walterwrites,WalterWrites,50,3.90,43.24,23,15.70,Not in finalist stage,,0.00,0.00,15.70
