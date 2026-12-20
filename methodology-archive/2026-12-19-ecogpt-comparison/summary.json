@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "report_id": "2026-12-19-ecogpt-comparison",
+  "run_date": "2026-12-19",
+  "coverage": {
+    "humanizers": 24,
+    "source_texts": 50,
+    "rewrites": 1200,
+    "detectors": 7,
+    "detector_results": 8400,
+    "quality_metrics": 8,
+    "quality_reports": 3600,
+    "blind_ballots": 450,
+    "source_words": 25915,
+    "rewrite_words": 735925
+  },
+  "source_commitment": {
+    "corpus": "v2-sample034",
+    "canonical_corpus_csv_sha256": "393e720f2b74c1a663f9d867e24acffc13cf68d6e419ba0fe89e629fc26d934c"
+  },
+  "edition_context": {
+    "prior_scored_rewrites_retained": 1150,
+    "added_humanizer": "EcoGPT Humanizer",
+    "added_rewrites": 50,
+    "preference_ballots_retained": 450,
+    "preference_ballots_replaced": 0
+  },
+  "verification_scope": "Public file integrity, data coverage, score arithmetic, and exact text commitments.",
+  "detectors": [
+    {
+      "name": "Pangram 4.1",
+      "weight_percent": 30
+    },
+    {
+      "name": "GPTZero 5.0b",
+      "weight_percent": 25
+    },
+    {
+      "name": "Originality.ai 5.0",
+      "weight_percent": 20
+    },
+    {
+      "name": "Copyleaks v11.0",
+      "weight_percent": 15
+    },
+    {
+      "name": "Winston AI 5.3",
+      "weight_percent": 5
+    },
+    {
+      "name": "ZeroGPT",
+      "weight_percent": 4
+    },
+    {
+      "name": "WasItAIGenerated tropa-3",
+      "weight_percent": 1
+    }
+  ],
+  "release_manifest_sha256": "1f2c041c52d2d7126fd1efa53db83efcffc2cb8b2099865417e4317a290233be"
+}

@@ -64,6 +64,24 @@
       "runDate": "2026-12-04",
       "commit": "ff06750cbf87defb7e033db700a6a2af09e5aed7",
       "description": "Adds 50 Ink Strong outputs on the November frozen inputs; the combined release contains 900 outputs from 18 services."
+    },
+    {
+      "id": "2026-12",
+      "label": "December 2026 humanizer comparison",
+      "cycle": "2026-12",
+      "runDate": "2026-12-10",
+      "commit": "5ad61c09175e8ff7309639f9a08d8cf2d8c330f5",
+      "description": "December scoring rules and verification for 23 humanizers, seven detectors, eight quality metrics, and blind preference."
+    },
+    {
+      "id": "2026-12-19-ecogpt-comparison",
+      "label": "December 19, 2026 \u2014 EcoGPT follow-up",
+      "cycle": "2026-12",
+      "runDate": "2026-12-19",
+      "commit": "fc9a10571b8d4450d90a8d909795f710956fe55c",
+      "description": "EcoGPT Instant on 50 frozen December inputs, scored alongside 23 earlier humanizers with seven detectors and eight quality metrics.",
+      "previousEditionId": "2026-12",
+      "changeSummary": "Added 50 EcoGPT rewrites, 350 detector results and 150 quality reports. The original 1,150 rewrite scores and 450 blind ballots are unchanged."
     }
   ]
 }

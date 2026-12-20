@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "archivedAt": "2026-12-19",
+  "projectionVersion": "public-methodology-metadata-v1",
+  "entry": {
+    "id": "2026-12-19-ecogpt-comparison",
+    "label": "December 19, 2026 — EcoGPT follow-up",
+    "cycle": "2026-12",
+    "runDate": "2026-12-19",
+    "archivedAt": "2026-12-19",
+    "status": "completed",
+    "methodologyVersion": "overall-70-30-plus-preference-v1",
+    "description": "EcoGPT Instant on 50 frozen December inputs, scored alongside 23 earlier humanizers with seven detectors and eight quality metrics.",
+    "detectorNames": [
+      "Pangram 4.1",
+      "GPTZero 5.0b",
+      "Originality.ai 5.0",
+      "Copyleaks v11.0",
+      "Winston AI 5.3",
+      "ZeroGPT",
+      "WasItAIGenerated tropa-3"
+    ],
+    "previousEditionId": "2026-12",
+    "changeSummary": "Added 50 EcoGPT rewrites, 350 detector results and 150 quality reports. The original 1,150 rewrite scores and 450 blind ballots are unchanged.",
+    "source": {
+      "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+      "commit": "fc9a10571b8d4450d90a8d909795f710956fe55c",
+      "path": "reports/2026-12-19-ecogpt-comparison/README.md",
+      "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/fc9a10571b8d4450d90a8d909795f710956fe55c/reports/2026-12-19-ecogpt-comparison/README.md",
+      "sha256": "7067e93d547ca9b5c363ae1fd2edac2f09efea67a29bd7be3bea601e7bad14fc",
+      "bytes": 8434
+    },
+    "files": [
+      {
+        "name": "readme.md",
+        "path": "methodology-archive/2026-12-19-ecogpt-comparison/readme.md",
+        "url": "/methodology-archive/2026-12-19-ecogpt-comparison/readme.md",
+        "sha256": "7067e93d547ca9b5c363ae1fd2edac2f09efea67a29bd7be3bea601e7bad14fc",
+        "bytes": 8434,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "fc9a10571b8d4450d90a8d909795f710956fe55c",
+          "path": "reports/2026-12-19-ecogpt-comparison/README.md",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/fc9a10571b8d4450d90a8d909795f710956fe55c/reports/2026-12-19-ecogpt-comparison/README.md",
+          "sha256": "7067e93d547ca9b5c363ae1fd2edac2f09efea67a29bd7be3bea601e7bad14fc",
+          "bytes": 8434
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "removedAdministrativeLines": 0,
+          "methodologicalTextChanged": false
+        }
+      },
+      {
+        "name": "summary.json",
+        "path": "methodology-archive/2026-12-19-ecogpt-comparison/summary.json",
+        "url": "/methodology-archive/2026-12-19-ecogpt-comparison/summary.json",
+        "sha256": "389ce398367a3715642f0a717c07376f3e447a6076f15b6030206eabc84af3a8",
+        "bytes": 1493,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "fc9a10571b8d4450d90a8d909795f710956fe55c",
+          "path": "reports/2026-12-19-ecogpt-comparison/data/summary.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/fc9a10571b8d4450d90a8d909795f710956fe55c/reports/2026-12-19-ecogpt-comparison/data/summary.json",
+          "sha256": "389ce398367a3715642f0a717c07376f3e447a6076f15b6030206eabc84af3a8",
+          "bytes": 1493
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Methodological metadata and detector versions; aggregate result rows and administrative attribution omitted."
+        }
+      },
+      {
+        "name": "methodology.json",
+        "path": "methodology-archive/2026-12-19-ecogpt-comparison/methodology.json",
+        "url": "/methodology-archive/2026-12-19-ecogpt-comparison/methodology.json",
+        "sha256": "841740ba3b7b1454d026aa29697b50288310b00edb384a4dfc643263158c26e9",
+        "bytes": 5915,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "fc9a10571b8d4450d90a8d909795f710956fe55c",
+          "path": "reports/2026-12-19-ecogpt-comparison/data/methodology.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/fc9a10571b8d4450d90a8d909795f710956fe55c/reports/2026-12-19-ecogpt-comparison/data/methodology.json",
+          "sha256": "841740ba3b7b1454d026aa29697b50288310b00edb384a4dfc643263158c26e9",
+          "bytes": 5915
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Original public scoring policy; administrative attribution omitted if present."
+        }
+      },
+      {
+        "name": "snapshot.json",
+        "path": "methodology-archive/2026-12-19-ecogpt-comparison/snapshot.json",
+        "url": "/methodology-archive/2026-12-19-ecogpt-comparison/snapshot.json",
+        "sha256": "16bf3a44d0092814321dcee0a09baf8db72773cf057335206cefbf00c7129cab",
+        "bytes": 10858,
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Combined public methodology metadata from the listed pinned source files."
+        }
+      }
+    ],
+    "snapshotUrl": "/methodology-archive/2026-12-19-ecogpt-comparison/snapshot.json",
+    "manifestUrl": "/methodology-archive/2026-12-19-ecogpt-comparison/manifest.json"
+  }
+}

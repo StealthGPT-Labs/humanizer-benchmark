@@ -2,9 +2,17 @@
 
 This repository publishes dated benchmarks of [StealthGPT](https://stealthgpt.ai/) outputs. AI-detection performance and writing quality are measured separately.
 
+## December 2026 edition
+
+The [December 19 EcoGPT follow-up](reports/2026-12-19-ecogpt-comparison/) compares 24 humanizers on the same 50 frozen inputs. [EcoGPT Humanizer](https://ecogpt.com/) in Instant mode ranked **fourth overall (77.80)**, fifth on weighted strict bypass (79.00%) and third on writing quality (75.00). Sixteen of its 50 rewrites passed all seven detectors. The [original December 10 edition](reports/2026-12/) preserves the 23 earlier results and 450 blind preference ballots.
+
+[Full leaderboard](reports/2026-12-19-ecogpt-comparison/data/final-leaderboard.csv) · [Scores for all 1,200 rewrites](reports/2026-12-19-ecogpt-comparison/data/scores.csv) · [Scoring rules](https://www.humanizereval.com/methodology/archive/2026-12-19-ecogpt-comparison/)
+
+Run `python3 -m unittest scripts.test_december_reports -v` to check both editions' file hashes, retained rows and ballot aggregates, then recalculate scores and ranks from the published data.
+
 ## November 2026 edition and follow-ups
 
-The latest report compares 18 humanizers on 50 identical frozen inputs, including Ink Strong's December 4 follow-up. It publishes scores, source/output hash commitments, per-humanizer files and a standalone verifier, while withholding humanized text and internal quality logic. The overall score combines weighted detector bypass (70%) with eight-metric automated quality (30%). Earlier November outputs and scores are preserved unchanged. [Ink Strong results and verification](reports/2026-12-04-ink-comparison/).
+The final November report compares 18 humanizers on 50 identical frozen inputs, including Ink Strong's December 4 follow-up. It publishes scores, source/output hash commitments, per-humanizer files and a standalone verifier, while withholding humanized text and internal quality logic. The overall score combines weighted detector bypass (70%) with eight-metric automated quality (30%). Earlier November outputs and scores are preserved unchanged. [Ink Strong results and verification](reports/2026-12-04-ink-comparison/).
 
 ## Methodology history
 
@@ -12,15 +20,17 @@ The [methodology archive](docs/methodology-archive.md) preserves each published 
 
 ## AI detectors
 
-Every output is evaluated through the APIs of:
+The December benchmark uses seven detectors. Weights measure how much a strict human verdict contributes to the weighted bypass score.
 
-- [Pangram](https://www.pangram.com/)
-- [GPTZero](https://gptzero.me/)
-- [Winston AI](https://gowinston.ai/)
-- [Originality.ai](https://originality.ai/)
-- [ZeroGPT](https://www.zerogpt.com/)
+- [Pangram](https://www.pangram.com/) 4.1 (30%)
+- [GPTZero](https://gptzero.me/) 5.0b (25%)
+- [Originality.ai](https://originality.ai/) 5.0 (20%)
+- [Copyleaks](https://copyleaks.com/) v11.0 (15%)
+- [Winston AI](https://gowinston.ai/) 5.3 (5%)
+- [ZeroGPT](https://www.zerogpt.com/) vendor-managed (4%)
+- [WasItAIGenerated](https://www.wasitaigenerated.com/) tropa-3 (1%)
 
-Each report records the API model setting used, such as `v4`, `latest`, `turbo`, or `model-5.0`. When a provider returns the version behind `latest`, that version is also recorded.
+Each report records the API model setting used for its edition. When a provider returns the version behind `latest`, that version is also recorded.
 
 ## Detector metrics
 
@@ -29,11 +39,15 @@ Each report records the API model setting used, such as `v4`, `latest`, `turbo`,
 | Human score | The detector’s human score on a 0–100% scale: 0% means AI and 100% means human. |
 | Mean human score | The average human score across every output in the sample. |
 | Median human score | The middle human score after ordering all scores. |
-| Strict bypass | The detector’s overall verdict was human. Mixed verdicts do not count. |
+| Strict bypass | The result meets the edition’s human verdict rule. In December, Winston requires a Human Score of at least 80. Mixed verdicts fail. |
 
 Human scores are vendor-specific and are not directly comparable across detectors.
 
 ## Quality benchmarks
+
+For each December rewrite, we take the median of three independent judges’ grades on each of eight dimensions. The [quality rubric](reports/2026-12-19-ecogpt-comparison/#writing-quality) defines each dimension and weight. The base score gives weighted bypass 70% and quality 30%. The top three by base score share a five-point bonus according to blind preference votes.
+
+### Earlier pass/fail editions
 
 | Benchmark | Definition |
 |---|---|
@@ -54,6 +68,9 @@ For the earlier pass/fail editions, a quality pass means no issue remained in th
 
 ## Reports
 
+- [December 19, 2026 — 24-humanizer comparison with EcoGPT Instant](reports/2026-12-19-ecogpt-comparison/)
+- [December 10, 2026 — 23-humanizer comparison with seven detectors and blind preference](reports/2026-12/)
+
 - [December 4, 2026 — Ink Strong follow-up on the November frozen inputs; 18-humanizer comparison](reports/2026-12-04-ink-comparison/)
 - [November 26, 2026 — 17-humanizer comparison, GPTHuman added](reports/2026-11-26-humanizer-comparison/)
 - [November 18, 2026 — 16-humanizer comparison, Superhumanizer added](reports/2026-11-18-humanizer-comparison/)
@@ -67,6 +84,6 @@ For the earlier pass/fail editions, a quality pass means no issue remained in th
 
 ## Published data
 
-Each report includes anonymized detector scores, aggregates, model versions, and quality benchmark results. Starting with the October 22, 2026 report, the synthetic source texts are also published, along with the prompt and model that produced each one, so anyone can rerun the inputs independently.
+Each report includes anonymized detector scores, aggregates, model versions, and quality benchmark results. October and November reports include synthetic source texts. The December score files identify each frozen input and rewrite by SHA-256 commitment, along with the source model, genre and topic in the source catalog.
 
 Humanized output text, internal IDs, raw API responses, and internal quality-test logic are withheld. Output text and score pairs are excluded to prevent adversarial reuse.

@@ -12,6 +12,11 @@ import sys
 
 REPOSITORY_URL = "https://github.com/StealthGPT-Labs/humanizer-benchmark"
 PROJECTION_VERSION = "public-methodology-metadata-v1"
+# The first December archive was published on the website, with a month-only
+# URL and a source commit in the website repository. Import that edition
+# byte-for-byte rather than inventing a second archive or changing its pin.
+WEBSITE_EDITION = "2026-12"
+WEBSITE_MIRROR_COMMIT = "b006ad976fcf41183232d51ca06f8b2b5ce30b87"
 REPORT_RE = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 SHA_RE = re.compile(r"[0-9a-f]{40}\Z")
 SECRET_RE = re.compile(rb"(?:\bsk-(?:or-|proj-)?[A-Za-z0-9_-]{20,}|\b(?:ak|ink)_live_[A-Za-z0-9_-]{16,}|\bBearer\s+[A-Za-z0-9._~+/-]{24,})", re.I)
@@ -48,7 +53,7 @@ def read_json(path):
 
 
 def checked_report(value):
-    if not REPORT_RE.fullmatch(value):
+    if value != WEBSITE_EDITION and not REPORT_RE.fullmatch(value):
         raise ArchiveError("Report ID must be a dated report slug, without path components")
     return value
 
@@ -152,9 +157,31 @@ def source_info(commit, path, data):
     }
 
 
+def website_edition(repository, commit):
+    """Read the one pre-existing cross-repository archive from its immutable import."""
+    def imported(path):
+        return blob(repository, WEBSITE_MIRROR_COMMIT, path)
+
+    index = json.loads(imported("methodology-archive/index.json"))
+    entry = next(e for e in index["entries"] if e["id"] == WEBSITE_EDITION)
+    if commit != entry["source"]["commit"]:
+        raise ArchiveError("Original December website source commit changed")
+    contents = {item["name"]: imported(item["path"]) for item in entry["files"]}
+    manifest = json.loads(contents["manifest.json"])
+    for evidence in manifest["downloadableEvidence"]:
+        source = evidence["source"]
+        path = f"reports/{WEBSITE_EDITION}/data/{Path(source['path']).name}"
+        data = imported(path)
+        if source["commit"] != commit or len(data) != source["bytes"] or digest(data) != source["sha256"]:
+            raise ArchiveError(f"Original December website evidence mismatch: {path}")
+    return entry, contents
+
+
 def build_report(repository, descriptor, archived_at):
     report_id = checked_report(descriptor["id"])
     commit = checked_commit(descriptor["commit"])
+    if report_id == WEBSITE_EDITION:
+        return website_edition(repository, commit)
     prefix = f"reports/{report_id}"
     original_readme = blob(repository, commit, f"{prefix}/README.md")
     original_summary = blob(repository, commit, f"{prefix}/data/summary.json")
@@ -285,6 +312,13 @@ def verify_archive(root, repository=None):
             raise ArchiveError("Archive report directories must not be symbolic links")
         manifest = read_json(folder / "manifest.json")
         core_entry = {**entry, "files": [f for f in entry["files"] if f["name"] != "manifest.json"]}
+        if entry["id"] == WEBSITE_EDITION:
+            # The original website manifest put these URLs only in the catalog.
+            for key, filename in [("snapshotUrl", "snapshot.json"), ("manifestUrl", "manifest.json")]:
+                if core_entry.pop(key, None) != f"/methodology-archive/{WEBSITE_EDITION}/{filename}":
+                    raise ArchiveError(f"Invalid December website URL: {key}")
+            if digest((folder / "manifest.json").read_bytes()) != "57855a925bbedee53efde08a80e568b8a20c91a766aef2007ceb247be944db67":
+                raise ArchiveError("Original December website manifest changed")
         if manifest.get("projectionVersion") != PROJECTION_VERSION or manifest.get("entry") != core_entry:
             raise ArchiveError(f"Index/manifest mismatch: {entry['id']}")
         expected_names = {f["name"] for f in entry["files"]} | {"manifest.json"}
