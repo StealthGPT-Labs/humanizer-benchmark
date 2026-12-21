@@ -1,6 +1,11 @@
-# Review a self-scored December submission
+# Historical review of self-scored December submissions
 
-Use a trusted checkout of the benchmark's main branch. Never run code from the applicant's fork or give PR workflows access to credentials. The applicant supplies all 50 results. The normal independent audit covers **5 of 50** text pairs selected without replacement after the submission is fixed.
+**For maintainers reproducing an earlier review only.** This checklist applies only to the retired upload process and its five-pair audit. The [developer portal](https://www.humanizereval.com/submit/) now runs the benchmark for new entries. See [current instructions](../CONTRIBUTING.md), [agent setup](https://portal.humanizereval.com/agents) or the [Markdown guide](https://portal.humanizereval.com/agent-setup.md).
+
+<details>
+<summary>Show the archived maintainer checklist</summary>
+
+Use a trusted checkout pinned to the [historical review tools](https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/491a2513c6a496d694f7d4d65f8ceb52b73e20b3/docs/submission-review.md). Never run code from the applicant's fork or give PR workflows access to credentials. The applicant supplies all 50 results. The normal independent audit covers **5 of 50** text pairs selected without replacement after the submission is fixed.
 
 ## 1. Check every submission offline
 
@@ -32,7 +37,7 @@ Before running any checks, record the community protocol as a new revision under
 
 ## 3. Rerun only the five selected pairs
 
-Use `private/example-writer-v2/audit/pairs.csv` for independent checks and the blank `scores.csv` beside it for your results. Confirm the saved outputs are consistent with the claimed product and settings, including by reproducing a sample. Use the submitted rewrites for the scored checks. Follow the same [community scoring instructions](community-scoring.md) as the applicant.
+Use `private/example-writer-v2/audit/pairs.csv` for independent checks and the blank `scores.csv` beside it for your results. Confirm the saved outputs are consistent with the claimed product and settings, including by reproducing a sample. Use the submitted rewrites for the scored checks. Follow the same [historical scoring instructions](https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/491a2513c6a496d694f7d4d65f8ceb52b73e20b3/docs/community-scoring.md) as the applicant.
 
 - Run the seven detectors for each selected output, including the Copyleaks section check. Retain the provider evidence privately. This uses 35 detector scans.
 - Run three independent quality grades per pair under the public community prompt. This uses 15 judge calls. The first command previews missing evaluations. Confirm the account limits and settings before running the second command.
@@ -63,3 +68,5 @@ A merge records acceptance. It does not run provider checks or publish a leaderb
 2. Prepare a separate download for that humanizer using the complete verified set. Include all 50 frozen inputs and their exact matching rewrites. Compare every sample ID, source hash and output hash with the approved manifest. The five-pair audit file is incomplete for this purpose.
 3. Keep raw texts out of GitHub, including PRs and release attachments. Keep the original upload, individual judge reports, reviewer notes, credentials and contact details private.
 4. Test the download on the humanizer’s own page before release and again on the live site. Confirm that all 50 pairs match the approved entry and the download contains no other tool’s records.
+
+</details>
