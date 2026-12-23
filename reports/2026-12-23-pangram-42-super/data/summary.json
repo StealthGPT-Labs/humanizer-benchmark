@@ -1,0 +1,55 @@
+{
+  "benchmark_date": "2026-12-23",
+  "categories": {
+    "Academic and analytical": {
+      "ai": 0,
+      "human": 9,
+      "mixed": 1,
+      "n": 10
+    },
+    "Business and professional": {
+      "ai": 0,
+      "human": 10,
+      "mixed": 0,
+      "n": 10
+    },
+    "Editorial and practical": {
+      "ai": 0,
+      "human": 9,
+      "mixed": 1,
+      "n": 10
+    },
+    "Personal and application": {
+      "ai": 1,
+      "human": 9,
+      "mixed": 0,
+      "n": 10
+    },
+    "Science and technology": {
+      "ai": 0,
+      "human": 10,
+      "mixed": 0,
+      "n": 10
+    }
+  },
+  "detectors": [
+    {
+      "completed": 50,
+      "model": "pangram-4.2",
+      "name": "Pangram 4.2",
+      "resolved_version": "4.2"
+    }
+  ],
+  "document_verdicts": {
+    "AI": 1,
+    "Human": 47,
+    "Mixed": 2
+  },
+  "humanizer": "StealthGPT Super",
+  "input_count": 50,
+  "input_words": 25915,
+  "new_outputs": 50,
+  "output_words": 27652,
+  "scope": "Standalone detector follow-up",
+  "strict_bypass_pct": 94
+}

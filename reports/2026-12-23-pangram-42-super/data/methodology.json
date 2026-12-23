@@ -1,0 +1,15 @@
+{
+  "comparison": "The 4.1 reference uses earlier rewrites on the same input IDs. This comparison does not isolate detector changes. The December leaderboard is unchanged.",
+  "detector": "Pangram 4.2 only. One bulk submission. Every individual response had to return version 4.2 and match its submitted rewrite.",
+  "generation": "One fresh StealthGPT Super rewrite per input. Quality mode, rephrase enabled, plain text. First successful result only. No earlier output was reused.",
+  "inputs": "All 50 English inputs from December 2026, revision v2-sample034. The same source texts were used in the December 10 comparison.",
+  "retries": "Only explicit rate limit rejections qualified for automatic generation retries. No repeats of successful or ambiguous submissions. All 50 generation requests succeeded on the first attempt.",
+  "scoring": "100 times the count of Human document verdicts divided by 50. Mixed and AI fail. No individual text fraction threshold, quality judging, preference round or composite score.",
+  "verification_sha256": {
+    "completed_methodology": "cbba8d88d9523c82637f7405424d7f3150c09b2ee34024db271d3ce5d8883920",
+    "frozen_outputs": "47aa7cafd35036fde2740d8b3161645f306858b4e868698bfeff1ca9b0e0242e",
+    "input_file": "393e720f2b74c1a663f9d867e24acffc13cf68d6e419ba0fe89e629fc26d934c",
+    "scored_batch": "f167e7dafad37394719695396d19280d4856ae33a02c8f06d42ee6a396fe031f"
+  },
+  "version": "pangram-4.2-strict-v1"
+}
