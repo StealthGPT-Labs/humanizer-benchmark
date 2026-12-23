@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "archivedAt": "2026-12-23",
+  "projectionVersion": "public-methodology-metadata-v1",
+  "entry": {
+    "id": "2026-12-23-pangram-42-super",
+    "label": "December 23, 2026 — StealthGPT Super on Pangram 4.2",
+    "cycle": "2026-12",
+    "runDate": "2026-12-23",
+    "archivedAt": "2026-12-23",
+    "status": "completed",
+    "methodologyVersion": "pangram-4.2-strict-v1",
+    "description": "Pangram 4.2 classified 50 fresh StealthGPT Super rewrites of the frozen December passages.",
+    "detectorNames": [
+      "Pangram 4.2"
+    ],
+    "previousEditionId": "2026-12",
+    "changeSummary": "This separate test added 50 new Super rewrites and 50 Pangram 4.2 verdicts. The December leaderboard and the original 4.1 scores are unchanged.",
+    "source": {
+      "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+      "commit": "e31325e0ea4de36b2c02375acfaab8ed738deee6",
+      "path": "reports/2026-12-23-pangram-42-super/README.md",
+      "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e31325e0ea4de36b2c02375acfaab8ed738deee6/reports/2026-12-23-pangram-42-super/README.md",
+      "sha256": "8ae00a2ecc6f403ed58350c723ac83bd659ee7a19bee93baeefdc96376d6f13b",
+      "bytes": 1316
+    },
+    "files": [
+      {
+        "name": "readme.md",
+        "path": "methodology-archive/2026-12-23-pangram-42-super/readme.md",
+        "url": "/methodology-archive/2026-12-23-pangram-42-super/readme.md",
+        "sha256": "8ae00a2ecc6f403ed58350c723ac83bd659ee7a19bee93baeefdc96376d6f13b",
+        "bytes": 1316,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "e31325e0ea4de36b2c02375acfaab8ed738deee6",
+          "path": "reports/2026-12-23-pangram-42-super/README.md",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e31325e0ea4de36b2c02375acfaab8ed738deee6/reports/2026-12-23-pangram-42-super/README.md",
+          "sha256": "8ae00a2ecc6f403ed58350c723ac83bd659ee7a19bee93baeefdc96376d6f13b",
+          "bytes": 1316
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "removedAdministrativeLines": 0,
+          "methodologicalTextChanged": false
+        }
+      },
+      {
+        "name": "summary.json",
+        "path": "methodology-archive/2026-12-23-pangram-42-super/summary.json",
+        "url": "/methodology-archive/2026-12-23-pangram-42-super/summary.json",
+        "sha256": "01809766807b015940ff23e683a01033074fc64da82e004e5ed791ce88ab84fa",
+        "bytes": 1008,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "e31325e0ea4de36b2c02375acfaab8ed738deee6",
+          "path": "reports/2026-12-23-pangram-42-super/data/summary.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e31325e0ea4de36b2c02375acfaab8ed738deee6/reports/2026-12-23-pangram-42-super/data/summary.json",
+          "sha256": "01809766807b015940ff23e683a01033074fc64da82e004e5ed791ce88ab84fa",
+          "bytes": 1008
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Methodological metadata and detector versions; aggregate result rows and administrative attribution omitted."
+        }
+      },
+      {
+        "name": "methodology.json",
+        "path": "methodology-archive/2026-12-23-pangram-42-super/methodology.json",
+        "url": "/methodology-archive/2026-12-23-pangram-42-super/methodology.json",
+        "sha256": "4565bf9f710b0e2b53471909f89596d55b93fd4d82dc1967231614a77cfc9810",
+        "bytes": 1454,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "e31325e0ea4de36b2c02375acfaab8ed738deee6",
+          "path": "reports/2026-12-23-pangram-42-super/data/methodology.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e31325e0ea4de36b2c02375acfaab8ed738deee6/reports/2026-12-23-pangram-42-super/data/methodology.json",
+          "sha256": "4565bf9f710b0e2b53471909f89596d55b93fd4d82dc1967231614a77cfc9810",
+          "bytes": 1454
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Original public scoring policy; administrative attribution omitted if present."
+        }
+      },
+      {
+        "name": "snapshot.json",
+        "path": "methodology-archive/2026-12-23-pangram-42-super/snapshot.json",
+        "url": "/methodology-archive/2026-12-23-pangram-42-super/snapshot.json",
+        "sha256": "b8d58e06e1506396981986284b76506b5583613749fda73cf11094ee587bfcfb",
+        "bytes": 5549,
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Combined public methodology metadata from the listed pinned source files."
+        }
+      }
+    ],
+    "snapshotUrl": "/methodology-archive/2026-12-23-pangram-42-super/snapshot.json",
+    "manifestUrl": "/methodology-archive/2026-12-23-pangram-42-super/manifest.json"
+  }
+}

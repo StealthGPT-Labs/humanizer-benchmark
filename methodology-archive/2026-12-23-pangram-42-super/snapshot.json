@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-23-pangram-42-super",
+  "label": "December 23, 2026 — StealthGPT Super on Pangram 4.2",
+  "cycle": "2026-12",
+  "runDate": "2026-12-23",
+  "status": "completed",
+  "archivedAt": "2026-12-23",
+  "methodologyVersion": "pangram-4.2-strict-v1",
+  "description": "Pangram 4.2 classified 50 fresh StealthGPT Super rewrites of the frozen December passages.",
+  "previousEditionId": "2026-12",
+  "changeSummary": "This separate test added 50 new Super rewrites and 50 Pangram 4.2 verdicts. The December leaderboard and the original 4.1 scores are unchanged.",
+  "source": {
+    "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+    "commit": "e31325e0ea4de36b2c02375acfaab8ed738deee6",
+    "path": "reports/2026-12-23-pangram-42-super/README.md",
+    "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e31325e0ea4de36b2c02375acfaab8ed738deee6/reports/2026-12-23-pangram-42-super/README.md",
+    "sha256": "8ae00a2ecc6f403ed58350c723ac83bd659ee7a19bee93baeefdc96376d6f13b",
+    "bytes": 1316
+  },
+  "summary": {
+    "benchmark_date": "2026-12-23",
+    "categories": {
+      "Academic and analytical": {
+        "ai": 0,
+        "human": 9,
+        "mixed": 1,
+        "n": 10
+      },
+      "Business and professional": {
+        "ai": 0,
+        "human": 10,
+        "mixed": 0,
+        "n": 10
+      },
+      "Editorial and practical": {
+        "ai": 0,
+        "human": 9,
+        "mixed": 1,
+        "n": 10
+      },
+      "Personal and application": {
+        "ai": 1,
+        "human": 9,
+        "mixed": 0,
+        "n": 10
+      },
+      "Science and technology": {
+        "ai": 0,
+        "human": 10,
+        "mixed": 0,
+        "n": 10
+      }
+    },
+    "detectors": [
+      {
+        "completed": 50,
+        "model": "pangram-4.2",
+        "name": "Pangram 4.2",
+        "resolved_version": "4.2"
+      }
+    ],
+    "document_verdicts": {
+      "AI": 1,
+      "Human": 47,
+      "Mixed": 2
+    },
+    "humanizer": "StealthGPT Super",
+    "input_count": 50,
+    "input_words": 25915,
+    "new_outputs": 50,
+    "output_words": 27652,
+    "scope": "Standalone detector follow-up",
+    "strict_bypass_pct": 94
+  },
+  "methodology": {
+    "comparison": "The 4.1 reference uses earlier rewrites on the same input IDs. This comparison does not isolate detector changes. The December leaderboard is unchanged.",
+    "detector": "Pangram 4.2 only. One bulk submission. Every individual response had to return version 4.2 and match its submitted rewrite.",
+    "generation": "One fresh StealthGPT Super rewrite per input. Quality mode, rephrase enabled, plain text. First successful result only. No earlier output was reused.",
+    "inputs": "All 50 English inputs from December 2026, revision v2-sample034. The same source texts were used in the December 10 comparison.",
+    "retries": "Only explicit rate limit rejections qualified for automatic generation retries. No repeats of successful or ambiguous submissions. All 50 generation requests succeeded on the first attempt.",
+    "scoring": "100 times the count of Human document verdicts divided by 50. Mixed and AI fail. No individual text fraction threshold, quality judging, preference round or composite score.",
+    "verification_sha256": {
+      "completed_methodology": "cbba8d88d9523c82637f7405424d7f3150c09b2ee34024db271d3ce5d8883920",
+      "frozen_outputs": "47aa7cafd35036fde2740d8b3161645f306858b4e868698bfeff1ca9b0e0242e",
+      "input_file": "393e720f2b74c1a663f9d867e24acffc13cf68d6e419ba0fe89e629fc26d934c",
+      "scored_batch": "f167e7dafad37394719695396d19280d4856ae33a02c8f06d42ee6a396fe031f"
+    },
+    "version": "pangram-4.2-strict-v1"
+  },
+  "projectionVersion": "public-methodology-metadata-v1",
+  "preservation": {
+    "sourceFiles": [
+      {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "e31325e0ea4de36b2c02375acfaab8ed738deee6",
+        "path": "reports/2026-12-23-pangram-42-super/README.md",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e31325e0ea4de36b2c02375acfaab8ed738deee6/reports/2026-12-23-pangram-42-super/README.md",
+        "sha256": "8ae00a2ecc6f403ed58350c723ac83bd659ee7a19bee93baeefdc96376d6f13b",
+        "bytes": 1316
+      },
+      {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "e31325e0ea4de36b2c02375acfaab8ed738deee6",
+        "path": "reports/2026-12-23-pangram-42-super/data/summary.json",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e31325e0ea4de36b2c02375acfaab8ed738deee6/reports/2026-12-23-pangram-42-super/data/summary.json",
+        "sha256": "01809766807b015940ff23e683a01033074fc64da82e004e5ed791ce88ab84fa",
+        "bytes": 1008
+      },
+      {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "e31325e0ea4de36b2c02375acfaab8ed738deee6",
+        "path": "reports/2026-12-23-pangram-42-super/data/methodology.json",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/e31325e0ea4de36b2c02375acfaab8ed738deee6/reports/2026-12-23-pangram-42-super/data/methodology.json",
+        "sha256": "4565bf9f710b0e2b53471909f89596d55b93fd4d82dc1967231614a77cfc9810",
+        "bytes": 1454
+      }
+    ],
+    "methodologicalReadmeTextChanged": false,
+    "administrativeReadmeLinesOmitted": 0,
+    "unknownHistoricalFields": "Fields absent from the source remain unreported; current defaults are never inserted."
+  }
+}
