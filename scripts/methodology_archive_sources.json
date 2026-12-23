@@ -82,6 +82,16 @@
       "description": "EcoGPT Instant on 50 frozen December inputs, scored alongside 23 earlier humanizers with seven detectors and eight quality metrics.",
       "previousEditionId": "2026-12",
       "changeSummary": "Added 50 EcoGPT rewrites, 350 detector results and 150 quality reports. The original 1,150 rewrite scores and 450 blind ballots are unchanged."
+    },
+    {
+      "id": "2026-12-23-pangram-42-super",
+      "label": "December 23, 2026 \u2014 StealthGPT Super on Pangram 4.2",
+      "cycle": "2026-12",
+      "runDate": "2026-12-23",
+      "commit": "e31325e0ea4de36b2c02375acfaab8ed738deee6",
+      "description": "Pangram 4.2 classified 50 fresh StealthGPT Super rewrites of the frozen December passages.",
+      "previousEditionId": "2026-12",
+      "changeSummary": "This separate test added 50 new Super rewrites and 50 Pangram 4.2 verdicts. The December leaderboard and the original 4.1 scores are unchanged."
     }
   ]
 }
