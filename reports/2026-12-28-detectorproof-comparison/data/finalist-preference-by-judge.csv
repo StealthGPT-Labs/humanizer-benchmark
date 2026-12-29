@@ -1,0 +1,13 @@
+judge,humanizer_id,valid_ballots,fractional_vote_credits,preference_share_pct
+gpt-6.2-sol,phrasly,150,97.00,64.67
+gpt-6.2-sol,writehuman,150,12.00,8.00
+gpt-6.2-sol,stealth,150,41.00,27.33
+claude-opus-5.5,phrasly,150,103.50,69.00
+claude-opus-5.5,writehuman,150,23.50,15.67
+claude-opus-5.5,stealth,150,23.00,15.33
+gemini-4-carbon,phrasly,150,107.00,71.33
+gemini-4-carbon,writehuman,150,18.00,12.00
+gemini-4-carbon,stealth,150,25.00,16.67
+all_judges,phrasly,450,307.50,68.33
+all_judges,writehuman,450,53.50,11.89
+all_judges,stealth,450,89.00,19.78
