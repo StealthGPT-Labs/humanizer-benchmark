@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "archivedAt": "2026-12-29",
+  "projectionVersion": "public-methodology-metadata-v1",
+  "entry": {
+    "id": "2026-12-29-detectorproof-web-recheck",
+    "label": "December 29, 2026 — DetectorProof website recheck",
+    "cycle": "2026-12",
+    "runDate": "2026-12-29",
+    "archivedAt": "2026-12-29",
+    "status": "completed",
+    "methodologyVersion": "overall-70-30-plus-preference-v1",
+    "description": "DetectorProof Ultra on the website, tested on all 50 frozen December inputs.",
+    "detectorNames": [
+      "Pangram 4.1",
+      "GPTZero 5.0b",
+      "Originality.ai 5.0",
+      "Copyleaks v11.0",
+      "Winston AI 5.3",
+      "ZeroGPT",
+      "WasItAIGenerated tropa-3"
+    ],
+    "previousEditionId": "2026-12-28-detectorproof-comparison",
+    "changeSummary": "The website run replaces the portal entry in the current ranking. All 24 other scores and 450 original blind ballots remain unchanged. The previous edition preserves the Ultra Max portal results.",
+    "source": {
+      "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+      "commit": "09e355c07b009a5e7cabf23a29e9b47bd5a362cf",
+      "path": "reports/2026-12-29-detectorproof-web-recheck/README.md",
+      "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/09e355c07b009a5e7cabf23a29e9b47bd5a362cf/reports/2026-12-29-detectorproof-web-recheck/README.md",
+      "sha256": "e6052a0312f686128e4fbb4660031d10dbccdffb31e7e57c7d647bef7888b563",
+      "bytes": 2193
+    },
+    "files": [
+      {
+        "name": "readme.md",
+        "path": "methodology-archive/2026-12-29-detectorproof-web-recheck/readme.md",
+        "url": "/methodology-archive/2026-12-29-detectorproof-web-recheck/readme.md",
+        "sha256": "e6052a0312f686128e4fbb4660031d10dbccdffb31e7e57c7d647bef7888b563",
+        "bytes": 2193,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "09e355c07b009a5e7cabf23a29e9b47bd5a362cf",
+          "path": "reports/2026-12-29-detectorproof-web-recheck/README.md",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/09e355c07b009a5e7cabf23a29e9b47bd5a362cf/reports/2026-12-29-detectorproof-web-recheck/README.md",
+          "sha256": "e6052a0312f686128e4fbb4660031d10dbccdffb31e7e57c7d647bef7888b563",
+          "bytes": 2193
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "removedAdministrativeLines": 0,
+          "methodologicalTextChanged": false
+        }
+      },
+      {
+        "name": "summary.json",
+        "path": "methodology-archive/2026-12-29-detectorproof-web-recheck/summary.json",
+        "url": "/methodology-archive/2026-12-29-detectorproof-web-recheck/summary.json",
+        "sha256": "67a8315dc00f2b7926c24291ff9a1d54b1c22561596057aece371086f76fb67e",
+        "bytes": 1530,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "09e355c07b009a5e7cabf23a29e9b47bd5a362cf",
+          "path": "reports/2026-12-29-detectorproof-web-recheck/data/summary.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/09e355c07b009a5e7cabf23a29e9b47bd5a362cf/reports/2026-12-29-detectorproof-web-recheck/data/summary.json",
+          "sha256": "67a8315dc00f2b7926c24291ff9a1d54b1c22561596057aece371086f76fb67e",
+          "bytes": 1530
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Methodological metadata and detector versions; aggregate result rows and administrative attribution omitted."
+        }
+      },
+      {
+        "name": "methodology.json",
+        "path": "methodology-archive/2026-12-29-detectorproof-web-recheck/methodology.json",
+        "url": "/methodology-archive/2026-12-29-detectorproof-web-recheck/methodology.json",
+        "sha256": "2aad7eb658ecb71baf72ffab1bf0d2cd7c45e138d4f9fb30a511c25c4243ed0a",
+        "bytes": 6408,
+        "source": {
+          "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+          "commit": "09e355c07b009a5e7cabf23a29e9b47bd5a362cf",
+          "path": "reports/2026-12-29-detectorproof-web-recheck/data/methodology.json",
+          "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/09e355c07b009a5e7cabf23a29e9b47bd5a362cf/reports/2026-12-29-detectorproof-web-recheck/data/methodology.json",
+          "sha256": "2aad7eb658ecb71baf72ffab1bf0d2cd7c45e138d4f9fb30a511c25c4243ed0a",
+          "bytes": 6408
+        },
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Original public scoring policy; administrative attribution omitted if present."
+        }
+      },
+      {
+        "name": "snapshot.json",
+        "path": "methodology-archive/2026-12-29-detectorproof-web-recheck/snapshot.json",
+        "url": "/methodology-archive/2026-12-29-detectorproof-web-recheck/snapshot.json",
+        "sha256": "1a1fe4b20c74836e14de07778eac262d1f93d59a8f1398a10ec0ee07e8b9dd02",
+        "bytes": 11509,
+        "projection": {
+          "version": "public-methodology-metadata-v1",
+          "scope": "Combined public methodology metadata from the listed pinned source files."
+        }
+      }
+    ],
+    "snapshotUrl": "/methodology-archive/2026-12-29-detectorproof-web-recheck/snapshot.json",
+    "manifestUrl": "/methodology-archive/2026-12-29-detectorproof-web-recheck/manifest.json"
+  }
+}

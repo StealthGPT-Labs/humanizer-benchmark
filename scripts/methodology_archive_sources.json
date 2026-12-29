@@ -102,6 +102,16 @@
       "description": "DetectorProof Ultra Max on the 50 frozen December inputs alongside 24 earlier humanizers.",
       "previousEditionId": "2026-12-19-ecogpt-comparison",
       "changeSummary": "Added 50 DetectorProof rewrites, 350 detector results and 150 quality reports. The original 450 preference ballots and all prior scores are unchanged."
+    },
+    {
+      "id": "2026-12-29-detectorproof-web-recheck",
+      "label": "December 29, 2026 \u2014 DetectorProof website recheck",
+      "cycle": "2026-12",
+      "runDate": "2026-12-29",
+      "commit": "09e355c07b009a5e7cabf23a29e9b47bd5a362cf",
+      "description": "DetectorProof Ultra on the website, tested on all 50 frozen December inputs.",
+      "previousEditionId": "2026-12-28-detectorproof-comparison",
+      "changeSummary": "The website run replaces the portal entry in the current ranking. All 24 other scores and 450 original blind ballots remain unchanged. The previous edition preserves the Ultra Max portal results."
     }
   ]
 }

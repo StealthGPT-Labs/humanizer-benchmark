@@ -35,6 +35,7 @@ def strict_pass(row, detector):
     return verdict == ("Human" if detector == "pangram" else "human")
 
 
+WEB = ROOT / "reports/2026-12-29-detectorproof-web-recheck/data"
 ADDITION = ROOT / "reports/2026-12-28-detectorproof-comparison/data"
 
 
@@ -52,7 +53,7 @@ class DecemberComparison(unittest.TestCase):
         self.assertEqual(followup["continuation"]["baseline_report"], "2026-12")
 
     def test_file_commitments(self):
-        for folder in (BASE, CURRENT, ADDITION):
+        for folder in (BASE, CURRENT, ADDITION, WEB):
             release = load(folder / "release-manifest.json")
             summary = load(folder / "summary.json")
             self.assertEqual(summary["coverage"], release["coverage"])
@@ -85,6 +86,21 @@ class DecemberComparison(unittest.TestCase):
                 self.assertEqual(old[key], row[key])
         self.assertFalse(prior)
         self.check_scores(ADDITION, 25, 765582)
+
+    def test_web_recheck(self):
+        for name in ("source-commitments.csv", "finalist-preference-by-judge.csv", "judge-consistency.csv"):
+            self.assertEqual((WEB / name).read_bytes(), (ADDITION / name).read_bytes())
+        for name in ("scores.csv", "output-commitments.csv"):
+            self.assertTrue((WEB / name).read_bytes().startswith((CURRENT / name).read_bytes()))
+        self.assertEqual(load(WEB / "summary.json")["release_manifest_sha256"],
+                         sha256((WEB / "release-manifest.json").read_bytes()).hexdigest())
+        dp = load(WEB / "final-leaderboard-exact.json")[5]
+        self.assertEqual(dp["humanizer_id"], "detectorproof")
+        self.assertEqual(score(dp, "final_overall_score"), Fraction("74.50"))
+        self.assertIsNone(dp["preference_share_pct"])
+        self.assertEqual(dp["weighted_strict_bypass_pct"], "79.00")
+        self.assertEqual(dp["quality_score"], "64.00")
+        self.check_scores(WEB, 25, 765098)
 
     def test_public_scores(self):
         self.check_scores(CURRENT, 24, 735925)
@@ -137,6 +153,8 @@ class DecemberComparison(unittest.TestCase):
         base = {k: (7 * bypass[k] + 3 * writing[k]) / 500 for k in evaluated}
         original = {k: v for k, v in base.items() if k not in {"detectorproof", "ecogpt"}}
         self.assertEqual(set(credits), set(sorted(original, key=original.get, reverse=True)[:3]))
+        if folder == WEB:
+            self.assertEqual(passes["detectorproof"], 7)
         if folder == ADDITION:
             self.assertEqual(passes["detectorproof"], 36)
             self.assertEqual(base["detectorproof"], max(base.values()))

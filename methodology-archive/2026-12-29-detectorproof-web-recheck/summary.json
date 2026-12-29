@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "report_id": "2026-12-29-detectorproof-web-recheck",
+  "run_date": "2026-12-29",
+  "coverage": {
+    "humanizers": 25,
+    "source_texts": 50,
+    "rewrites": 1250,
+    "detectors": 7,
+    "detector_results": 8750,
+    "quality_metrics": 8,
+    "quality_reports": 3750,
+    "blind_ballots": 450,
+    "source_words": 25915,
+    "rewrite_words": 765098
+  },
+  "source_commitment": {
+    "corpus": "v2-sample034",
+    "canonical_corpus_csv_sha256": "393e720f2b74c1a663f9d867e24acffc13cf68d6e419ba0fe89e629fc26d934c"
+  },
+  "edition_context": {
+    "prior_scored_rewrites_retained": 1200,
+    "added_rewrites": 50,
+    "preference_ballots_retained": 450,
+    "preference_ballots_replaced": 0,
+    "replaced_humanizer": "DetectorProof",
+    "replaced_rewrites": 50
+  },
+  "verification_scope": "Public file integrity, data coverage, score arithmetic, and exact text commitments.",
+  "detectors": [
+    {
+      "name": "Pangram 4.1",
+      "weight_percent": 30
+    },
+    {
+      "name": "GPTZero 5.0b",
+      "weight_percent": 25
+    },
+    {
+      "name": "Originality.ai 5.0",
+      "weight_percent": 20
+    },
+    {
+      "name": "Copyleaks v11.0",
+      "weight_percent": 15
+    },
+    {
+      "name": "Winston AI 5.3",
+      "weight_percent": 5
+    },
+    {
+      "name": "ZeroGPT",
+      "weight_percent": 4
+    },
+    {
+      "name": "WasItAIGenerated tropa-3",
+      "weight_percent": 1
+    }
+  ],
+  "release_manifest_sha256": "cf6594060b5358b5afeeb288173fbdb42fd707c37ba0e75d62c904088bcf17ff"
+}
