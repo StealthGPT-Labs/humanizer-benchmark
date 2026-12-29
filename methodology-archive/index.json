@@ -1,8 +1,121 @@
 {
   "schemaVersion": 1,
   "archivedAt": "2026-12-09",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-28",
   "entries": [
+    {
+      "id": "2026-12-28-detectorproof-comparison",
+      "label": "December 28, 2026 — DetectorProof addition",
+      "cycle": "2026-12",
+      "runDate": "2026-12-28",
+      "archivedAt": "2026-12-28",
+      "status": "completed",
+      "methodologyVersion": "overall-70-30-plus-preference-v1",
+      "description": "DetectorProof Ultra Max on the 50 frozen December inputs alongside 24 earlier humanizers.",
+      "detectorNames": [
+        "Pangram 4.1",
+        "GPTZero 5.0b",
+        "Originality.ai 5.0",
+        "Copyleaks v11.0",
+        "Winston AI 5.3",
+        "ZeroGPT",
+        "WasItAIGenerated tropa-3"
+      ],
+      "previousEditionId": "2026-12-19-ecogpt-comparison",
+      "changeSummary": "Added 50 DetectorProof rewrites, 350 detector results and 150 quality reports. The original 450 preference ballots and all prior scores are unchanged.",
+      "source": {
+        "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+        "commit": "8187f5ed37525239d6c3d7e2c783240e23cac907",
+        "path": "reports/2026-12-28-detectorproof-comparison/README.md",
+        "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/8187f5ed37525239d6c3d7e2c783240e23cac907/reports/2026-12-28-detectorproof-comparison/README.md",
+        "sha256": "0705fe83e1c2c220768889e9102f3234eb8b7c7de78861f6516d46cecc9cdcd9",
+        "bytes": 2709
+      },
+      "files": [
+        {
+          "name": "readme.md",
+          "path": "methodology-archive/2026-12-28-detectorproof-comparison/readme.md",
+          "url": "/methodology-archive/2026-12-28-detectorproof-comparison/readme.md",
+          "sha256": "0705fe83e1c2c220768889e9102f3234eb8b7c7de78861f6516d46cecc9cdcd9",
+          "bytes": 2709,
+          "source": {
+            "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+            "commit": "8187f5ed37525239d6c3d7e2c783240e23cac907",
+            "path": "reports/2026-12-28-detectorproof-comparison/README.md",
+            "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/8187f5ed37525239d6c3d7e2c783240e23cac907/reports/2026-12-28-detectorproof-comparison/README.md",
+            "sha256": "0705fe83e1c2c220768889e9102f3234eb8b7c7de78861f6516d46cecc9cdcd9",
+            "bytes": 2709
+          },
+          "projection": {
+            "version": "public-methodology-metadata-v1",
+            "removedAdministrativeLines": 0,
+            "methodologicalTextChanged": false
+          }
+        },
+        {
+          "name": "summary.json",
+          "path": "methodology-archive/2026-12-28-detectorproof-comparison/summary.json",
+          "url": "/methodology-archive/2026-12-28-detectorproof-comparison/summary.json",
+          "sha256": "3b761b6a6efa57a27f16ea3b710a93b02bc08061bb5fa174f2a599009eb54fae",
+          "bytes": 1497,
+          "source": {
+            "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+            "commit": "8187f5ed37525239d6c3d7e2c783240e23cac907",
+            "path": "reports/2026-12-28-detectorproof-comparison/data/summary.json",
+            "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/8187f5ed37525239d6c3d7e2c783240e23cac907/reports/2026-12-28-detectorproof-comparison/data/summary.json",
+            "sha256": "3b761b6a6efa57a27f16ea3b710a93b02bc08061bb5fa174f2a599009eb54fae",
+            "bytes": 1497
+          },
+          "projection": {
+            "version": "public-methodology-metadata-v1",
+            "scope": "Methodological metadata and detector versions; aggregate result rows and administrative attribution omitted."
+          }
+        },
+        {
+          "name": "methodology.json",
+          "path": "methodology-archive/2026-12-28-detectorproof-comparison/methodology.json",
+          "url": "/methodology-archive/2026-12-28-detectorproof-comparison/methodology.json",
+          "sha256": "0f6324a31b98cb40eed91cc095f38e7fd0aa21419304e54a1f3e1a9b2c530f9e",
+          "bytes": 6195,
+          "source": {
+            "repository": "https://github.com/StealthGPT-Labs/humanizer-benchmark",
+            "commit": "8187f5ed37525239d6c3d7e2c783240e23cac907",
+            "path": "reports/2026-12-28-detectorproof-comparison/data/methodology.json",
+            "url": "https://github.com/StealthGPT-Labs/humanizer-benchmark/blob/8187f5ed37525239d6c3d7e2c783240e23cac907/reports/2026-12-28-detectorproof-comparison/data/methodology.json",
+            "sha256": "0f6324a31b98cb40eed91cc095f38e7fd0aa21419304e54a1f3e1a9b2c530f9e",
+            "bytes": 6195
+          },
+          "projection": {
+            "version": "public-methodology-metadata-v1",
+            "scope": "Original public scoring policy; administrative attribution omitted if present."
+          }
+        },
+        {
+          "name": "snapshot.json",
+          "path": "methodology-archive/2026-12-28-detectorproof-comparison/snapshot.json",
+          "url": "/methodology-archive/2026-12-28-detectorproof-comparison/snapshot.json",
+          "sha256": "1340b6edf1c04c3f81692fdf4390ae4c7fa9dc99263b8c51f60382138f005336",
+          "bytes": 11196,
+          "projection": {
+            "version": "public-methodology-metadata-v1",
+            "scope": "Combined public methodology metadata from the listed pinned source files."
+          }
+        },
+        {
+          "name": "manifest.json",
+          "path": "methodology-archive/2026-12-28-detectorproof-comparison/manifest.json",
+          "url": "/methodology-archive/2026-12-28-detectorproof-comparison/manifest.json",
+          "sha256": "be555cf05e6bb69dacf5981a23580172366d8b2c502894afdfcd89b9a31b4053",
+          "bytes": 5440,
+          "projection": {
+            "version": "public-methodology-metadata-v1",
+            "scope": "Entry manifest; its hash is stored externally in the archive index."
+          }
+        }
+      ],
+      "snapshotUrl": "/methodology-archive/2026-12-28-detectorproof-comparison/snapshot.json",
+      "manifestUrl": "/methodology-archive/2026-12-28-detectorproof-comparison/manifest.json"
+    },
     {
       "id": "2026-12-23-pangram-42-super",
       "label": "December 23, 2026 — StealthGPT Super on Pangram 4.2",
