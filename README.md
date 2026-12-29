@@ -10,11 +10,15 @@ This repository publishes dated benchmarks of [StealthGPT](https://stealthgpt.ai
 
 ## December 2026 edition
 
-The [December 28 DetectorProof addition](reports/2026-12-28-detectorproof-comparison/) brings the field to 25 humanizers. DetectorProof ranked **second overall (91.42)** with 97.82% weighted strict bypass and 76.50 writing quality. The December 10 finalists retain their original bonuses. Later entries receive their base scores.
+The [December 29 website recheck](reports/2026-12-29-detectorproof-web-recheck/) places DetectorProof Ultra **sixth of 25 (74.50)** with 79.00% weighted strict bypass and 64.00 quality. The same 50 inputs went through the website. The other 24 scores and the original preference bonuses remain unchanged.
 
-[Current leaderboard](reports/2026-12-28-detectorproof-comparison/data/final-leaderboard.csv) · [Scores for all 1,250 rewrites](reports/2026-12-28-detectorproof-comparison/data/scores.csv) · [DetectorProof data pack](https://www.humanizereval.com/humanizers/detectorproof/#data-pack) · [Archived rules](https://www.humanizereval.com/methodology/archive/2026-12-28-detectorproof-comparison/)
+[Current leaderboard](reports/2026-12-29-detectorproof-web-recheck/data/final-leaderboard.csv) · [All scores](reports/2026-12-29-detectorproof-web-recheck/data/scores.csv) · [Archived rules](https://www.humanizereval.com/methodology/archive/2026-12-29-detectorproof-web-recheck/)
 
 ### Earlier December editions
+
+The [December 28 DetectorProof addition](reports/2026-12-28-detectorproof-comparison/) brings the field to 25 humanizers. DetectorProof ranked **second overall (91.42)** with 97.82% weighted strict bypass and 76.50 writing quality. The December 10 finalists retain their original bonuses. Later entries receive their base scores.
+
+[December 28 leaderboard](reports/2026-12-28-detectorproof-comparison/data/final-leaderboard.csv) · [Scores for all 1,250 rewrites](reports/2026-12-28-detectorproof-comparison/data/scores.csv) · [DetectorProof data pack](https://www.humanizereval.com/humanizers/detectorproof/#data-pack) · [Archived rules](https://www.humanizereval.com/methodology/archive/2026-12-28-detectorproof-comparison/)
 
 The [December 19 EcoGPT follow-up](reports/2026-12-19-ecogpt-comparison/) compares 24 humanizers on the same 50 frozen inputs. [EcoGPT Humanizer](https://ecogpt.com/) in Instant mode ranked **fourth overall (77.80)**, fifth on weighted strict bypass (79.00%) and third on writing quality (75.00). Sixteen of its 50 rewrites passed all seven detectors. The [original December 10 edition](reports/2026-12/) preserves the 23 earlier results and 450 blind preference ballots.
 

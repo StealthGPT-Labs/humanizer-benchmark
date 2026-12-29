@@ -10,6 +10,7 @@ The November editions remain separate: the initial release and the Superhumanize
 
 | Report date | Methodology page | Saved files |
 |---|---|---|
+| 2026-12-29 | [December 29, 2026 — DetectorProof website recheck](https://www.humanizereval.com/methodology/archive/2026-12-29-detectorproof-web-recheck/) | [Snapshot](../methodology-archive/2026-12-29-detectorproof-web-recheck/snapshot.json) · [Manifest](../methodology-archive/2026-12-29-detectorproof-web-recheck/manifest.json) |
 | 2026-12-28 | [December 28, 2026 — DetectorProof addition](https://www.humanizereval.com/methodology/archive/2026-12-28-detectorproof-comparison/) | [Snapshot](../methodology-archive/2026-12-28-detectorproof-comparison/snapshot.json) · [Manifest](../methodology-archive/2026-12-28-detectorproof-comparison/manifest.json) |
 | 2026-12-19 | [December 19, 2026 — EcoGPT follow-up](https://www.humanizereval.com/methodology/archive/2026-12-19-ecogpt-comparison/) | [Snapshot](../methodology-archive/2026-12-19-ecogpt-comparison/snapshot.json) · [Manifest](../methodology-archive/2026-12-19-ecogpt-comparison/manifest.json) |
 | 2026-12-10 | [December 10, 2026 — Original 23-humanizer comparison](https://www.humanizereval.com/methodology/archive/2026-12/) | [Snapshot](../methodology-archive/2026-12/snapshot.json) · [Manifest](../methodology-archive/2026-12/manifest.json) |
