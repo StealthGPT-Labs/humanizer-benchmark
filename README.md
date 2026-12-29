@@ -10,11 +10,17 @@ This repository publishes dated benchmarks of [StealthGPT](https://stealthgpt.ai
 
 ## December 2026 edition
 
+The [December 28 DetectorProof addition](reports/2026-12-28-detectorproof-comparison/) brings the field to 25 humanizers. DetectorProof ranked **second overall (91.42)** with 97.82% weighted strict bypass and 76.50 writing quality. The December 10 finalists retain their original bonuses. Later entries receive their base scores.
+
+[Current leaderboard](reports/2026-12-28-detectorproof-comparison/data/final-leaderboard.csv) · [Scores for all 1,250 rewrites](reports/2026-12-28-detectorproof-comparison/data/scores.csv) · [DetectorProof data pack](https://www.humanizereval.com/humanizers/detectorproof/#data-pack) · [Archived rules](https://www.humanizereval.com/methodology/archive/2026-12-28-detectorproof-comparison/)
+
+### Earlier December editions
+
 The [December 19 EcoGPT follow-up](reports/2026-12-19-ecogpt-comparison/) compares 24 humanizers on the same 50 frozen inputs. [EcoGPT Humanizer](https://ecogpt.com/) in Instant mode ranked **fourth overall (77.80)**, fifth on weighted strict bypass (79.00%) and third on writing quality (75.00). Sixteen of its 50 rewrites passed all seven detectors. The [original December 10 edition](reports/2026-12/) preserves the 23 earlier results and 450 blind preference ballots.
 
 [Full leaderboard](reports/2026-12-19-ecogpt-comparison/data/final-leaderboard.csv) · [Scores for all 1,200 rewrites](reports/2026-12-19-ecogpt-comparison/data/scores.csv) · [Scoring rules](https://www.humanizereval.com/methodology/archive/2026-12-19-ecogpt-comparison/)
 
-Run `python3 -m unittest scripts.test_december_reports -v` to check both editions' file hashes, retained rows and ballot aggregates, then recalculate scores and ranks from the published data.
+Run `python3 -m unittest scripts.test_december_reports -v` to check the December editions' file hashes, retained rows and ballot aggregates, then recalculate scores and ranks from the published data.
 
 ## November 2026 edition and follow-ups
 

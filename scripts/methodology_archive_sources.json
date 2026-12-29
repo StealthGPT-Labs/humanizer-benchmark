@@ -92,6 +92,16 @@
       "description": "Pangram 4.2 classified 50 fresh StealthGPT Super rewrites of the frozen December passages.",
       "previousEditionId": "2026-12",
       "changeSummary": "This separate test added 50 new Super rewrites and 50 Pangram 4.2 verdicts. The December leaderboard and the original 4.1 scores are unchanged."
+    },
+    {
+      "id": "2026-12-28-detectorproof-comparison",
+      "label": "December 28, 2026 \u2014 DetectorProof addition",
+      "cycle": "2026-12",
+      "runDate": "2026-12-28",
+      "commit": "8187f5ed37525239d6c3d7e2c783240e23cac907",
+      "description": "DetectorProof Ultra Max on the 50 frozen December inputs alongside 24 earlier humanizers.",
+      "previousEditionId": "2026-12-19-ecogpt-comparison",
+      "changeSummary": "Added 50 DetectorProof rewrites, 350 detector results and 150 quality reports. The original 450 preference ballots and all prior scores are unchanged."
     }
   ]
 }

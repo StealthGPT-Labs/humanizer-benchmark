@@ -35,6 +35,9 @@ def strict_pass(row, detector):
     return verdict == ("Human" if detector == "pangram" else "human")
 
 
+ADDITION = ROOT / "reports/2026-12-28-detectorproof-comparison/data"
+
+
 class DecemberComparison(unittest.TestCase):
     def test_original_edition_preserved(self):
         for name in ("source-commitments.csv", "finalist-preference-by-judge.csv", "judge-consistency.csv"):
@@ -49,7 +52,7 @@ class DecemberComparison(unittest.TestCase):
         self.assertEqual(followup["continuation"]["baseline_report"], "2026-12")
 
     def test_file_commitments(self):
-        for folder in (BASE, CURRENT):
+        for folder in (BASE, CURRENT, ADDITION):
             release = load(folder / "release-manifest.json")
             summary = load(folder / "summary.json")
             self.assertEqual(summary["coverage"], release["coverage"])
@@ -63,17 +66,40 @@ class DecemberComparison(unittest.TestCase):
         digest = sha256((CURRENT / "release-manifest.json").read_bytes()).hexdigest()
         self.assertEqual(digest, load(CURRENT / "summary.json")["release_manifest_sha256"])
 
+    def test_detectorproof_addition(self):
+        for name in ("scores.csv", "output-commitments.csv"):
+            self.assertTrue((ADDITION / name).read_bytes().startswith((CURRENT / name).read_bytes()))
+        for name in ("source-commitments.csv", "finalist-preference-by-judge.csv", "judge-consistency.csv"):
+            self.assertEqual((CURRENT / name).read_bytes(), (ADDITION / name).read_bytes())
+        manifest = load(ADDITION / "summary.json")
+        self.assertEqual(manifest["release_manifest_sha256"], sha256((ADDITION / "release-manifest.json").read_bytes()).hexdigest())
+        prior = {row["humanizer_id"]: row for row in load(CURRENT / "final-leaderboard-exact.json")}
+        for row in load(ADDITION / "final-leaderboard-exact.json"):
+            if row["humanizer_id"] == "detectorproof":
+                self.assertEqual(row["final_rank"], 2)
+                self.assertEqual(score(row, "final_overall_score"), Fraction("91.424"))
+                self.assertIsNone(row["preference_share_pct"])
+                continue
+            old = prior.pop(row["humanizer_id"])
+            for key in old.keys() - {"final_rank", "base_overall_rank", "rank_change", "quality_rank"}:
+                self.assertEqual(old[key], row[key])
+        self.assertFalse(prior)
+        self.check_scores(ADDITION, 25, 765582)
+
     def test_public_scores(self):
-        methods = load(CURRENT / "methodology.json")
+        self.check_scores(CURRENT, 24, 735925)
+
+    def check_scores(self, folder, size, words):
+        methods = load(folder / "methodology.json")
         detectors = methods["detector_weights_percent"]
         quality = methods["quality_weights_percent"]
-        sources = {r["sample_id"]: r for r in rows(CURRENT / "source-commitments.csv")}
+        sources = {r["sample_id"]: r for r in rows(folder / "source-commitments.csv")}
         self.assertEqual(set(sources), {f"sample_{n:03d}" for n in range(1, 51)})
-        scores = rows(CURRENT / "scores.csv")
-        commitments = rows(CURRENT / "output-commitments.csv")
-        self.assertEqual(len(scores), 1200)
+        scores = rows(folder / "scores.csv")
+        commitments = rows(folder / "output-commitments.csv")
+        self.assertEqual(len(scores), size * 50)
         self.assertEqual(len(commitments), len(scores))
-        self.assertEqual(sum(int(r["output_words"]) for r in scores), 735925)
+        self.assertEqual(sum(int(r["output_words"]) for r in scores), words)
         evaluated = defaultdict(set)
         bypass, writing, passes = Counter(), Counter(), Counter()
         for row, commitment in zip(scores, commitments):
@@ -97,21 +123,25 @@ class DecemberComparison(unittest.TestCase):
             bypass[vendor] += points
             writing[vendor] += grade
             passes[vendor] += points == 100
-        self.assertEqual(len(evaluated), 24)
+        self.assertEqual(len(evaluated), size)
         for compared in evaluated.values():
             self.assertEqual(compared, set(sources))
         self.assertEqual(passes["ecogpt"], 16)
-        self.assertEqual(sum(n > bypass["ecogpt"] for n in bypass.values()) + 1, 5)
-        self.assertEqual(sum(n > writing["ecogpt"] for n in writing.values()) + 1, 3)
+        self.assertEqual(sum(n > bypass["ecogpt"] for n in bypass.values()) + 1, 5 + (folder == ADDITION))
+        self.assertEqual(sum(n > writing["ecogpt"] for n in writing.values()) + 1, 3 + (folder == ADDITION))
         self.assertEqual(bypass["ecogpt"], 79 * 50)
         self.assertEqual(writing["ecogpt"], 75 * 50)
         credits = {r["humanizer_id"]: Fraction(r["fractional_vote_credits"])
-                   for r in rows(CURRENT / "finalist-preference-by-judge.csv") if r["judge"] == "all_judges"}
+                   for r in rows(folder / "finalist-preference-by-judge.csv") if r["judge"] == "all_judges"}
         self.assertEqual(sum(credits.values()), 450)
         base = {k: (7 * bypass[k] + 3 * writing[k]) / 500 for k in evaluated}
-        self.assertEqual(set(credits), set(sorted(base, key=base.get, reverse=True)[:3]))
-        exact = load(CURRENT / "final-leaderboard-exact.json")
-        leaderboard = rows(CURRENT / "final-leaderboard.csv")
+        original = {k: v for k, v in base.items() if k not in {"detectorproof", "ecogpt"}}
+        self.assertEqual(set(credits), set(sorted(original, key=original.get, reverse=True)[:3]))
+        if folder == ADDITION:
+            self.assertEqual(passes["detectorproof"], 36)
+            self.assertEqual(base["detectorproof"], max(base.values()))
+        exact = load(folder / "final-leaderboard-exact.json")
+        leaderboard = rows(folder / "final-leaderboard.csv")
         self.assertEqual(len(exact), len(leaderboard))
         totals = {k: base[k] + Fraction(credits.get(k, 0), 90) for k in evaluated}
         self.assertEqual([r["humanizer_id"] for r in exact], sorted(evaluated, key=totals.get, reverse=True))
@@ -128,8 +158,8 @@ class DecemberComparison(unittest.TestCase):
             self.assertEqual(record["final_rank"], position)
             self.assertEqual(int(display["final_rank"]), position)
             self.assertEqual(Fraction(display["final_overall_score"]), round(base[vendor] + bonus, 2))
-        self.assertEqual(leaderboard[3]["humanizer_id"], "ecogpt")
-        self.assertEqual(leaderboard[3]["final_overall_score"], "77.80")
+        self.assertEqual(leaderboard[3 + (folder == ADDITION)]["humanizer_id"], "ecogpt")
+        self.assertEqual(leaderboard[3 + (folder == ADDITION)]["final_overall_score"], "77.80")
 
 
 if __name__ == "__main__":

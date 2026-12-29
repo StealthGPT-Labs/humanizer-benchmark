@@ -1,0 +1,5 @@
+judge,valid_ballots,source_judge_groups,same_preferred_set_all_three,same_preferred_set_all_three_pct,agreeing_round_pairs,total_round_pairs,agreeing_round_pairs_pct,tied_best_ballots,none_acceptable_ballots,first_position_choice_pct,second_position_choice_pct,third_position_choice_pct
+gpt-6.2-sol,150,50,34,68.00,117,150,78.00,0,0,39.33,35.33,25.33
+claude-opus-5.5,150,50,38,76.00,126,150,84.00,1,0,32.67,32.33,35.00
+gemini-4-carbon,150,50,41,82.00,132,150,88.00,0,0,37.33,34.67,28.00
+all_judges,450,150,113,75.33,375,450,83.33,1,0,36.44,34.11,29.44

@@ -2,12 +2,15 @@
 
 Every published benchmark has a report-specific methodology snapshot. The [website archive](https://www.humanizereval.com/methodology/archive/) and [machine-readable catalog](../methodology-archive/index.json) retain the settings and scoring definitions that applied to that edition. Each archive pins the public report's exact Git commit and records SHA-256 hashes for both the original source files and the exported files.
 
+December 28 adds DetectorProof after the original finalist round. Its overall score is its base score. All 24 earlier scores and original bonuses are unchanged.
+
 December 19 adds 50 EcoGPT outputs to the December 10 edition. Both use the same 50 frozen English inputs, detector and writing-quality rules. The three finalists stayed the same, so the expanded results retain all 450 preference ballots.
 
 The November editions remain separate: the initial release and the Superhumanizer, GPTHuman and Ink additions each have their own snapshot. An addition links to its previous edition without replacing it. Ink's December 4 test uses the November frozen corpus and belongs to that cycle.
 
 | Report date | Methodology page | Saved files |
 |---|---|---|
+| 2026-12-28 | [December 28, 2026 — DetectorProof addition](https://www.humanizereval.com/methodology/archive/2026-12-28-detectorproof-comparison/) | [Snapshot](../methodology-archive/2026-12-28-detectorproof-comparison/snapshot.json) · [Manifest](../methodology-archive/2026-12-28-detectorproof-comparison/manifest.json) |
 | 2026-12-19 | [December 19, 2026 — EcoGPT follow-up](https://www.humanizereval.com/methodology/archive/2026-12-19-ecogpt-comparison/) | [Snapshot](../methodology-archive/2026-12-19-ecogpt-comparison/snapshot.json) · [Manifest](../methodology-archive/2026-12-19-ecogpt-comparison/manifest.json) |
 | 2026-12-10 | [December 10, 2026 — Original 23-humanizer comparison](https://www.humanizereval.com/methodology/archive/2026-12/) | [Snapshot](../methodology-archive/2026-12/snapshot.json) · [Manifest](../methodology-archive/2026-12/manifest.json) |
 | 2026-12-04 | [December 4, 2026 — Ink Strong follow-up](https://www.humanizereval.com/methodology/archive/2026-12-04-ink-comparison/) | [Snapshot](../methodology-archive/2026-12-04-ink-comparison/snapshot.json) · [Manifest](../methodology-archive/2026-12-04-ink-comparison/manifest.json) |
